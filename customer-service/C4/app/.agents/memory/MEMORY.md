@@ -1,0 +1,2 @@
+- [JSX generic type args](vite-jsx-generics.md) — `<Comp<T>>` passes tsc but breaks the dev-server Babel plugin; use inference or casts.
+- [SLA dashboard click-testing](sla-dashboard-verification.md) — drive the app with playwright-core + /repl/tools/bin/chromium to verify roles, SoD, storm and AI.

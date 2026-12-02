@@ -1,0 +1,1 @@
+- [Kestrel SLA deck rules](kestrel-deck-rules.md) — one-file rebrand, banned words (demo/sample/mock/test…), user-supplied numbers only, never publish.

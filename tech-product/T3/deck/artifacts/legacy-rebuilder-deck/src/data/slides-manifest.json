@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1fe5aad9-dc8e-48a7-abcf-6d5e8e832b57",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every technician job costed at the right rate and posted to accounting by working day 2. The decision we need is on the last slide."
+  },
+  {
+    "id": "a9622947-7ad9-4969-afaf-cb9e0bae862d",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Each month 15,000 technician jobs are costed in a 2014 workbook that only 2 of 20 cost controllers can run. Jobs, hours and parts are pasted in, macros are repaired whenever a site or rate changes, totals are checked by hand against the ledger and a CSV is posted to accounting on day 8. That is about 8,600 hours a year, roughly 5.2 full-time people, and €1.3M of labour, parts and travel went unbilled last year. Basis: cost controllers spend 540 hours a month and 90 site managers 2 hours each (180 h)."
+  },
+  {
+    "id": "5f081a5a-c5ed-45db-a9d2-e4b717e6b507",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "5b77d63b-de9a-47d6-a2af-ed34aa21a959",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Legacy Rebuilder does and its impact on the six measures",
+    "speakerNotes": "Legacy Rebuilder connects job system, timesheets, parts stock and ledger. Every job costed: labour, parts and travel at the current rate. Rate history: every rate change dated and approved. AI-drafted variance notes: differences from the workbook explained. Approval and audit trail: whoever costs can't post; every step logged. Targets: time to cost the month from Day 8 to Day 2; costing effort a month from 720 h to 180 h; controllers able to run it from 2 of 20 to 20 of 20; jobs re-costed from 1 in 12 to 1 in 200; costs not billed a year from €1.3M to €0.4M; licence spend a year from €96k to €0. New capability: each job's margin the day after the visit, and rate changes tried before they go live. Neither is possible in the workbook today."
+  },
+  {
+    "id": "f390dd9e-d373-4625-a1ed-d7c529165840",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Unbilled costs recovered: 35% of the €1.3M of labour, parts and travel that went unbilled is recovered in year 1, 70% from year 2. Hires avoided as volume grows: Job volume grows 24% over three years, so the 20-person cost-control team would need about 5 more people. Released controller time (about 3.1 full-time people) absorbs part of that, so 1, 2 and then 3 hires at €85k loaded cost are not needed. No redundancies. Manager time released: 90 site managers spend 60% less time on costing queries: 1,300 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 40 reporting add-on seats at €200 a month, not renewed and switched off mid-year 1. Rework avoided: Re-costed jobs fall from 1 in 12 to 1 in 200 of 180,000 a year: 14,100 fewer at 6 minutes and €58 an hour, 60% in year 1. Investment: €160k in year 1 for platform, build, integration and training, then €80k a year. Total €3.5M of benefit for €320k invested; payback within 4 months. Customer proof: A fintech replaced a multimillion-dollar platform; a software firm cuts a $30k SaaS contract every two weeks. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "8eda874c-4da9-4d2b-ad38-b75c39322e4b",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "910665b5-99d2-4e4a-ae76-e08d2ff3fed1",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two cost controllers build it with Replit Agent. Weeks 2 to 3: pilot. December's jobs costed in both, matched within 1%. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 400 sites; 20 controllers trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: January's jobs costed and posted on day 2 · Tue 2 Feb. Decision: Approve €160k for year 1 and start on 4 January 2027. Owner: Thomas Petit, CFO."
+  }
+]

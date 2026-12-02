@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Cash-Flow & Scenario Planner"
+description = "Kestrel Facilities' 13-week cash-flow and scenario planner for executive treasury workshops: forecast overview against a EUR 2.0M cash floor, cash movement drill-down, scenario planning with facility goal-seek, a treasury action plan approval workflow with segregation of duties, an immutable audit trail, simulated integrations admin, EN/FR UI, and an AI-drafted treasury brief."
+version = "1.0.0"
+id = "artifacts/cash-flow-planner"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19555
+
+[services.development]
+run = "pnpm --filter @workspace/cash-flow-planner run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cash-flow-planner", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cash-flow-planner/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19555"
+BASE_PATH = "/"

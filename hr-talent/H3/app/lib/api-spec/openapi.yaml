@@ -1,0 +1,185 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: assessments
+    description: AI-assisted, evidence-based application assessment drafting
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /assessments/draft:
+    post:
+      operationId: draftAssessment
+      tags: [assessments]
+      summary: Draft a criterion-by-criterion assessment with AI
+      description: >
+        Sends the job description and the selected application's evidence to the AI model and
+        returns an editable, criterion-by-criterion explanation in the requested language.
+        Pass/fail results for must-have criteria are computed deterministically by the server
+        and are never decided by the model. Age, gender, nationality and inferred traits are
+        never inputs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssessmentRequest"
+      responses:
+        "200":
+          description: Drafted assessment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssessmentDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI model call failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    Language:
+      type: string
+      enum: [en, fr]
+    CriterionKey:
+      type: string
+      enum: [years_hvac, f_gas_cat1, licence_b, br_clearance, english, location]
+    CriterionResult:
+      type: string
+      description: >
+        pass / fail for must-have and nice-to-have criteria with evidence; not_provided when the
+        application holds no evidence (never treated as absent); info for context-only fields
+        such as location.
+      enum: [pass, fail, not_provided, info]
+    ApplicationEvidence:
+      type: object
+      description: Source values from the application. No personal or demographic attributes.
+      properties:
+        applicationId:
+          type: string
+        yearsHvac:
+          type: integer
+          minimum: 0
+        fGasCat1:
+          type: boolean
+        licenceB:
+          type: boolean
+        brClearance:
+          type: boolean
+        english:
+          type: ["string", "null"]
+          description: English evidence; null when not provided in the application
+        location:
+          type: string
+      required:
+        - applicationId
+        - yearsHvac
+        - fGasCat1
+        - licenceB
+        - brClearance
+        - english
+        - location
+    AssessmentRequest:
+      type: object
+      properties:
+        language:
+          $ref: "#/components/schemas/Language"
+        jobTitle:
+          type: string
+        jobDescription:
+          type: string
+        application:
+          $ref: "#/components/schemas/ApplicationEvidence"
+        evidenceNotes:
+          type: array
+          items:
+            type: string
+      required:
+        - language
+        - jobTitle
+        - jobDescription
+        - application
+    CriterionAssessment:
+      type: object
+      properties:
+        criterion:
+          $ref: "#/components/schemas/CriterionKey"
+        mustHave:
+          type: boolean
+        result:
+          $ref: "#/components/schemas/CriterionResult"
+        explanation:
+          type: string
+      required:
+        - criterion
+        - mustHave
+        - result
+        - explanation
+    AssessmentDraft:
+      type: object
+      properties:
+        applicationId:
+          type: string
+        language:
+          $ref: "#/components/schemas/Language"
+        criteria:
+          type: array
+          items:
+            $ref: "#/components/schemas/CriterionAssessment"
+        mustHavesMet:
+          type: boolean
+        summary:
+          type: string
+        model:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+      required:
+        - applicationId
+        - language
+        - criteria
+        - mustHavesMet
+        - summary
+        - model
+        - generatedAt

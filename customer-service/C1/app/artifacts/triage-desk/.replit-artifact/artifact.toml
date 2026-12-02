@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Triage Desk"
+description = "Triage Desk is an enterprise support triage workspace for Kestrel Facilities, a facilities and field-services company in Lyon. Agents, problem coordinators, a customer service lead and an internal auditor review the retained ticket extract, group repeated E14 boiler faults into one problem record, draft replies with AI, and move replies through a Draft, Submitted, Approved or Rejected workflow with segregation of duties and a full audit trail. Bilingual English/French."
+version = "1.0.0"
+id = "artifacts/triage-desk"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18770
+
+[services.development]
+run = "pnpm --filter @workspace/triage-desk run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/triage-desk", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/triage-desk/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18770"
+BASE_PATH = "/"

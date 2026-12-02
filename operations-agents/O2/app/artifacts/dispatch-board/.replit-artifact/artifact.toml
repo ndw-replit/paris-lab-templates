@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Dispatch Board"
+description = "Dispatch Board for Kestrel Facilities, a facilities and field-services company in Lyon. Executives and dispatchers review tomorrow's crew schedule, spot crew/skill/vehicle conflicts, draft and approve dispatch change proposals with segregation of duties, view an immutable audit trail, and manage simulated integrations. Built-in data with localStorage persistence, EN/FR, and an AI 'Suggest fix' feature."
+version = "1.0.0"
+id = "artifacts/dispatch-board"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23946
+
+[services.development]
+run = "pnpm --filter @workspace/dispatch-board run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dispatch-board", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/dispatch-board/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23946"
+BASE_PATH = "/"

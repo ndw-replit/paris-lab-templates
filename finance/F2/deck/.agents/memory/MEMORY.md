@@ -1,0 +1,1 @@
+- [AP Inbox deck content rules](deck-content-rules.md) — user's facts-only, banned-words, no-publish and single-file rebrand rules for the Kestrel deck.

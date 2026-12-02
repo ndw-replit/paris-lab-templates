@@ -1,0 +1,149 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/draft-document-request:
+    post:
+      operationId: draftDocumentRequest
+      tags: [ai]
+      summary: Draft a supplier document request with AI
+      description: >
+        Writes a concise document request to a supplier naming the missing or expired
+        compliance document and the remediation deadline, in the requested UI language.
+        The result is a draft for internal review; nothing is sent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DocumentRequestDraftInput"
+      responses:
+        "200":
+          description: Draft generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentRequestDraft"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    DocumentRequestDraftInput:
+      type: object
+      required:
+        - supplierId
+        - supplierName
+        - rule
+        - issue
+        - dueDate
+        - reviewDate
+        - language
+        - companyName
+        - senderName
+        - senderTitle
+      properties:
+        supplierId:
+          type: string
+          minLength: 1
+          description: Supplier identifier, e.g. SUP-04
+        supplierName:
+          type: string
+          minLength: 1
+        rule:
+          type: string
+          enum: [insurance, safety_certificate, dpa]
+          description: Which compliance rule has the gap
+        issue:
+          type: string
+          enum: [expired, missing]
+          description: Whether the document is expired or missing
+        expiryDate:
+          type: ["string", "null"]
+          description: ISO date the current document expired, when relevant
+        dueDate:
+          type: string
+          minLength: 1
+          description: ISO remediation deadline
+        reviewDate:
+          type: string
+          minLength: 1
+          description: ISO review date used for the check
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+          minLength: 1
+        senderName:
+          type: string
+          minLength: 1
+        senderTitle:
+          type: string
+          minLength: 1
+        contactEmail:
+          type: ["string", "null"]
+          description: Reply-to address for the supplier
+    DocumentRequestDraft:
+      type: object
+      required:
+        - subject
+        - body
+        - model
+        - generatedAt
+      properties:
+        subject:
+          type: string
+        body:
+          type: string
+        model:
+          type: string
+        generatedAt:
+          type: string

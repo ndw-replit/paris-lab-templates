@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Document-to-Action Reader"
+description = "Kestrel Facilities' contract obligation reader for executive workshops: turns long contracts into clause-linked, owned, dated obligations with an approval workflow (Draft, Submitted, Approved, Rejected), role-based permissions, audit trail, simulated integrations, EN/FR UI and an AI 'Extract obligations' action."
+version = "1.0.0"
+id = "artifacts/document-to-action"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21595
+
+[services.development]
+run = "pnpm --filter @workspace/document-to-action run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/document-to-action", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/document-to-action/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21595"
+BASE_PATH = "/"

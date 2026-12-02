@@ -1,0 +1,1 @@
+- [Stray Budget Cockpit artifact](stray-budget-cockpit-artifact.md) — unrelated artifact also on "/"; left untouched, check it first if the root preview shows the wrong app.

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "4c2dd595-fe34-41df-ad4d-74a7577d477f",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every campaign live in a week, with a savings calculator for buyers and high-intent leads called first. The decision we need is on the last slide."
+  },
+  {
+    "id": "53e47b50-0cb3-4176-a92e-53931e1ef15b",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel runs about 40 campaigns a year. Each takes 6 weeks: the brief is agreed by email, an agency builds the pages and emails, legal and sales check the claims, and leads are passed to sellers in a weekly spreadsheet, so a hot lead waits 3 days for a call. That is about 9,100 hours a year, roughly 5.5 full-time people, and €1.1M a year goes on agency builds and media for leads nobody follows up. Basis: 16 marketers spend 600 hours a month building and sorting, and 8 sales managers 160 hours assigning leads."
+  },
+  {
+    "id": "f1e6b867-1473-459a-a7b3-7a7cc770d72f",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "7a47d334-3dbe-4537-ad9e-b35b7638f486",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Campaign Launchpad does and its impact on the six measures",
+    "speakerNotes": "Campaign Launchpad connects CRM, website, email platform and price list. Campaign pages: ready-made pages for each sector. Savings calculator: buyers see their own savings, with editable inputs. AI-drafted call openers: leads ranked by intent; openers drafted. Approval and audit trail: every claim approved; every send logged. Targets: time to launch from 6 weeks to 1 week; campaign effort a month from 760 h to 230 h; leads called in a day from 18% to 85%; pages reworked from 1 in 4 to 1 in 20; agency and wasted media from €1.1M to €0.4M; licence spend a year from €96k to €0. New capability: a campaign for every sector and region, and a live view of which leads turn into meetings. Neither is possible with agency builds today."
+  },
+  {
+    "id": "6280a2f8-deae-4bdd-a996-36b45f9b0534",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Campaign waste avoided: 30% of the €1.1M spent on agency builds and media for unworked leads is avoided in year 1, 60% from year 2. Hires avoided as campaigns grow: Campaign volume grows 24% over three years, so the 16 marketers would need about 4 more colleagues. Released marketing time (about 3 full-time people) absorbs most of that, so 1, 2 and then 3 hires at €75k loaded cost are not needed. No redundancies. Manager time released: 8 sales managers spend 70% less time sorting and assigning leads: 1,340 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 40 landing-page and form tool seats at €200 a month, switched off mid-year 1. Rework avoided: Reworked pages fall from 1 in 4 to 1 in 20 of 600 pages and emails a year: 120 fewer at 8 hours and €58 an hour, 60% in year 1. Investment: €160k in year 1 for platform, build, integration and training, then €80k a year. Total €2.8M of benefit for €320k invested; payback within 5 months. Customer proof: A B2B media company's valuation calculator has been used 334,835+ times. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "40b0c405-102a-4dca-a8d0-efe66156994d",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "8441a5f7-0427-4316-a56a-b8735b75f189",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two campaign managers build it with Replit Agent. Weeks 2 to 3: pilot. The schools energy campaign runs through it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All campaigns; 16 marketers and 40 sellers trained. Week 6: measure. Six measures reported against the baseline. Milestone: First campaign launched in 1 week · Thu 4 Feb. Decision: Approve €160k for year 1 and start on 4 January 2027. Owner: Ines Morel, Sales & Marketing Director."
+  }
+]

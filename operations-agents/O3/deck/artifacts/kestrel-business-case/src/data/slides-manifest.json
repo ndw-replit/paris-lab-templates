@@ -1,0 +1,58 @@
+[
+  {
+    "id": "8da44dbc-db24-4738-a992-51fffd0e2c79",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every contract turned into owned, dated actions, with reminders before each deadline. The decision we need is on the last slide."
+  },
+  {
+    "id": "7d1cbc66-fd8e-45a9-a575-d0ef676671bb",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel manages about 1,200 client and supplier contracts. Each review takes 6 hours: every clause is read, obligations are typed into a spreadsheet, owners are asked by email and reminders are set by hand, and 40% of obligations still have no named owner. That is about 8,600 hours a year, roughly 5.2 full-time people, and late responses, missed reports and unwanted renewals cost €900k a year. Basis: 25 contract administrators spend 600 hours a month on reviews and the legal team 120 hours."
+  },
+  {
+    "id": "202d62fc-b0d3-4c9a-aee6-d28301c5154d",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "30be6129-05ad-4351-a0d4-c6e438ccade9",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Document-to-Action Reader does and its impact on the six measures",
+    "speakerNotes": "Document-to-Action Reader connects contract store, CRM, job system and calendar. Clause-linked obligations: every obligation linked to its clause. Owners and dates: each one assigned with a due date. AI-drafted reminders: notices and reminders drafted for review. Approval and audit trail: legal reviews each extraction; all logged. Targets: time to review from 6 hours to 2 hours; review effort a month from 720 h to 240 h; obligations with an owner from 60% to 100%; dates corrected from 1 in 6 to 1 in 30; penalties and missed notices from €900k to €360k; licence spend a year from €84k to €0. New capability: one calendar of every contractual deadline across 1,200 contracts, by client and site. Neither is possible from PDFs today."
+  },
+  {
+    "id": "4d0cf4c7-2e7f-46ec-a6e7-c17807ec6839",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Penalties avoided: 30% of the €900k lost to late responses, missed reports and unwanted renewals is avoided in year 1, 60% from year 2. Hires avoided as contracts grow: Contract volume grows 24% over three years, so the 25 contract administrators would need about 6 more colleagues. Released review time (about 2.9 full-time people) absorbs part of that, so 1, 1 and then 2 hires at €60k loaded cost are not needed. No redundancies. Legal time released: The legal team spends 67% less time on contract reviews: 960 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 35 contract-management add-on seats at €200 a month, switched off mid-year 1. Rework avoided: Corrected dates fall from 1 in 6 to 1 in 30 of 6,000 recurring obligations a year: 800 fewer at 1.5 hours and €58 an hour, 60% in year 1. Investment: €140k in year 1 for platform, build, integration and training, then €70k a year. Total €2.2M of benefit for €280k invested; payback within 5 months. Customer proof: A US electrical contractor cut a 160-page schedule review from 12–14 hours to 6 minutes. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "46ba0816-044d-438b-a0b2-c95ba62f615c",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "a55d4ece-995c-44ba-a7d9-c581962ce808",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two contract administrators build it with Replit Agent. Weeks 2 to 3: pilot. The 20 largest contracts are read in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 1,200 contracts; 25 administrators trained. Week 6: measure. Six measures reported against the baseline. Milestone: Top 20 contracts fully owned and dated · Wed 3 Feb. Decision: Approve €140k for year 1 and start on 4 January 2027. Owner: Claire Fontaine, Field Operations."
+  }
+]

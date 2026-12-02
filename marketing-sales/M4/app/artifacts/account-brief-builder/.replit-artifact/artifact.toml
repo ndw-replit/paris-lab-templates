@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Account Brief Builder"
+description = "Account Brief Builder for Kestrel Facilities, a Lyon-based facilities and field-services company. Helps sales, operations and finance leaders assemble evidence-backed account briefs before renewal meetings, with an approval workflow, audit trail, meeting planner, role-based permissions, EN/FR UI and AI-assisted brief drafting."
+version = "1.0.0"
+id = "artifacts/account-brief-builder"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21421
+
+[services.development]
+run = "pnpm --filter @workspace/account-brief-builder run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/account-brief-builder", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/account-brief-builder/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21421"
+BASE_PATH = "/"

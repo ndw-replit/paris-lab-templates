@@ -1,0 +1,1 @@
+- [Figma-to-Flow decisions](figma-to-flow-decisions.md) — designer may edit packs (SoD demo), audit stores codes not English, how to test store rules with tsx

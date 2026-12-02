@@ -1,0 +1,2 @@
+- [Workshop template rules](workshop-template-rules.md) — Prototype Studio is a client-side workshop template; fixed seed numbers, banned words, no external connections.
+- [Browser testing recipe](browser-testing.md) — Chromium at /repl/tools/bin/chromium + playwright-core installed in /tmp drives real click-through checks.

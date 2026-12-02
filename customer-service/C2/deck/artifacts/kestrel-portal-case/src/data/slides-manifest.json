@@ -1,0 +1,58 @@
+[
+  {
+    "id": "69557de3-adfe-4226-a708-6012cd955814",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: visit status, bookings and invoice copies answered online, at any hour, without a call. The decision we need is on the last slide."
+  },
+  {
+    "id": "3ade0309-486b-4100-a707-9dc401288502",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel takes about 24,000 calls a month and half are routine: 5,000 ask where the technician is, 4,500 book or move a visit and 2,500 ask for an invoice copy. Each caller waits in the queue, is identified, and is answered after an agent checks 3 systems. That is about 13,400 hours a year, roughly 8.1 full-time people, and peaks cost €700k a year in overflow handling and overtime. Basis: agents spend 1,000 hours a month on routine calls (12,000 at 5 minutes) and the billing team 120 hours on invoice copies."
+  },
+  {
+    "id": "554709bd-24c6-4d5a-a376-72cba1c96cc9",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "d41cd022-5358-46f5-a940-3ba4599fb0ad",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Self-Service Portal does and its impact on the six measures",
+    "speakerNotes": "Self-Service Portal connects job system, technician GPS, billing and site register. Where is my technician?: live arrival time for every visit. Book or move a visit: slots offered by skill and area. AI-drafted answers: invoice and contract questions drafted for agents. Hand-off and audit trail: faults and complaints go to an agent; all logged. Targets: time to an answer from 9 min to Instant; routine handling a month from 1,120 h to 460 h; answered first time from 71% to 90%; repeat calls from 1 in 5 to 1 in 15; overflow handling a year from €700k to €210k; licence spend a year from €120k to €0. New capability: answers at any hour, and a live view of why customers get in touch. Neither is possible by phone alone today."
+  },
+  {
+    "id": "0e0124cf-fc3c-4d54-a7c6-c8115e21e943",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Overflow costs avoided: 35% of the €700k spent on overflow handling and overtime is avoided in year 1, 70% from year 2. Hires avoided as volume grows: Call volume grows 24% over three years, so the 140 agents would need about 34 more colleagues. Released agent time (about 4.4 full-time people) absorbs part of that, so 1, 3 and then 4 hires at €52k loaded cost are not needed. No redundancies. Billing time released: The billing team spends half as long on invoice copies: 720 hours a year at €58 an hour, 60% realised in year 1. Licences retired: 100 customer-messaging add-on seats at €100 a month, switched off mid-year 1. Repeat calls avoided: Repeat calls fall from 1 in 5 to 1 in 15 of 12,000 routine calls a month: 19,200 fewer a year at 6 minutes and €58 an hour, 60% in year 1. Investment: €180k in year 1 for platform, build, integration and training, then €90k a year. Total €2.3M of benefit for €360k invested; payback within 6 months. Customer proof: A UK healthcare provider built its patient portal in 4 days and saved £100k+ against agency quotes. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "904f8fd0-de58-491d-a904-315223645b9d",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "2f65133a-38d7-4fc2-a78a-42924d12a6ec",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two service analysts build it with Replit Agent. Weeks 2 to 3: pilot. 40 client sites use it for visit status. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 400 client sites; agents briefed in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: Portal open to all 400 client sites · Thu 4 Feb. Decision: Approve €180k for year 1 and start on 4 January 2027. Owner: Nadia Haddad, Customer Service Lead."
+  }
+]

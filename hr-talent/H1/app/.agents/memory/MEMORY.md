@@ -1,0 +1,1 @@
+- [Browser click-through testing](browser-click-through-testing.md) — drive real clicks with /repl/tools/bin/chromium + playwright-core in /tmp; close the drawer before header clicks.

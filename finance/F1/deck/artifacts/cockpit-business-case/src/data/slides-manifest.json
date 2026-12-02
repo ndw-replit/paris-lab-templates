@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1aabaa6d-b947-4729-a9ae-eeef4b3f252d",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every overspend explained and signed off by working day 2. The decision we need is on the last slide."
+  },
+  {
+    "id": "500e8ae1-dae0-4134-a95c-a75f7556dbdf",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Today the close takes 9 working days. Analysts copy the ledger into 46 spreadsheets, chase 210 budget owners by email and assemble 24 business-unit packs by hand; 1 in 8 is re-issued. That is about 15,800 hours a year, roughly 9.6 full-time people. Because explanations arrive late, €6.3M of overspend was only explained after the quarter had closed. Basis: 28 FP&A analysts spend 32 hours a month each on variance packs (896 h) and 210 budget owners spend 2 hours a month each (420 h)."
+  },
+  {
+    "id": "aab2ec8f-4d88-40fc-a376-001516f698c0",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "7720929b-7b7a-4301-a60f-859632d2e34c",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Budget vs Actuals Cockpit does and its impact on the six measures",
+    "speakerNotes": "Budget vs Actuals Cockpit connects ledger, HR system, procurement and service desk. Live budget vs actuals: all 380 cost centres, refreshed daily. Variance flags: over 5% or €25k goes straight to the owner. AI-drafted commentary: owner input becomes board-ready text. Approval and audit trail: whoever drafts can't approve; every step logged. Targets: time to sign-off from Day 9 to Day 2; manual effort a month from 1,316 h to 370 h; explanations on time from 58% to 95%; re-issued packs from 1 in 8 to 1 in 50; overspend found late from €6.3M to Near €0; licence spend a year from €240k to €0. New capability: mid-month overspend alerts and what-if forecasts for every budget owner. Neither is possible with spreadsheets today."
+  },
+  {
+    "id": "da31b230-80f0-4404-a086-bd1679fb3fbe",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Overspend avoided: 10% of the €6.3M found late is acted on in year 1, 20% from year 2. Hires avoided as the business grows: Cost centres grow from 380 to 470 (+24%) over three years; released FP&A time (about 4.9 full-time people) absorbs that growth, so 2, 4 and then 5 hires at €95k loaded cost are not needed. No redundancies. Manager time released: 3,276 budget-owner hours a year at €80 an hour, 60% realised in year 1. Licences retired: 180 commentary add-on seats at €111 a month, switched off mid-year 1. Rework avoided: 30 fewer re-issued packs a year at 24 hours and €58 an hour, 60% in year 1. Investment: €250k in year 1 for platform, build, integration and training, then €120k a year. Total €5.6M of benefit for €490k invested; payback within 4 months. Customer proof: A US media company ($60M revenue) is on track to save $100k a month with its budget app. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "b863f983-7e00-47de-aaf1-3948ceed0d13",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "b1c7ad19-e591-462a-ada3-f7fc7899a2d8",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two Finance analysts build it with Replit Agent. Weeks 2 to 3: pilot. 3 business units run the December close in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. 24 business units, 210 owners trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: January close signed off on day 2 · Tue 2 Feb. Decision: Approve €250k for year 1 and start on 4 January 2027. Owner: Thomas Petit, CFO."
+  }
+]

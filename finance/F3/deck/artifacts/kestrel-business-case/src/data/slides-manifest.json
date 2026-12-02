@@ -1,0 +1,58 @@
+[
+  {
+    "id": "9ab2da5b-a830-4512-ab35-ae8d7cc00a26",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: a 13-week cash forecast refreshed every morning, with every funding option costed. The decision we need is on the last slide."
+  },
+  {
+    "id": "0a192494-dc65-4942-a937-75179bcf056f",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Every week, 12 entities email their files on Monday, treasury re-keys receipts and payments into one 40-tab workbook on Tuesday and Wednesday, ties it back to the bank on Thursday and decides funding on Friday, using data that is already 4 days old. That is about 9,150 hours a year, roughly 5.5 full-time people. When a dip below the €2.0M treasury floor is seen late, short-notice funding cost €1.1M last year. Basis: treasury spends 96 hours a week on the forecast and 40 entity controllers spend 2 hours a week each."
+  },
+  {
+    "id": "5284ca56-3bb4-460e-a93e-f68f7211c9c5",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "26cdd7f6-441c-4e25-ae09-4ef28811c3c5",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Cash-Flow & Scenario Planner does and its impact on the six measures",
+    "speakerNotes": "Cash-Flow & Scenario Planner connects ledger, bank feeds, receivables and payables. Live 13-week forecast: all 12 entities, refreshed from the bank daily. Floor alerts: any week under the €2.0M floor is flagged. Scenario compare: facility, supplier and collection options costed. Approval and audit trail: whoever drafts can't approve; every step logged. Targets: time to refresh from 4 days to Same day; manual effort a month from 760 h to 190 h; forecast accuracy from 78% to 93%; corrected forecasts from 1 in 6 to 1 in 40; short-notice funding from €1.1M to €0.4M; licence spend a year from €150k to €0. New capability: what-if scenarios for any supplier run or customer delay, costed before anyone commits. Neither is possible in one spreadsheet today."
+  },
+  {
+    "id": "e2719340-6333-49bb-acbd-e2205e453d21",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Funding costs avoided: 30% of the €1.1M spent on short-notice funding is avoided in year 1, 60% from year 2. Hires avoided as the business grows: Entities grow from 12 to 15 over three years (+25%), so the 8-person treasury team would need 2 more analysts. Released treasury time (about 2.3 full-time people) absorbs that, so 1, 2 and then 2 hires at €95k loaded cost are not needed. No redundancies. Controller time released: 40 entity controllers spend 75% less time on the forecast: 3,120 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 25 cash-forecasting add-on seats at €500 a month, switched off mid-year 1. Rework avoided: Corrected entity forecasts fall from 1 in 6 to 1 in 40: 88 fewer a year at 6 hours and €58 an hour, 60% in year 1. Investment: €180k in year 1 for platform, build, integration and training, then €90k a year. Total €3.2M of benefit for €360k invested; payback within 5 months. Customer proof: A UK aerospace firm replaced a one-person Excel model for a few hundred dollars instead of a £45–55k contractor build. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "f2a65ad1-8b3a-4de6-ab2f-2dac454a25d2",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "a83062dd-bbf3-44df-aa0e-7b3225afb9d9",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two treasury analysts build it with Replit Agent. Weeks 2 to 3: pilot. 3 entities run their weekly forecast in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 12 entities; 40 controllers trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: First daily group forecast approved · Mon 1 Feb. Decision: Approve €180k for year 1 and start on 4 January 2027. Owner: Thomas Petit, CFO."
+  }
+]

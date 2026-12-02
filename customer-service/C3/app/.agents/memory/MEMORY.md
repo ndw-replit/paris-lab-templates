@@ -1,0 +1,2 @@
+- [AI evidence quote guard](ai-evidence-quotes.md) — model adds "Agent:" labels to quotes; strip them and return the transcript's exact wording, else drop.
+- [Scripted browser checks](browser-e2e-checks.md) — playwright-core in /tmp + /repl/tools/bin/chromium; ignore dev-overlay "placeholder" false positives.

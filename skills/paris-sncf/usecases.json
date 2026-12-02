@@ -1,0 +1,112 @@
+{
+ "O4": {
+  "app_name": "Asset & Maintenance Tracker",
+  "card": {
+   "en": {
+    "label": "Equipment and assets are tracked in spreadsheets",
+    "description": "Asset & Maintenance Tracker: every asset's service status, overdue work planned before it breaks. A 155-site car-wash chain cut its utility spend by $2.2M a year with Replit apps."
+   },
+   "fr": {
+    "label": "Les équipements sont suivis dans des tableurs",
+    "description": "Suivi des actifs et de la maintenance : état de chaque équipement, retards planifiés avant la panne. Une chaîne de 155 stations de lavage a réduit de 2,2 M$ par an ses factures d'eau et d'énergie."
+   }
+  },
+  "titles": {
+   "app": "Asset Tracker · {{COMPANY}}",
+   "deck": "Asset Tracker deck · {{COMPANY}}",
+   "video": "Asset Tracker video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "operations-agents/O4/app",
+   "deck": "operations-agents/O4/deck"
+  }
+ },
+ "O1": {
+  "app_name": "Request Router",
+  "card": {
+   "en": {
+    "label": "Requests arrive everywhere and wait in inboxes",
+    "description": "Request Router: every request classified and routed by rules, only exceptions reach a manager. An e-commerce tech company (700+ staff) prioritises 30,000+ tasks a year with its task engines."
+   },
+   "fr": {
+    "label": "Les demandes arrivent de partout et attendent dans les boîtes",
+    "description": "Routeur de demandes : chaque demande classée et routée par règles, seules les exceptions remontent. Une entreprise tech e-commerce (700+ salariés) priorise plus de 30 000 tâches par an avec ses moteurs de tâches."
+   }
+  },
+  "titles": {
+   "app": "Request Router · {{COMPANY}}",
+   "deck": "Request Router deck · {{COMPANY}}",
+   "video": "Request Router video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "operations-agents/O1/app",
+   "deck": "operations-agents/O1/deck"
+  }
+ },
+ "O2": {
+  "app_name": "Dispatch Board",
+  "card": {
+   "en": {
+    "label": "Dispatch and scheduling run on phone calls",
+    "description": "Dispatch Board: jobs, crews and vehicles on one board, conflicts caught the night before. A helicopter operator's dispatch app can get firefighting crews to a fire about 30 minutes sooner."
+   },
+   "fr": {
+    "label": "Le dispatch et la planification se font par téléphone",
+    "description": "Tableau de dispatch : interventions, équipes et véhicules sur un tableau, conflits repérés la veille. L'app d'un opérateur d'hélicoptères peut amener les pompiers sur un feu environ 30 minutes plus tôt."
+   }
+  },
+  "titles": {
+   "app": "Dispatch Board · {{COMPANY}}",
+   "deck": "Dispatch Board deck · {{COMPANY}}",
+   "video": "Dispatch Board video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "operations-agents/O2/app",
+   "deck": "operations-agents/O2/deck"
+  }
+ },
+ "O3": {
+  "app_name": "Document-to-Action Reader",
+  "card": {
+   "en": {
+    "label": "Long documents hide the work",
+    "description": "Document-to-Action Reader: contracts turned into owned, dated obligations. A US electrical contractor cut a 160-page schedule review from 12–14 hours to 6 minutes."
+   },
+   "fr": {
+    "label": "Les longs documents cachent le travail à faire",
+    "description": "Lecteur document-action : contrats transformés en obligations datées, avec responsables. Un installateur électrique américain : l'analyse d'un planning de 160 pages passe de 12–14 heures à 6 minutes."
+   }
+  },
+  "titles": {
+   "app": "Document Reader · {{COMPANY}}",
+   "deck": "Document Reader deck · {{COMPANY}}",
+   "video": "Document Reader video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "operations-agents/O3/app",
+   "deck": "operations-agents/O3/deck"
+  }
+ },
+ "O5": {
+  "app_name": "Compliance Checker",
+  "card": {
+   "en": {
+    "label": "Compliance checks are manual and late",
+    "description": "Compliance Checker: supplier documents checked continuously, gaps chased before they block work. A pharma-data company expects to save at least a day on every compliance review."
+   },
+   "fr": {
+    "label": "Les contrôles de conformité sont manuels et tardifs",
+    "description": "Contrôle de conformité : documents fournisseurs vérifiés en continu, écarts relancés avant blocage. Une société de données pharma prévoit au moins une journée gagnée par revue de conformité."
+   }
+  },
+  "titles": {
+   "app": "Compliance Checker · {{COMPANY}}",
+   "deck": "Compliance Checker deck · {{COMPANY}}",
+   "video": "Compliance Checker video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "operations-agents/O5/app",
+   "deck": "operations-agents/O5/deck"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Candidate Shortlister"
+description = "Candidate Shortlister for Kestrel Facilities (Lyon). Recruiters screen HVAC technician applications against published must-have criteria, draft evidence-based assessments with AI, and route shortlist decisions through a Draft → Submitted → Approved/Rejected workflow with segregation of duties, audit trail, simulated integrations, roles and EN/FR UI."
+version = "1.0.0"
+id = "artifacts/candidate-shortlister"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24439
+
+[services.development]
+run = "pnpm --filter @workspace/candidate-shortlister run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/candidate-shortlister", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/candidate-shortlister/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24439"
+BASE_PATH = "/"

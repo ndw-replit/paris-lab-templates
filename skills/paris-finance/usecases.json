@@ -1,0 +1,112 @@
+{
+ "F1": {
+  "app_name": "Budget vs Actuals Cockpit",
+  "card": {
+   "en": {
+    "label": "Budget reports arrive late and live in spreadsheets",
+    "description": "Budget vs Actuals Cockpit: overspends flagged at close, AI-drafted commentary, sign-off by day 2. A US media company ($60M revenue) is on track to save $100k a month with its budget app."
+   },
+   "fr": {
+    "label": "Les reportings budgétaires arrivent tard, dans des tableurs",
+    "description": "Pilotage budget vs réel : dépassements signalés, commentaires rédigés par l'IA, validés en 2 jours. Un groupe média américain (60 M$ de CA) est en passe d'économiser 100 k$ par mois avec son app budgétaire."
+   }
+  },
+  "titles": {
+   "app": "Budget Cockpit · {{COMPANY}}",
+   "deck": "Budget Cockpit deck · {{COMPANY}}",
+   "video": "Budget Cockpit video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "finance/F1/app",
+   "deck": "finance/F1/deck"
+  }
+ },
+ "F2": {
+  "app_name": "AP Inbox",
+  "card": {
+   "en": {
+    "label": "Supplier invoices pile up in a shared mailbox",
+    "description": "AP Inbox: invoices matched to purchase orders, duplicates and price gaps stopped before payment. A services firm processed $1M+ of invoices with OCR during an ERP outage."
+   },
+   "fr": {
+    "label": "Les factures fournisseurs s'empilent dans une boîte partagée",
+    "description": "Boîte factures fournisseurs : rapprochement avec les commandes, doublons et écarts bloqués. Une société de services a traité plus d'1 M$ de factures par OCR pendant une panne de son ERP."
+   }
+  },
+  "titles": {
+   "app": "AP Inbox · {{COMPANY}}",
+   "deck": "AP Inbox deck · {{COMPANY}}",
+   "video": "AP Inbox video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "finance/F2/app",
+   "deck": "finance/F2/deck"
+  }
+ },
+ "F3": {
+  "app_name": "Cash-Flow & Scenario Planner",
+  "card": {
+   "en": {
+    "label": "Forecasts depend on one fragile Excel model",
+    "description": "Cash-Flow & Scenario Planner: 13-week cash against the floor, base vs downside. A UK aerospace firm replaced a one-person Excel model for a few hundred dollars instead of a £45–55k contractor build."
+   },
+   "fr": {
+    "label": "Les prévisions reposent sur un fichier Excel fragile",
+    "description": "Trésorerie et scénarios : 13 semaines face au seuil minimum, base et dégradé. Un industriel aéronautique britannique a remplacé un modèle Excel fragile pour quelques centaines de dollars, au lieu d'un développement à 45–55 k£."
+   }
+  },
+  "titles": {
+   "app": "Cash Planner · {{COMPANY}}",
+   "deck": "Cash Planner deck · {{COMPANY}}",
+   "video": "Cash Planner video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "finance/F3/app",
+   "deck": "finance/F3/deck"
+  }
+ },
+ "F4": {
+  "app_name": "Close Tracker",
+  "card": {
+   "en": {
+    "label": "Month-end close runs on checklists and email",
+    "description": "Close Tracker: every close task, owner and blocker in one place, close cut from 10 days to 5. A US marketing group built close automation for 15+ business units, aiming to cut each step from 1–3 hours to about 1."
+   },
+   "fr": {
+    "label": "La clôture mensuelle tourne sur checklists et e-mails",
+    "description": "Suivi de clôture : tâches, responsables et blocages au même endroit, clôture ramenée de 10 à 5 jours. Un groupe marketing américain a créé un outil de clôture pour plus de 15 entités, avec l'objectif de passer chaque étape de 1–3 heures à environ 1 heure."
+   }
+  },
+  "titles": {
+   "app": "Close Tracker · {{COMPANY}}",
+   "deck": "Close Tracker deck · {{COMPANY}}",
+   "video": "Close Tracker video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "finance/F4/app",
+   "deck": "finance/F4/deck"
+  }
+ },
+ "F5": {
+  "app_name": "Payroll & Expense Audit Checker",
+  "card": {
+   "en": {
+    "label": "Compliance and audit checks eat hours of manual review",
+    "description": "Payroll & Expense Audit Checker: every line checked against policy, with evidence. A US electrical contractor (3,600 staff) cut payroll audits from 4–8 hours a project to near-instant, an 85% efficiency gain."
+   },
+   "fr": {
+    "label": "Les contrôles de conformité prennent des heures de revue manuelle",
+    "description": "Contrôle paie et frais : chaque ligne vérifiée selon la politique, avec preuves. Un installateur électrique américain (3 600 salariés) : audits de paie de 4–8 heures par projet à quasi instantané, 85 % de gain d'efficacité."
+   }
+  },
+  "titles": {
+   "app": "Audit Checker · {{COMPANY}}",
+   "deck": "Audit Checker deck · {{COMPANY}}",
+   "video": "Audit Checker video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "finance/F5/app",
+   "deck": "finance/F5/deck"
+  }
+ }
+}

@@ -1,0 +1,207 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations (Replit AI Integrations)
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/service-plan:
+    post:
+      operationId: draftServicePlan
+      tags: [ai]
+      summary: Draft a site-grouped service plan for selected overdue assets
+      description: >
+        Calls a fast LLM through Replit AI Integrations and returns proposed
+        booking scopes, priorities and priority notes grouped by site, written
+        in the requested UI language. The result is a draft for the planner to
+        edit; it never confirms bookings or marks services done.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServicePlanRequest"
+      responses:
+        "200":
+          description: Draft service plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServicePlanDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed or returned an unusable response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    ServicePlanAssetInput:
+      type: object
+      properties:
+        assetId:
+          type: string
+        type:
+          type: string
+        site:
+          type: string
+        criticality:
+          type: string
+          description: "safety_critical | high | standard"
+        lastService:
+          type: string
+          description: ISO date of last recorded service (historical, not completion evidence)
+        nextDue:
+          type: string
+          description: ISO date the next service was due
+        daysOverdue:
+          type: integer
+      required:
+        - assetId
+        - type
+        - site
+        - criticality
+        - lastService
+        - nextDue
+        - daysOverdue
+    ServicePlanTechnicianInput:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+      required:
+        - name
+        - role
+    ServicePlanRequest:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        today:
+          type: string
+          description: ISO date treated as today
+        assets:
+          type: array
+          minItems: 1
+          maxItems: 60
+          items:
+            $ref: "#/components/schemas/ServicePlanAssetInput"
+        technicians:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/ServicePlanTechnicianInput"
+        companyName:
+          type: string
+      required:
+        - language
+        - today
+        - assets
+        - technicians
+        - companyName
+    ServicePlanBooking:
+      type: object
+      properties:
+        assetId:
+          type: string
+        priority:
+          type: string
+          enum: [P1, P2, P3]
+        scope:
+          type: string
+          description: Proposed service scope wording for the booking
+        suggestedTechnician:
+          type: string
+        suggestedDate:
+          type: string
+          description: Proposed ISO date (YYYY-MM-DD) for the visit
+        rationale:
+          type: string
+      required:
+        - assetId
+        - priority
+        - scope
+        - suggestedTechnician
+        - suggestedDate
+        - rationale
+    ServicePlanSiteGroup:
+      type: object
+      properties:
+        site:
+          type: string
+        priorityNote:
+          type: string
+        bookings:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServicePlanBooking"
+      required:
+        - site
+        - priorityNote
+        - bookings
+    ServicePlanDraft:
+      type: object
+      properties:
+        summary:
+          type: string
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServicePlanSiteGroup"
+        model:
+          type: string
+        generatedAt:
+          type: string
+        language:
+          type: string
+          enum: [en, fr]
+      required:
+        - summary
+        - groups
+        - model
+        - generatedAt
+        - language

@@ -1,0 +1,1 @@
+- [Deck branding and copy rules](deck-branding-and-copy-rules.md) — one-file rebrand, forbidden words, facts-only copy, no publishing for the Request Router deck.

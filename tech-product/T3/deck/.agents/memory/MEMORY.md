@@ -1,0 +1,1 @@
+- [Deck content rules](deck-content-rules.md) — banned words (demo/sample/mock/test…), facts-only copy, single rebrand file for the Legacy Rebuilder deck.

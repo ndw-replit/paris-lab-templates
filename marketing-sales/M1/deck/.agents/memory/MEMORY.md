@@ -1,0 +1,1 @@
+- [Campaign Launchpad deck rules](launchpad-deck-rules.md) — banned words, supplied-facts-only, single rebrand file, never publish.

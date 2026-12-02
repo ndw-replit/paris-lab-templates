@@ -1,0 +1,116 @@
+{
+ "S1": {
+  "app_name": "Workforce Dashboard",
+  "card": {
+   "en": {
+    "label": "Forecast headcount from business activity",
+    "description": "Workforce Forecast: the headcount and skills each site needs from planned activity, compared with today's team."
+   },
+   "fr": {
+    "label": "Prévoir les effectifs selon l'activité",
+    "description": "Prévision des effectifs : les effectifs et compétences nécessaires par site selon l'activité prévue, comparés à l'équipe actuelle."
+   }
+  },
+  "titles": {
+   "app": "Workforce Forecast · {{COMPANY}}",
+   "deck": "Workforce Forecast deck · {{COMPANY}}",
+   "video": "Workforce Forecast video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H5/app",
+   "deck": "hr-talent/H5/deck"
+  },
+  "focus": "Their priority for this session: forecasting the headcount and capability each site needs from planned business activity, compared with today's team."
+ },
+ "S2": {
+  "app_name": "Training & Certification Tracker",
+  "card": {
+   "en": {
+    "label": "Close skills gaps: training or experience",
+    "description": "Skills Gap Tracker: required versus current capability by role, and whether training or field experience closes each gap."
+   },
+   "fr": {
+    "label": "Combler les écarts de compétences",
+    "description": "Suivi des écarts de compétences : exigences et capacités actuelles par poste, et si la formation ou l'expérience terrain comble chaque écart."
+   }
+  },
+  "titles": {
+   "app": "Skills Gap Tracker · {{COMPANY}}",
+   "deck": "Skills Gap Tracker deck · {{COMPANY}}",
+   "video": "Skills Gap Tracker video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H4/app",
+   "deck": "hr-talent/H4/deck"
+  },
+  "focus": "Their priority for this session: identifying the gap between what each role requires and current capability, and whether training or experience closes it."
+ },
+ "S3": {
+  "app_name": "Candidate Shortlister",
+  "card": {
+   "en": {
+    "label": "Redeploy people before hiring",
+    "description": "Internal Talent Match: existing people scored against an open role, so a move or a shared assignment comes before a new hire."
+   },
+   "fr": {
+    "label": "Redéployer avant de recruter",
+    "description": "Mobilité interne : les collaborateurs existants évalués pour un poste ouvert, pour qu'une mobilité ou un partage passe avant un recrutement."
+   }
+  },
+  "titles": {
+   "app": "Internal Talent Match · {{COMPANY}}",
+   "deck": "Internal Talent Match deck · {{COMPANY}}",
+   "video": "Internal Talent Match video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H3/app",
+   "deck": "hr-talent/H3/deck"
+  },
+  "focus": "Their priority for this session: redeploying or sharing existing people rather than automatically hiring or training. Treat the candidates as existing employees from other teams and sites."
+ },
+ "S4": {
+  "app_name": "Workforce Dashboard",
+  "card": {
+   "en": {
+    "label": "Optimise workforce cost and pay",
+    "description": "Workforce Cost Planner: compensation cost by site and what each staffing option costs: hire, train or redeploy."
+   },
+   "fr": {
+    "label": "Optimiser coûts et rémunérations",
+    "description": "Pilotage des coûts : coût des rémunérations par site et coût de chaque option : recruter, former ou redéployer."
+   }
+  },
+  "titles": {
+   "app": "Workforce Cost Planner · {{COMPANY}}",
+   "deck": "Workforce Cost Planner deck · {{COMPANY}}",
+   "video": "Workforce Cost Planner video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H5/app",
+   "deck": "hr-talent/H5/deck"
+  },
+  "focus": "Their priority for this session: compensation and cost as an optimisation factor, comparing what each staffing option costs: hire, train or redeploy."
+ },
+ "H1": {
+  "app_name": "Onboarding Hub",
+  "card": {
+   "en": {
+    "label": "New hires spend week one chasing information",
+    "description": "Onboarding Hub: every starter's checklist, buddy and training ready before day one. A luxury hotel group is building its procedures platform for 40+ hotels on Replit."
+   },
+   "fr": {
+    "label": "Les nouveaux arrivants passent leur première semaine à chercher l'information",
+    "description": "Hub d'intégration : checklist, parrain et formations prêts avant le premier jour. Un groupe hôtelier de luxe construit sur Replit sa plateforme de procédures pour plus de 40 hôtels."
+   }
+  },
+  "titles": {
+   "app": "Onboarding Hub · {{COMPANY}}",
+   "deck": "Onboarding Hub deck · {{COMPANY}}",
+   "video": "Onboarding Hub video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H1/app",
+   "deck": "hr-talent/H1/deck"
+  }
+ }
+}

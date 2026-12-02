@@ -1,0 +1,2 @@
+- [AI brief drafting model choice](ai-brief-drafting.md) — gpt-5.4-mini, reasoning "none" (~8 s); prompt must force € and French date formatting; no fallback text on failure.
+- [Verifying role-specific UI](browser-verification.md) — playwright-core in /tmp + system Chromium to test roles, SoD and FR; screenshot tool can't set localStorage.

@@ -1,0 +1,1 @@
+- [Request Router decisions](request-router-decisions.md) — seeded SoD case (RQ-708), permission choices not given by user, reset semantics, AI safety-flag prompt guidance.

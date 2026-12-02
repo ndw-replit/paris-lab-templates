@@ -1,0 +1,1 @@
+- [Browser E2E testing recipe](e2e-browser-testing.md) — playwright-core + /repl/tools/bin/chromium in /tmp clicks through roles/approvals; Escape closes modal sheets first.

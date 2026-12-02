@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Custom CRM & Pipeline"
+description = "Custom CRM & Pipeline for Kestrel Facilities, a Lyon-based facilities and field-services company. An executive workspace covering pipeline overview, accounts and deals, a pipeline board, a stale-deal recovery queue with approval workflow and weekly digest, an immutable audit trail and an admin area with simulated integrations and a role permission matrix. Bilingual EN/FR, role-based, built-in data persisted in the browser."
+version = "1.0.0"
+id = "artifacts/crm"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22444
+
+[services.development]
+run = "pnpm --filter @workspace/crm run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/crm", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/crm/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22444"
+BASE_PATH = "/"

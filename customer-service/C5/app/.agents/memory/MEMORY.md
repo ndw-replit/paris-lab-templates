@@ -1,0 +1,2 @@
+- [AI model speed](ai-model-speed.md) — use gpt-5.4-mini for gap drafts (~3 s); gpt-5-mini minimal took ~11 s, too slow for live workshops.
+- [Workspace quirks](workspace-quirks.md) — foreign "Budget cockpit" artifact also at "/" (leave it); headless Playwright recipe for click-through checks.

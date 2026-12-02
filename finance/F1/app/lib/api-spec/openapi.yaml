@@ -1,0 +1,170 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI-assisted drafting
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/commentary-draft:
+    post:
+      operationId: draftCommentary
+      tags: [ai]
+      summary: Draft a variance commentary with AI
+      description: Writes a two-to-three-sentence variance commentary for one cost centre and month from its numbers, the owner's email and any service-ticket trend, in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentaryDraftInput"
+      responses:
+        "200":
+          description: Draft commentary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommentaryDraft"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    MonthFigure:
+      type: object
+      description: Budget and actual for one month (EUR thousands)
+      properties:
+        month:
+          type: string
+          description: Month in YYYY-MM format
+        budgetEurK:
+          type: number
+        actualEurK:
+          type: number
+        variancePct:
+          type: number
+      required: [month, budgetEurK, actualEurK, variancePct]
+    TicketMonth:
+      type: object
+      description: Service tickets by category for one month
+      properties:
+        month:
+          type: string
+          description: Month in YYYY-MM format
+        emergencyCallOuts:
+          type: integer
+        plannedMaintenance:
+          type: integer
+        repairRequests:
+          type: integer
+      required: [month, emergencyCallOuts, plannedMaintenance, repairRequests]
+    OwnerEmail:
+      type: object
+      properties:
+        date:
+          type: string
+        from:
+          type: string
+        subject:
+          type: string
+        body:
+          type: string
+      required: [date, from, subject, body]
+    CommentaryDraftInput:
+      type: object
+      properties:
+        companyName:
+          type: string
+        costCentre:
+          type: string
+        month:
+          type: string
+          description: Month in YYYY-MM format
+        budgetEurK:
+          type: number
+        actualEurK:
+          type: number
+        varianceEurK:
+          type: number
+        variancePct:
+          type: number
+        ownerName:
+          type: string
+        trend:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthFigure"
+        ownerEmail:
+          oneOf:
+            - $ref: "#/components/schemas/OwnerEmail"
+            - type: "null"
+        ticketTrend:
+          type: array
+          items:
+            $ref: "#/components/schemas/TicketMonth"
+        language:
+          type: string
+          enum: [en, fr]
+      required:
+        - costCentre
+        - month
+        - budgetEurK
+        - actualEurK
+        - varianceEurK
+        - variancePct
+        - ownerName
+        - language
+    CommentaryDraft:
+      type: object
+      properties:
+        text:
+          type: string
+        model:
+          type: string
+        language:
+          type: string
+          enum: [en, fr]
+      required: [text, model, language]

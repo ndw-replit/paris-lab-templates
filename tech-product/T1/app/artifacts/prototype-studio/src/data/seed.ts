@@ -1,0 +1,586 @@
+/**
+ * Seed data — the single source for every record in the workspace.
+ * Changes are kept in localStorage; "Reset workspace" restores exactly this.
+ *
+ * Fixed facts (do not change): 25 manager comments from the HubSpot survey;
+ * theme counts arrival visibility 7, receipt confirmation 5, phone booking 4;
+ * the Kestrel Fix pilot brief proposes 5 pilot sites, 2 weeks, halving phone bookings.
+ * Business date: Friday 27 November 2026 (see src/lib/clock.ts).
+ */
+import { brand } from '@/config/brand';
+import type {
+  AppNotification,
+  BriefStoryEntry,
+  AuditEntry,
+  BacklogItem,
+  Booking,
+  Building,
+  FeedbackComment,
+  Integration,
+  Person,
+  ProductBrief,
+  Technician,
+  Theme,
+  UserStory,
+  WorkspaceData,
+} from '@/lib/types';
+
+const email = (first: string, last: string) =>
+  `${first}.${last}@${brand.emailDomain}`.toLowerCase();
+
+const people: Person[] = [
+  {
+    id: 'sofia',
+    name: 'Sofia Rinaldi',
+    role: 'itDirector',
+    email: email('sofia', 'rinaldi'),
+    initials: 'SR',
+  },
+  {
+    id: 'camille',
+    name: 'Camille Roux',
+    role: 'productManager',
+    email: email('camille', 'roux'),
+    initials: 'CR',
+  },
+  {
+    id: 'nadia',
+    name: 'Nadia Haddad',
+    role: 'customerServiceLead',
+    email: email('nadia', 'haddad'),
+    initials: 'NH',
+  },
+  {
+    id: 'paul',
+    name: 'Paul Girard',
+    role: 'internalAudit',
+    email: email('paul', 'girard'),
+    initials: 'PG',
+  },
+];
+
+/** The person selected on first load. */
+export const DEFAULT_PERSON_ID = 'camille' as const;
+
+/** Client buildings. The five pilot sites together receive 118 phone bookings per fortnight. */
+const buildings: Building[] = [
+  { id: 'BLD-01', name: 'Part-Dieu Office Campus', region: 'Lyon', siteType: 'office', phoneBookingsPerFortnight: 31, managerName: 'Hélène Marchand' },
+  { id: 'BLD-02', name: 'Gerland Transit Hub', region: 'Lyon', siteType: 'station', phoneBookingsPerFortnight: 27, managerName: 'Olivier Brun' },
+  { id: 'BLD-03', name: 'Confluence Medical Centre', region: 'Lyon', siteType: 'hospital', phoneBookingsPerFortnight: 22, managerName: 'Claire Dumas' },
+  { id: 'BLD-04', name: 'Croix-Rousse School Group', region: 'Lyon', siteType: 'school', phoneBookingsPerFortnight: 14, managerName: 'Marc Lefèvre' },
+  { id: 'BLD-05', name: 'Europole Business Park', region: 'Grenoble', siteType: 'office', phoneBookingsPerFortnight: 19, managerName: 'Sandrine Petit' },
+  { id: 'BLD-06', name: 'Alpes Clinical Annex', region: 'Grenoble', siteType: 'hospital', phoneBookingsPerFortnight: 24, managerName: 'Yann Chevalier' },
+  { id: 'BLD-07', name: 'Lakeside School Campus', region: 'Annecy', siteType: 'school', phoneBookingsPerFortnight: 18, managerName: 'Émilie Garnier' },
+  { id: 'BLD-08', name: 'Annecy Rail Interchange', region: 'Annecy', siteType: 'station', phoneBookingsPerFortnight: 16, managerName: 'Laurent Roche' },
+  { id: 'BLD-09', name: 'Carnot Office Centre', region: 'Saint-Etienne', siteType: 'office', phoneBookingsPerFortnight: 18, managerName: 'Agnès Faure' },
+  { id: 'BLD-10', name: 'Châteaucreux Transit Hub', region: 'Saint-Etienne', siteType: 'station', phoneBookingsPerFortnight: 15, managerName: 'Bruno Mercier' },
+];
+
+export const PILOT_SITE_IDS = ['BLD-01', 'BLD-02', 'BLD-06', 'BLD-07', 'BLD-09'];
+
+const themes: Theme[] = [
+  { id: 'arrival', priority: 'critical', ownerId: 'camille', backlogItemId: 'KF-101' },
+  { id: 'receipt', priority: 'high', ownerId: 'nadia', backlogItemId: 'KF-102' },
+  { id: 'phone', priority: 'high', ownerId: 'camille', backlogItemId: 'KF-103' },
+  { id: 'photos', priority: 'medium', ownerId: 'nadia', backlogItemId: 'KF-104' },
+  { id: 'slots', priority: 'medium', ownerId: 'camille', backlogItemId: 'KF-105' },
+  { id: 'history', priority: 'low', ownerId: 'nadia', backlogItemId: 'KF-106' },
+  { id: 'invoices', priority: 'low', ownerId: 'nadia', backlogItemId: null },
+];
+
+const backlog: BacklogItem[] = [
+  { id: 'KF-101', title: 'Live technician ETA and arrival tracking', themeId: 'arrival', status: 'inProgress' },
+  { id: 'KF-102', title: 'Instant confirmation when a repair request is received', themeId: 'receipt', status: 'backlog' },
+  { id: 'KF-103', title: 'Self-service repair booking without a phone call', themeId: 'phone', status: 'inProgress' },
+  { id: 'KF-104', title: 'Photo attachments on repair requests', themeId: 'photos', status: 'backlog' },
+  { id: 'KF-105', title: 'Building managers choose their own visit slot', themeId: 'slots', status: 'backlog' },
+  { id: 'KF-106', title: 'Repair history per building', themeId: 'history', status: 'backlog' },
+];
+
+/** Building manager feedback survey (HubSpot) — 25 comments, kept exactly as received. */
+const comments: FeedbackComment[] = [
+  { id: 'FB-21', siteType: 'office', comment: 'I cannot see the repair history for each of my buildings – again this month', satisfaction: 2, themeId: 'history', backlogItemId: null, source: 'HubSpot', receivedAt: '2026-11-18T09:40:00+01:00' },
+  { id: 'FB-11', siteType: 'station', comment: 'I never know whether my repair request was received (school site)', satisfaction: 1, themeId: 'receipt', backlogItemId: 'KF-102', source: 'HubSpot', receivedAt: '2026-11-10T10:05:00+01:00' },
+  { id: 'FB-01', siteType: 'office', comment: 'I call three times before anyone tells me when the technician will arrive', satisfaction: 2, themeId: 'arrival', backlogItemId: 'KF-101', source: 'HubSpot', receivedAt: '2026-11-02T09:12:00+01:00' },
+  { id: 'FB-23', siteType: 'station', comment: 'I would like to choose the time slot myself – again this month', satisfaction: 1, themeId: 'slots', backlogItemId: 'KF-105', source: 'HubSpot', receivedAt: '2026-11-19T14:22:00+01:00' },
+  { id: 'FB-13', siteType: 'office', comment: 'Booking a visit by phone takes ten minutes or more', satisfaction: 2, themeId: 'phone', backlogItemId: 'KF-103', source: 'HubSpot', receivedAt: '2026-11-12T08:55:00+01:00' },
+  { id: 'FB-02', siteType: 'hospital', comment: 'I call three times before anyone tells me when the technician will arrive – again this month', satisfaction: 3, themeId: 'arrival', backlogItemId: 'KF-101', source: 'HubSpot', receivedAt: '2026-11-02T11:30:00+01:00' },
+  { id: 'FB-15', siteType: 'station', comment: 'Booking a visit by phone takes ten minutes or more, which is frustrating', satisfaction: 1, themeId: 'phone', backlogItemId: 'KF-103', source: 'HubSpot', receivedAt: '2026-11-13T09:18:00+01:00' },
+  { id: 'FB-17', siteType: 'office', comment: 'Let me attach photos so the technician brings the right part', satisfaction: 2, themeId: 'photos', backlogItemId: 'KF-104', source: 'HubSpot', receivedAt: '2026-11-16T10:47:00+01:00' },
+  { id: 'FB-20', siteType: 'school', comment: 'I cannot see the repair history for each of my buildings', satisfaction: 2, themeId: 'history', backlogItemId: null, source: 'HubSpot', receivedAt: '2026-11-17T15:02:00+01:00' },
+  { id: 'FB-04', siteType: 'school', comment: 'I call three times before anyone tells me when the technician will arrive (school site)', satisfaction: 2, themeId: 'arrival', backlogItemId: 'KF-101', source: 'HubSpot', receivedAt: '2026-11-03T13:40:00+01:00' },
+  { id: 'FB-19', siteType: 'station', comment: 'Let me attach photos so the technician brings the right part, which is frustrating', satisfaction: 1, themeId: 'photos', backlogItemId: null, source: 'HubSpot', receivedAt: '2026-11-17T08:31:00+01:00' },
+  { id: 'FB-03', siteType: 'station', comment: 'I call three times before anyone tells me when the technician will arrive, which is frustrating', satisfaction: 1, themeId: 'arrival', backlogItemId: 'KF-101', source: 'HubSpot', receivedAt: '2026-11-03T08:20:00+01:00' },
+  { id: 'FB-05', siteType: 'office', comment: 'I call three times before anyone tells me when the technician will arrive (office site)', satisfaction: 2, themeId: 'arrival', backlogItemId: 'KF-101', source: 'HubSpot', receivedAt: '2026-11-04T16:05:00+01:00' },
+  { id: 'FB-22', siteType: 'hospital', comment: 'I would like to choose the time slot myself', satisfaction: 3, themeId: 'slots', backlogItemId: 'KF-105', source: 'HubSpot', receivedAt: '2026-11-19T09:10:00+01:00' },
+  { id: 'FB-08', siteType: 'school', comment: 'I never know whether my repair request was received', satisfaction: 2, themeId: 'receipt', backlogItemId: 'KF-102', source: 'HubSpot', receivedAt: '2026-11-06T10:25:00+01:00' },
+  { id: 'FB-25', siteType: 'office', comment: 'Invoices arrive weeks after the repair – again this month', satisfaction: 2, themeId: 'invoices', backlogItemId: null, source: 'HubSpot', receivedAt: '2026-11-20T11:48:00+01:00' },
+  { id: 'FB-10', siteType: 'hospital', comment: 'I never know whether my repair request was received, which is frustrating', satisfaction: 3, themeId: 'receipt', backlogItemId: 'KF-102', source: 'HubSpot', receivedAt: '2026-11-09T14:12:00+01:00' },
+  { id: 'FB-14', siteType: 'hospital', comment: 'Booking a visit by phone takes ten minutes or more – again this month', satisfaction: 3, themeId: 'phone', backlogItemId: 'KF-103', source: 'HubSpot', receivedAt: '2026-11-12T15:36:00+01:00' },
+  { id: 'FB-18', siteType: 'hospital', comment: 'Let me attach photos so the technician brings the right part – again this month', satisfaction: 3, themeId: 'photos', backlogItemId: 'KF-104', source: 'HubSpot', receivedAt: '2026-11-16T13:09:00+01:00' },
+  { id: 'FB-16', siteType: 'school', comment: 'Booking a visit by phone takes ten minutes or more (school site)', satisfaction: 2, themeId: 'phone', backlogItemId: 'KF-103', source: 'HubSpot', receivedAt: '2026-11-13T16:44:00+01:00' },
+  { id: 'FB-24', siteType: 'school', comment: 'Invoices arrive weeks after the repair', satisfaction: 2, themeId: 'invoices', backlogItemId: null, source: 'HubSpot', receivedAt: '2026-11-20T08:15:00+01:00' },
+  { id: 'FB-09', siteType: 'office', comment: 'I never know whether my repair request was received – again this month', satisfaction: 2, themeId: 'receipt', backlogItemId: 'KF-102', source: 'HubSpot', receivedAt: '2026-11-09T09:03:00+01:00' },
+  { id: 'FB-06', siteType: 'hospital', comment: 'I call three times before anyone tells me when the technician will arrive, please fix this', satisfaction: 3, themeId: 'arrival', backlogItemId: 'KF-101', source: 'HubSpot', receivedAt: '2026-11-05T10:58:00+01:00' },
+  { id: 'FB-12', siteType: 'school', comment: 'I never know whether my repair request was received (office site)', satisfaction: 2, themeId: 'receipt', backlogItemId: 'KF-102', source: 'HubSpot', receivedAt: '2026-11-10T15:27:00+01:00' },
+  { id: 'FB-07', siteType: 'station', comment: 'I call three times before anyone tells me when the technician will arrive for urgent jobs', satisfaction: 1, themeId: 'arrival', backlogItemId: 'KF-101', source: 'HubSpot', receivedAt: '2026-11-05T17:21:00+01:00' },
+];
+
+const stories: UserStory[] = [
+  {
+    id: 'US-01',
+    title: 'See when the technician will arrive',
+    story: 'As a building manager, I want to see when my technician will arrive so that I no longer have to call to chase the visit.',
+    themeId: 'arrival',
+    commentIds: ['FB-01', 'FB-02', 'FB-03', 'FB-04', 'FB-05', 'FB-06', 'FB-07'],
+    acceptanceCriteria: [
+      "Once a visit is scheduled, the manager sees the technician's name and a two-hour arrival window.",
+      'When the technician sets off, the status changes to On the way with an updated arrival time.',
+      'The manager is notified when the visit is completed, with a short visit summary.',
+    ],
+    ownerId: 'camille',
+    backlogItemId: 'KF-101',
+    createdBy: 'camille',
+    createdAt: '2026-11-19T10:15:00+01:00',
+    updatedBy: 'camille',
+    updatedAt: '2026-11-24T14:05:00+01:00',
+  },
+  {
+    id: 'US-02',
+    title: 'Get confirmation that a request was received',
+    story: 'As a building manager, I want an instant confirmation with a reference number when I report a problem so that I know my request was received.',
+    themeId: 'receipt',
+    commentIds: ['FB-08', 'FB-09', 'FB-10', 'FB-11', 'FB-12'],
+    acceptanceCriteria: [
+      'A reference number is shown on screen as soon as the request is submitted.',
+      'A confirmation email is sent to the manager within one minute.',
+      'The request appears in the tracking list with the status Received.',
+    ],
+    ownerId: 'nadia',
+    backlogItemId: 'KF-102',
+    createdBy: 'camille',
+    createdAt: '2026-11-19T10:32:00+01:00',
+    updatedBy: 'nadia',
+    updatedAt: '2026-11-23T09:50:00+01:00',
+  },
+  {
+    id: 'US-03',
+    title: 'Book a repair without calling',
+    story: 'As a building manager, I want to book a repair visit online in a few minutes so that I no longer spend ten minutes or more on the phone.',
+    themeId: 'phone',
+    commentIds: ['FB-13', 'FB-14', 'FB-15', 'FB-16'],
+    acceptanceCriteria: [
+      'A booking can be completed in under three minutes, in three steps.',
+      'The manager picks a morning or afternoon slot from the next ten working days.',
+      'No phone call is needed to confirm the booking.',
+    ],
+    ownerId: 'camille',
+    backlogItemId: 'KF-103',
+    createdBy: 'camille',
+    createdAt: '2026-11-19T10:48:00+01:00',
+    updatedBy: 'camille',
+    updatedAt: '2026-11-24T14:20:00+01:00',
+  },
+  {
+    id: 'US-04',
+    title: 'Attach a photo to a repair request',
+    story: 'As a building manager, I want to attach a photo when I report a problem so that the technician brings the right part.',
+    themeId: 'photos',
+    commentIds: ['FB-17', 'FB-18'],
+    acceptanceCriteria: [
+      'One photo (JPG or PNG, up to 10 MB) can be attached when reporting a problem.',
+      'The photo is visible to the assigned technician before the visit.',
+      'The photo stays with the booking after the visit.',
+    ],
+    ownerId: 'nadia',
+    backlogItemId: 'KF-104',
+    createdBy: 'camille',
+    createdAt: '2026-11-20T09:05:00+01:00',
+    updatedBy: 'nadia',
+    updatedAt: '2026-11-23T10:12:00+01:00',
+  },
+  {
+    id: 'US-05',
+    title: 'Choose my own visit slot',
+    story: 'As a building manager, I want to choose the visit time slot myself so that someone is on site to let the technician in.',
+    themeId: 'slots',
+    commentIds: ['FB-22', 'FB-23'],
+    acceptanceCriteria: [
+      'Morning (8:00–12:00) and afternoon (13:30–17:30) slots are offered.',
+      'Fully booked slots are shown as unavailable.',
+      'The manager can change the slot up to 24 hours before the visit.',
+    ],
+    ownerId: 'camille',
+    backlogItemId: 'KF-105',
+    createdBy: 'camille',
+    createdAt: '2026-11-20T09:22:00+01:00',
+    updatedBy: 'camille',
+    updatedAt: '2026-11-20T09:22:00+01:00',
+  },
+];
+
+const briefStory = (id: string): BriefStoryEntry => {
+  const s = stories.find((x) => x.id === id)!;
+  return {
+    storyId: s.id,
+    title: s.title,
+    story: s.story,
+    acceptanceCriteria: [...s.acceptanceCriteria],
+  };
+};
+
+const briefs: ProductBrief[] = [
+  {
+    id: 'BR-001',
+    title: 'Kestrel Fix pilot',
+    productName: brand.pilotProductName,
+    version: 2,
+    status: 'draft',
+    goal: 'Let building managers book, follow and confirm repairs themselves in Kestrel Fix, so they stop chasing technician arrivals and booking repairs by phone.',
+    problem: 'Building managers call several times to find out when a technician will arrive (7 comments), never know whether a request was received (5 comments) and spend ten minutes or more booking a visit by phone (4 comments).',
+    scope: 'Three-step self-service booking (problem category, description and photo; morning or afternoon slot; confirmation), instant receipt confirmation with a reference number, and live technician tracking through Received, Scheduled, On the way and Completed.',
+    outOfScope: 'Invoicing, repair history per building, contractor billing and changes to the dispatch scheduling system.',
+    stories: [briefStory('US-01'), briefStory('US-02'), briefStory('US-03')],
+    themeIds: ['arrival', 'receipt', 'phone'],
+    pilotSiteIds: [...PILOT_SITE_IDS],
+    durationWeeks: 2,
+    successMeasure: 'Halve phone bookings at the 5 pilot sites: from 118 to 59 or fewer per fortnight by the end of the 2-week pilot.',
+    risks: [
+      'Building managers keep calling out of habit; the service desk must redirect them to Kestrel Fix.',
+      'Arrival times are only accurate if dispatchers update the technician status on time.',
+    ],
+    aiDrafted: false,
+    createdBy: 'camille',
+    createdAt: '2026-11-12T10:05:00+01:00',
+    updatedBy: 'camille',
+    updatedAt: '2026-11-26T16:20:00+01:00',
+    history: [
+      { version: 1, status: 'draft', at: '2026-11-12T10:05:00+01:00', by: 'camille' },
+      { version: 1, status: 'submitted', at: '2026-11-16T14:30:00+01:00', by: 'camille' },
+      {
+        version: 1,
+        status: 'rejected',
+        at: '2026-11-18T11:02:00+01:00',
+        by: 'sofia',
+        note: 'Pilot scope too broad (12 buildings across all regions) and no baseline for the phone-booking target. Narrow to five sites and state the baseline.',
+      },
+      { version: 2, status: 'draft', at: '2026-11-19T09:40:00+01:00', by: 'camille' },
+    ],
+  },
+  {
+    id: 'BR-002',
+    title: 'Repair history per building',
+    productName: brand.pilotProductName,
+    version: 1,
+    status: 'submitted',
+    goal: 'Give each building manager a searchable history of repairs for every building they manage.',
+    problem: 'Managers cannot see the repair history for each of their buildings (2 comments) and ask the service desk for it by phone or email.',
+    scope: 'Read-only repair history per building for the last 24 months: date, category, technician and outcome, with search and filters.',
+    outOfScope: 'Costs and invoices, editing past jobs, contractor work orders.',
+    stories: [
+      {
+        storyId: null,
+        title: 'Look up the repair history of a building',
+        story: 'As a building manager, I want to see every repair done in my building so that I can answer questions without calling the service desk.',
+        acceptanceCriteria: [
+          'Repairs from the last 24 months are listed per building, newest first.',
+          'Each entry shows the date, category, technician and outcome.',
+          'The list can be filtered by category and searched by keyword.',
+        ],
+      },
+    ],
+    themeIds: ['history'],
+    pilotSiteIds: ['BLD-03', 'BLD-05'],
+    durationWeeks: 4,
+    successMeasure: '80% of repair-history questions answered without contacting the service desk during the pilot.',
+    risks: ['Older jobs were logged without a building reference and may be missing.'],
+    aiDrafted: false,
+    createdBy: 'nadia',
+    createdAt: '2026-11-23T15:10:00+01:00',
+    updatedBy: 'nadia',
+    updatedAt: '2026-11-25T11:40:00+01:00',
+    submittedBy: 'nadia',
+    submittedAt: '2026-11-25T11:42:00+01:00',
+    history: [
+      { version: 1, status: 'draft', at: '2026-11-23T15:10:00+01:00', by: 'nadia' },
+      { version: 1, status: 'submitted', at: '2026-11-25T11:42:00+01:00', by: 'nadia' },
+    ],
+  },
+  {
+    id: 'BR-003',
+    title: 'Invoice status tracking',
+    productName: brand.pilotProductName,
+    version: 1,
+    status: 'approved',
+    goal: 'Show building managers when each repair will be invoiced and send invoices within five working days.',
+    problem: 'Invoices arrive weeks after the repair (2 comments), which makes it hard for managers to reconcile budgets.',
+    scope: 'Invoice status on each completed job (Pending, Sent, Paid) and an email when the invoice is issued.',
+    outOfScope: 'Online payment and credit notes.',
+    stories: [
+      {
+        storyId: null,
+        title: 'Know when a repair will be invoiced',
+        story: 'As a building manager, I want to see the invoice status of each completed repair so that I can plan my maintenance budget.',
+        acceptanceCriteria: [
+          'Each completed job shows Pending, Sent or Paid.',
+          'An email is sent when the invoice is issued.',
+          'Invoices are issued within five working days of completion.',
+        ],
+      },
+    ],
+    themeIds: ['invoices'],
+    pilotSiteIds: ['BLD-04', 'BLD-08', 'BLD-10'],
+    durationWeeks: 3,
+    successMeasure: '90% of invoices sent within 5 working days of repair completion.',
+    risks: ['Depends on the finance team closing jobs daily.'],
+    aiDrafted: false,
+    createdBy: 'camille',
+    createdAt: '2026-11-20T10:00:00+01:00',
+    updatedBy: 'camille',
+    updatedAt: '2026-11-21T09:15:00+01:00',
+    submittedBy: 'camille',
+    submittedAt: '2026-11-21T09:20:00+01:00',
+    decidedBy: 'sofia',
+    decidedAt: '2026-11-24T09:30:00+01:00',
+    history: [
+      { version: 1, status: 'draft', at: '2026-11-20T10:00:00+01:00', by: 'camille' },
+      { version: 1, status: 'submitted', at: '2026-11-21T09:20:00+01:00', by: 'camille' },
+      { version: 1, status: 'approved', at: '2026-11-24T09:30:00+01:00', by: 'sofia' },
+    ],
+  },
+  {
+    id: 'BR-004',
+    title: 'Technician photo checklist',
+    productName: brand.pilotProductName,
+    version: 1,
+    status: 'rejected',
+    goal: 'Ask managers for a photo of the fault so technicians bring the right part on the first visit.',
+    problem: 'Technicians arrive without the right part (3 comments asking to attach photos).',
+    scope: 'Photo upload on repair requests and a checklist for technicians before departure.',
+    outOfScope: 'Video calls and remote diagnosis.',
+    stories: [briefStory('US-04')],
+    themeIds: ['photos'],
+    pilotSiteIds: ['BLD-03'],
+    durationWeeks: 2,
+    successMeasure: 'Right part on the first visit for 90% of jobs reported with a photo.',
+    risks: ['Photo quality from older phones may be too low to identify parts.'],
+    aiDrafted: false,
+    createdBy: 'nadia',
+    createdAt: '2026-11-17T09:20:00+01:00',
+    updatedBy: 'nadia',
+    updatedAt: '2026-11-17T15:05:00+01:00',
+    submittedBy: 'nadia',
+    submittedAt: '2026-11-17T15:10:00+01:00',
+    decidedBy: 'sofia',
+    decidedAt: '2026-11-20T16:45:00+01:00',
+    rejectionReason: 'Overlaps the Kestrel Fix pilot (photo attachments). Fold it into that brief instead of running a separate pilot.',
+    history: [
+      { version: 1, status: 'draft', at: '2026-11-17T09:20:00+01:00', by: 'nadia' },
+      { version: 1, status: 'submitted', at: '2026-11-17T15:10:00+01:00', by: 'nadia' },
+      {
+        version: 1,
+        status: 'rejected',
+        at: '2026-11-20T16:45:00+01:00',
+        by: 'sofia',
+        note: 'Overlaps the Kestrel Fix pilot (photo attachments). Fold it into that brief instead of running a separate pilot.',
+      },
+    ],
+  },
+];
+
+const technicians: Technician[] = [
+  { id: 'TECH-01', name: 'Julien Moreau', specialty: 'plumbing', region: 'Lyon', phone: '+33 4 72 10 14 21' },
+  { id: 'TECH-02', name: 'Inès Lambert', specialty: 'electrical', region: 'Lyon', phone: '+33 4 72 10 14 35' },
+  { id: 'TECH-03', name: 'Karim Benali', specialty: 'heating', region: 'Grenoble', phone: '+33 4 76 20 31 08' },
+  { id: 'TECH-04', name: 'Léa Fontaine', specialty: 'lift', region: 'Annecy', phone: '+33 4 50 33 12 47' },
+  { id: 'TECH-05', name: 'Mathieu Perrin', specialty: 'doorsAccess', region: 'Saint-Etienne', phone: '+33 4 77 41 25 90' },
+  { id: 'TECH-06', name: 'Sarah Colin', specialty: 'lighting', region: 'Lyon', phone: '+33 4 72 10 14 52' },
+];
+
+const bookings: Booking[] = [
+  {
+    id: 'BK-2401',
+    buildingId: 'BLD-01',
+    category: 'plumbing',
+    description: 'Leak under the third-floor kitchen sink; water is reaching the corridor carpet.',
+    photo: null,
+    slotDate: '2026-11-20',
+    slotPeriod: 'morning',
+    status: 'completed',
+    technicianId: 'TECH-01',
+    requesterName: 'Hélène Marchand',
+    createdBy: 'camille',
+    createdAt: '2026-11-18T09:14:00+01:00',
+    updatedBy: 'nadia',
+    updatedAt: '2026-11-20T11:40:00+01:00',
+    statusHistory: [
+      { status: 'received', at: '2026-11-18T09:14:00+01:00', by: 'camille' },
+      { status: 'scheduled', at: '2026-11-18T10:02:00+01:00', by: 'nadia' },
+      { status: 'onTheWay', at: '2026-11-20T08:25:00+01:00', by: 'nadia' },
+      { status: 'completed', at: '2026-11-20T11:40:00+01:00', by: 'nadia' },
+    ],
+  },
+  {
+    id: 'BK-2402',
+    buildingId: 'BLD-02',
+    category: 'lighting',
+    description: 'Two platform light fittings flickering at the north entrance.',
+    photo: null,
+    slotDate: '2026-11-24',
+    slotPeriod: 'afternoon',
+    status: 'completed',
+    technicianId: 'TECH-06',
+    requesterName: 'Olivier Brun',
+    createdBy: 'camille',
+    createdAt: '2026-11-21T16:30:00+01:00',
+    updatedBy: 'camille',
+    updatedAt: '2026-11-24T16:55:00+01:00',
+    statusHistory: [
+      { status: 'received', at: '2026-11-21T16:30:00+01:00', by: 'camille' },
+      { status: 'scheduled', at: '2026-11-22T09:10:00+01:00', by: 'camille' },
+      { status: 'onTheWay', at: '2026-11-24T13:50:00+01:00', by: 'nadia' },
+      { status: 'completed', at: '2026-11-24T16:55:00+01:00', by: 'camille' },
+    ],
+  },
+  {
+    id: 'BK-2403',
+    buildingId: 'BLD-06',
+    category: 'heating',
+    description: 'Radiators cold in consultation rooms 4 to 7 since Monday.',
+    photo: null,
+    slotDate: '2026-11-27',
+    slotPeriod: 'morning',
+    status: 'onTheWay',
+    technicianId: 'TECH-03',
+    requesterName: 'Yann Chevalier',
+    createdBy: 'camille',
+    createdAt: '2026-11-25T08:40:00+01:00',
+    updatedBy: 'nadia',
+    updatedAt: '2026-11-27T08:52:00+01:00',
+    statusHistory: [
+      { status: 'received', at: '2026-11-25T08:40:00+01:00', by: 'camille' },
+      { status: 'scheduled', at: '2026-11-25T09:30:00+01:00', by: 'nadia' },
+      { status: 'onTheWay', at: '2026-11-27T08:52:00+01:00', by: 'nadia' },
+    ],
+  },
+  {
+    id: 'BK-2404',
+    buildingId: 'BLD-07',
+    category: 'lift',
+    description: 'Lift in building B stops between the ground and first floor; doors do not open.',
+    photo: null,
+    slotDate: '2026-11-30',
+    slotPeriod: 'morning',
+    status: 'scheduled',
+    technicianId: 'TECH-04',
+    requesterName: 'Émilie Garnier',
+    createdBy: 'camille',
+    createdAt: '2026-11-26T10:15:00+01:00',
+    updatedBy: 'nadia',
+    updatedAt: '2026-11-26T11:00:00+01:00',
+    statusHistory: [
+      { status: 'received', at: '2026-11-26T10:15:00+01:00', by: 'camille' },
+      { status: 'scheduled', at: '2026-11-26T11:00:00+01:00', by: 'nadia' },
+    ],
+  },
+  {
+    id: 'BK-2405',
+    buildingId: 'BLD-09',
+    category: 'doorsAccess',
+    description: 'Main entrance badge reader rejects staff badges intermittently.',
+    photo: null,
+    slotDate: '2026-12-01',
+    slotPeriod: 'afternoon',
+    status: 'scheduled',
+    technicianId: 'TECH-05',
+    requesterName: 'Agnès Faure',
+    createdBy: 'camille',
+    createdAt: '2026-11-26T14:20:00+01:00',
+    updatedBy: 'camille',
+    updatedAt: '2026-11-26T15:05:00+01:00',
+    statusHistory: [
+      { status: 'received', at: '2026-11-26T14:20:00+01:00', by: 'camille' },
+      { status: 'scheduled', at: '2026-11-26T15:05:00+01:00', by: 'camille' },
+    ],
+  },
+  {
+    id: 'BK-2406',
+    buildingId: 'BLD-02',
+    category: 'plumbing',
+    description: 'Public toilets: two cisterns running continuously.',
+    photo: null,
+    slotDate: '2026-12-02',
+    slotPeriod: 'morning',
+    status: 'received',
+    technicianId: 'TECH-01',
+    requesterName: 'Olivier Brun',
+    createdBy: 'camille',
+    createdAt: '2026-11-27T08:05:00+01:00',
+    updatedBy: 'camille',
+    updatedAt: '2026-11-27T08:05:00+01:00',
+    statusHistory: [{ status: 'received', at: '2026-11-27T08:05:00+01:00', by: 'camille' }],
+  },
+];
+
+const audit: AuditEntry[] = [
+  { id: 'AUD-0001', at: '2026-11-12T10:05:00+01:00', personId: 'camille', role: 'productManager', action: 'create', recordType: 'brief', recordId: 'BR-001', recordLabel: 'Kestrel Fix pilot v1', changes: [{ field: 'status', before: null, after: 'draft', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0002', at: '2026-11-16T14:30:00+01:00', personId: 'camille', role: 'productManager', action: 'submit', recordType: 'brief', recordId: 'BR-001', recordLabel: 'Kestrel Fix pilot v1', changes: [{ field: 'status', before: 'draft', after: 'submitted', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0003', at: '2026-11-17T09:20:00+01:00', personId: 'nadia', role: 'customerServiceLead', action: 'create', recordType: 'brief', recordId: 'BR-004', recordLabel: 'Technician photo checklist v1', changes: [{ field: 'status', before: null, after: 'draft', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0004', at: '2026-11-17T15:10:00+01:00', personId: 'nadia', role: 'customerServiceLead', action: 'submit', recordType: 'brief', recordId: 'BR-004', recordLabel: 'Technician photo checklist v1', changes: [{ field: 'status', before: 'draft', after: 'submitted', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0005', at: '2026-11-18T11:02:00+01:00', personId: 'sofia', role: 'itDirector', action: 'reject', recordType: 'brief', recordId: 'BR-001', recordLabel: 'Kestrel Fix pilot v1', changes: [{ field: 'status', before: 'submitted', after: 'rejected', valueType: 'approvalStatus' }], note: 'Pilot scope too broad (12 buildings across all regions) and no baseline for the phone-booking target. Narrow to five sites and state the baseline.' },
+  { id: 'AUD-0006', at: '2026-11-19T09:40:00+01:00', personId: 'camille', role: 'productManager', action: 'edit', recordType: 'brief', recordId: 'BR-001', recordLabel: 'Kestrel Fix pilot v2', changes: [{ field: 'version', before: '1', after: '2', valueType: 'number' }, { field: 'status', before: 'rejected', after: 'draft', valueType: 'approvalStatus' }, { field: 'pilotSites', before: '12', after: '5', valueType: 'number' }] },
+  { id: 'AUD-0007', at: '2026-11-19T10:15:00+01:00', personId: 'camille', role: 'productManager', action: 'create', recordType: 'story', recordId: 'US-01', recordLabel: 'See when the technician will arrive', changes: [] },
+  { id: 'AUD-0008', at: '2026-11-19T10:32:00+01:00', personId: 'camille', role: 'productManager', action: 'create', recordType: 'story', recordId: 'US-02', recordLabel: 'Get confirmation that a request was received', changes: [] },
+  { id: 'AUD-0009', at: '2026-11-19T10:48:00+01:00', personId: 'camille', role: 'productManager', action: 'create', recordType: 'story', recordId: 'US-03', recordLabel: 'Book a repair without calling', changes: [] },
+  { id: 'AUD-0010', at: '2026-11-20T10:00:00+01:00', personId: 'camille', role: 'productManager', action: 'create', recordType: 'brief', recordId: 'BR-003', recordLabel: 'Invoice status tracking v1', changes: [{ field: 'status', before: null, after: 'draft', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0011', at: '2026-11-20T14:12:00+01:00', personId: 'nadia', role: 'customerServiceLead', action: 'edit', recordType: 'comment', recordId: 'FB-12', recordLabel: 'FB-12', changes: [{ field: 'theme', before: 'history', after: 'receipt', valueType: 'theme' }] },
+  { id: 'AUD-0012', at: '2026-11-20T16:45:00+01:00', personId: 'sofia', role: 'itDirector', action: 'reject', recordType: 'brief', recordId: 'BR-004', recordLabel: 'Technician photo checklist v1', changes: [{ field: 'status', before: 'submitted', after: 'rejected', valueType: 'approvalStatus' }], note: 'Overlaps the Kestrel Fix pilot (photo attachments). Fold it into that brief instead of running a separate pilot.' },
+  { id: 'AUD-0013', at: '2026-11-21T09:20:00+01:00', personId: 'camille', role: 'productManager', action: 'submit', recordType: 'brief', recordId: 'BR-003', recordLabel: 'Invoice status tracking v1', changes: [{ field: 'status', before: 'draft', after: 'submitted', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0014', at: '2026-11-23T09:50:00+01:00', personId: 'nadia', role: 'customerServiceLead', action: 'edit', recordType: 'story', recordId: 'US-02', recordLabel: 'Get confirmation that a request was received', changes: [{ field: 'acceptanceCriteria', before: '2', after: '3', valueType: 'number' }] },
+  { id: 'AUD-0015', at: '2026-11-24T09:30:00+01:00', personId: 'sofia', role: 'itDirector', action: 'approve', recordType: 'brief', recordId: 'BR-003', recordLabel: 'Invoice status tracking v1', changes: [{ field: 'status', before: 'submitted', after: 'approved', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0016', at: '2026-11-24T13:55:00+01:00', personId: 'camille', role: 'productManager', action: 'edit', recordType: 'theme', recordId: 'arrival', recordLabel: 'arrival', changes: [{ field: 'priority', before: 'high', after: 'critical', valueType: 'priority' }] },
+  { id: 'AUD-0017', at: '2026-11-25T11:40:00+01:00', personId: 'nadia', role: 'customerServiceLead', action: 'create', recordType: 'brief', recordId: 'BR-002', recordLabel: 'Repair history per building v1', changes: [{ field: 'status', before: null, after: 'draft', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0018', at: '2026-11-25T11:42:00+01:00', personId: 'nadia', role: 'customerServiceLead', action: 'submit', recordType: 'brief', recordId: 'BR-002', recordLabel: 'Repair history per building v1', changes: [{ field: 'status', before: 'draft', after: 'submitted', valueType: 'approvalStatus' }] },
+  { id: 'AUD-0019', at: '2026-11-26T16:20:00+01:00', personId: 'camille', role: 'productManager', action: 'edit', recordType: 'brief', recordId: 'BR-001', recordLabel: 'Kestrel Fix pilot v2', changes: [{ field: 'successMeasure', before: 'Reduce phone bookings at pilot sites.', after: 'Halve phone bookings at the 5 pilot sites: from 118 to 59 or fewer per fortnight by the end of the 2-week pilot.', valueType: 'text' }] },
+  { id: 'AUD-0020', at: '2026-11-27T08:05:00+01:00', personId: 'camille', role: 'productManager', action: 'create', recordType: 'booking', recordId: 'BK-2406', recordLabel: 'BK-2406', changes: [{ field: 'status', before: null, after: 'received', valueType: 'bookingStatus' }] },
+  { id: 'AUD-0021', at: '2026-11-27T08:30:00+01:00', personId: 'sofia', role: 'itDirector', action: 'integrationRefresh', recordType: 'integration', recordId: 'hubspot', recordLabel: 'HubSpot', changes: [{ field: 'recordsSynced', before: '25', after: '25', valueType: 'number' }] },
+  { id: 'AUD-0022', at: '2026-11-27T08:52:00+01:00', personId: 'nadia', role: 'customerServiceLead', action: 'edit', recordType: 'booking', recordId: 'BK-2403', recordLabel: 'BK-2403', changes: [{ field: 'status', before: 'scheduled', after: 'onTheWay', valueType: 'bookingStatus' }] },
+];
+
+const notifications: AppNotification[] = [
+  { id: 'NOT-005', at: '2026-11-27T08:52:00+01:00', kind: 'bookingStatus', params: { bookingId: 'BK-2403', technician: 'Karim Benali', building: 'Alpes Clinical Annex' }, href: '/booking', read: false },
+  { id: 'NOT-004', at: '2026-11-27T08:30:00+01:00', kind: 'integrationSynced', params: { integration: 'HubSpot', count: 25 }, href: '/admin', read: false },
+  { id: 'NOT-003', at: '2026-11-26T16:40:00+01:00', kind: 'integrationWarning', params: { integration: 'Figma', count: 2 }, href: '/admin', read: false },
+  { id: 'NOT-002', at: '2026-11-25T11:42:00+01:00', kind: 'briefSubmitted', params: { brief: 'Repair history per building', version: 1, person: 'Nadia Haddad' }, href: '/brief', read: true },
+  { id: 'NOT-001', at: '2026-11-24T09:30:00+01:00', kind: 'briefApproved', params: { brief: 'Invoice status tracking', version: 1, person: 'Sofia Rinaldi' }, href: '/brief', read: true },
+];
+
+const integrations: Integration[] = [
+  { id: 'figma', name: 'Figma', status: 'warning', lastSync: '2026-11-26T16:40:00+01:00', recordsSynced: 14 },
+  { id: 'jira', name: 'Jira', status: 'connected', lastSync: '2026-11-27T07:45:00+01:00', recordsSynced: 6 },
+  { id: 'hubspot', name: 'HubSpot', status: 'connected', lastSync: '2026-11-27T08:30:00+01:00', recordsSynced: 25 },
+  { id: 'm365', name: 'Microsoft 365', status: 'syncing', lastSync: '2026-11-27T08:10:00+01:00', recordsSynced: 4 },
+  { id: 'replitAi', name: 'Replit AI', status: 'connected', lastSync: '2026-11-26T16:20:00+01:00', recordsSynced: 3 },
+];
+
+/** Returns a fresh deep copy of the seed so callers can mutate safely. */
+export function createSeed(): WorkspaceData {
+  return structuredClone({
+    people,
+    buildings,
+    themes,
+    comments,
+    backlog,
+    stories,
+    briefs,
+    technicians,
+    bookings,
+    audit,
+    notifications,
+    integrations,
+  });
+}
+
+/** Original product idea, passed to the AI as context. */
+export const PRODUCT_IDEA =
+  'Kestrel Fix: a self-service app where building managers book repairs, attach photos, pick a slot and track the technician. Goal: cut phone bookings by half. Owner: product team. Status: idea, no prototype yet.';

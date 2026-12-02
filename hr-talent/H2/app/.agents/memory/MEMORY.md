@@ -1,0 +1,2 @@
+- [HR desk click-through verification](hr-desk-verification.md) — headless Chromium + playwright-core recipe for role/SoD/AI flow checks
+- [HR desk product decisions](hr-desk-decisions.md) — four statuses only, EUR code formatting, no publishing

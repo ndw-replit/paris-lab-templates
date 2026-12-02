@@ -1,0 +1,164 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: treasury
+    description: AI-assisted treasury drafting
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /treasury-brief:
+    post:
+      operationId: draftTreasuryBrief
+      tags: [treasury]
+      summary: Draft a treasury brief for CFO approval
+      description: >
+        Uses a fast language model (Replit AI Integrations) to draft an editable treasury brief
+        explaining the selected scenario's cash-floor breaches, supporting evidence and mitigation
+        choices, written in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TreasuryBriefInput"
+      responses:
+        "200":
+          description: Drafted brief
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TreasuryBrief"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: The language model call failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    BriefWeek:
+      type: object
+      description: One forecast week. All amounts in EUR thousands.
+      properties:
+        week:
+          type: integer
+        openingCash:
+          type: number
+        receipts:
+          type: number
+        payments:
+          type: number
+        closingCash:
+          type: number
+        headroom:
+          type: number
+      required: [week, openingCash, receipts, payments, closingCash, headroom]
+    BriefMitigation:
+      type: object
+      properties:
+        option:
+          type: string
+        description:
+          type: string
+        costEur:
+          type: number
+          description: Cost in whole euros
+        condition:
+          type: string
+      required: [option, description, costEur, condition]
+    TreasuryBriefInput:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+        scenarioName:
+          type: string
+        scenarioDescription:
+          type: string
+        floorEurK:
+          type: number
+        decisionDueWeek:
+          type: integer
+        planStatus:
+          type: string
+        author:
+          type: string
+        weeks:
+          type: array
+          items:
+            $ref: "#/components/schemas/BriefWeek"
+        evidence:
+          type: array
+          items:
+            type: string
+        mitigations:
+          type: array
+          items:
+            $ref: "#/components/schemas/BriefMitigation"
+        plannedActions:
+          type: array
+          items:
+            type: string
+      required:
+        - language
+        - companyName
+        - scenarioName
+        - floorEurK
+        - decisionDueWeek
+        - weeks
+        - evidence
+        - mitigations
+        - plannedActions
+    TreasuryBrief:
+      type: object
+      properties:
+        brief:
+          type: string
+        model:
+          type: string
+        generatedAt:
+          type: string
+      required: [brief, model, generatedAt]

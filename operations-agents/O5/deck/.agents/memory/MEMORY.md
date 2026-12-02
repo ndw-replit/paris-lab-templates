@@ -1,0 +1,1 @@
+- [Kestrel deck content rules](kestrel-deck-content-rules.md) — banned words (incl. "test"), facts-only rule, single-file rebrand for the Compliance Checker deck

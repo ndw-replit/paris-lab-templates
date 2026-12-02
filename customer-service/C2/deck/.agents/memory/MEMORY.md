@@ -1,0 +1,1 @@
+- [Kestrel deck content rules](deck-content-rules.md) — banned words, facts-only copy, and the single brand file for rebranding the business-case deck.

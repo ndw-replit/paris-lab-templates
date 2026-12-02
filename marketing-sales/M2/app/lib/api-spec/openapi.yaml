@@ -1,0 +1,140 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting for recovery plans
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/draft-next-step:
+    post:
+      operationId: draftNextStep
+      tags: [ai]
+      summary: Draft a recovery next step for a deal
+      description: >
+        Uses Replit AI Integrations to propose a short recovery action and an
+        internal owner note from the selected deal and its activity history,
+        written in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NextStepDraftInput"
+      responses:
+        "200":
+          description: Draft produced
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NextStepDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    DealActivityInput:
+      type: object
+      properties:
+        date:
+          type: string
+          description: ISO date YYYY-MM-DD
+        type:
+          type: string
+          description: Activity type, e.g. meeting, email, call, walkthrough
+        note:
+          type: string
+      required: [date, type, note]
+    NextStepDraftInput:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+        asOfDate:
+          type: string
+          description: ISO date YYYY-MM-DD used to compute inactivity
+        deal:
+          type: object
+          properties:
+            name:
+              type: string
+            account:
+              type: string
+            amountEur:
+              type: number
+            stage:
+              type: string
+            closeDate:
+              type: string
+            owner:
+              type: string
+            lastActivity:
+              type: string
+            daysInactive:
+              type: integer
+            currentNextStep:
+              type: ["string", "null"]
+          required: [name, account, amountEur, stage, closeDate, owner, lastActivity, daysInactive]
+        activities:
+          type: array
+          items:
+            $ref: "#/components/schemas/DealActivityInput"
+      required: [language, asOfDate, deal, activities]
+    NextStepDraft:
+      type: object
+      properties:
+        proposedAction:
+          type: string
+          description: Short recovery action (one or two sentences)
+        ownerNote:
+          type: string
+          description: Internal note to the deal owner (two to four sentences)
+        model:
+          type: string
+      required: [proposedAction, ownerNote, model]

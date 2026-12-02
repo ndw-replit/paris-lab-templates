@@ -1,0 +1,58 @@
+[
+  {
+    "id": "4d487b75-336f-4198-a345-a94af6bcf817",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every request classified and routed in minutes, routine work booked the same day, only exceptions to a manager. The decision we need is on the last slide."
+  },
+  {
+    "id": "ec67d590-8f2c-4e99-a3cb-6e7c17000bb3",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "About 6,000 requests a month arrive in 3 shared inboxes. Coordinators read and forward each one by hand, the 1 in 8 that is over €5,000 or safety-related waits for a manager alongside routine work, and routine jobs are booked on day 2. That is about 14,400 hours a year, roughly 8.7 full-time people, and urgent purchasing and rework cost €1.0M a year. Basis: 30 coordinators spend 1,000 hours a month sorting (10 minutes a request) and 15 operations managers 200 hours on approvals."
+  },
+  {
+    "id": "d7529229-802c-4b20-a4ff-342d5615a878",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "8eb9a674-c4a6-429a-ad71-5d0bcea69ec3",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Request Router does and its impact on the six measures",
+    "speakerNotes": "Request Router connects shared inboxes, client portal, job system and purchasing. Classify every request: trade, site, value and safety read from each one. Exception routing: over €5,000 or safety to a named manager. AI-drafted bookings: routine jobs drafted for the coordinator to confirm. Approval and audit trail: every AI proposal reviewed; every step logged. Targets: time to book from 2 days to 4 hours; handling effort a month from 1,200 h to 400 h; routed first time from 64% to 95%; duplicate requests from 1 in 12 to 1 in 100; urgent purchasing and rework from €1.0M to €0.4M; licence spend a year from €108k to €0. New capability: a live view of demand by site, trade and client, with every exception owned by a named manager. Neither is possible from three inboxes today."
+  },
+  {
+    "id": "0a88d592-7ae8-4222-afbe-30475fabfa2b",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Urgent purchasing avoided: 30% of the €1.0M spent on rush orders, duplicate jobs and wrong-trade visits is avoided in year 1, 60% from year 2. Hires avoided as requests grow: Request volume grows 24% over three years, so the 30 coordinators would need about 7 more colleagues. Released coordinator time (about 4.9 full-time people) absorbs most of that, so 1, 3 and then 4 hires at €55k loaded cost are not needed. No redundancies. Manager time released: 15 operations managers spend 65% less time on approvals: 1,560 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 75 shared-inbox add-on seats at €120 a month, switched off mid-year 1. Rework avoided: Duplicate requests fall from 1 in 12 to 1 in 100 of 72,000 a year: 5,280 fewer at 15 minutes and €58 an hour, 60% in year 1. Investment: €160k in year 1 for platform, build, integration and training, then €80k a year. Total €2.7M of benefit for €320k invested; payback within 5 months. Customer proof: An e-commerce tech company (700+ staff) prioritises 30,000+ tasks a year with its task engines. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "6826e10b-1497-46cf-ad75-d5ca1ca0b798",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "1374e580-25d5-41f5-a9a6-5c6d37d5bb3f",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two coordinators build it with Replit Agent. Weeks 2 to 3: pilot. The Lyon inbox runs through it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 3 inboxes; 30 coordinators trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: Every request routed through one queue · Mon 1 Feb. Decision: Approve €160k for year 1 and start on 4 January 2027. Owner: Claire Fontaine, Field Operations."
+  }
+]

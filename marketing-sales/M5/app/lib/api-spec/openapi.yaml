@@ -1,0 +1,163 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI-assisted content drafting
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/draft-refresh:
+    post:
+      operationId: draftRefresh
+      tags: [ai]
+      summary: Draft a content refresh for one website page
+      description: >
+        Uses the page's target keyword, editorial checklist and traffic facts to draft an
+        editable title, meta description, structured body (markdown with H2/H3 headings) and a
+        short FAQ, written in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshDraftInput"
+      responses:
+        "200":
+          description: Draft generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefreshDraft"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    EditorialChecklist:
+      type: object
+      description: Editorial SEO checklist (20 points each when met)
+      properties:
+        title:
+          type: boolean
+          description: Keyword in title
+        description:
+          type: boolean
+          description: Useful meta description
+        headings:
+          type: boolean
+          description: Structured headings
+        faq:
+          type: boolean
+          description: FAQ present
+        links:
+          type: boolean
+          description: Internal links present
+      required: [title, description, headings, faq, links]
+    TrafficFacts:
+      type: object
+      properties:
+        currentRank:
+          type: integer
+        visitsSep:
+          type: integer
+        visitsOct:
+          type: integer
+      required: [currentRank, visitsSep, visitsOct]
+    RefreshDraftInput:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+        pageUrl:
+          type: string
+        format:
+          type: string
+          enum: [article, landing]
+        keyword:
+          type: string
+        currentTitle:
+          type: string
+        hypothesis:
+          type: string
+        proposedFix:
+          type: string
+        checklist:
+          $ref: "#/components/schemas/EditorialChecklist"
+        traffic:
+          $ref: "#/components/schemas/TrafficFacts"
+      required: [language, companyName, pageUrl, format, keyword, checklist, traffic]
+    FaqItem:
+      type: object
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+      required: [question, answer]
+    RefreshDraft:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        headings:
+          type: array
+          items:
+            type: string
+        body:
+          type: string
+          description: "Markdown body using level-2 and level-3 headings"
+        faq:
+          type: array
+          items:
+            $ref: "#/components/schemas/FaqItem"
+        model:
+          type: string
+      required: [title, description, headings, body, faq, model]

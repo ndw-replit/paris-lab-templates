@@ -1,0 +1,1 @@
+- [Triage Desk verification](triage-desk-verification.md) — use Playwright + localStorage reset for role/approval flows; drawer blocks header; no sticky thead in overflow wrappers.

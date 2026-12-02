@@ -1,0 +1,2 @@
+- [Portal data and wording rules](portal-data-rules.md) — refresh never changes counts, past-tense audit labels, source labels stay EN, stray cockpit artifact.
+- [Scripted browser checks](browser-testing.md) — headless chromium click-through recipe and quirks (Escape + tooltips, innerText uppercase, AI loading).

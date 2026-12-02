@@ -1,0 +1,227 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: briefs
+    description: AI-assisted account brief drafting
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /briefs/draft:
+    post:
+      operationId: draftAccountBrief
+      tags: [briefs]
+      summary: Draft an account brief with AI
+      description: >
+        Assembles stakeholders, priorities, competitor position, sourced risks,
+        talking points and questions from the evidence supplied for one account
+        and meeting. Writes in the requested UI language. Every point cites the
+        evidence ids it relies on; points without supporting evidence are marked
+        unresolved.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BriefDraftInput"
+      responses:
+        "200":
+          description: Drafted brief sections
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BriefDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed or returned an unusable response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    BriefLanguage:
+      type: string
+      enum: [en, fr]
+    EvidenceKind:
+      type: string
+      enum: [meeting_note, clause, email, activity, finance, deal, internal_note]
+    EvidenceInput:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Stable evidence id used for citations (e.g. "clause-4.2")
+        kind:
+          $ref: "#/components/schemas/EvidenceKind"
+        source:
+          type: string
+          description: Source system and document, e.g. "HubSpot / Meeting notes"
+        title:
+          type: string
+        text:
+          type: string
+      required: [id, kind, source, title, text]
+    StakeholderInput:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        priority:
+          type: string
+      required: [name, role, priority]
+    BriefAccountInput:
+      type: object
+      properties:
+        name:
+          type: string
+        owner:
+          type: string
+        dealName:
+          type: string
+        amountEur:
+          type: number
+        stage:
+          type: string
+        closeDate:
+          type: string
+      required: [name, owner, dealName, amountEur, stage, closeDate]
+    BriefMeetingInput:
+      type: object
+      properties:
+        title:
+          type: string
+        date:
+          type: string
+        briefDueDate:
+          type: string
+      required: [title, date, briefDueDate]
+    BriefDraftInput:
+      type: object
+      properties:
+        language:
+          $ref: "#/components/schemas/BriefLanguage"
+        companyName:
+          type: string
+          description: The seller's company name (from the branding config)
+        account:
+          $ref: "#/components/schemas/BriefAccountInput"
+        meeting:
+          $ref: "#/components/schemas/BriefMeetingInput"
+        stakeholders:
+          type: array
+          items:
+            $ref: "#/components/schemas/StakeholderInput"
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/EvidenceInput"
+      required: [language, companyName, account, meeting, stakeholders, evidence]
+    BriefPoint:
+      type: object
+      properties:
+        text:
+          type: string
+        evidenceIds:
+          type: array
+          items:
+            type: string
+        unresolved:
+          type: boolean
+          description: True when no supplied evidence fully supports the claim
+      required: [text, evidenceIds, unresolved]
+    BriefStakeholder:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        priority:
+          type: string
+        questions:
+          type: array
+          description: Exactly three open questions to ask this stakeholder
+          items:
+            type: string
+        evidenceIds:
+          type: array
+          items:
+            type: string
+      required: [name, role, priority, questions, evidenceIds]
+    BriefDraft:
+      type: object
+      properties:
+        language:
+          $ref: "#/components/schemas/BriefLanguage"
+        stakeholders:
+          type: array
+          items:
+            $ref: "#/components/schemas/BriefStakeholder"
+        priorities:
+          type: array
+          items:
+            $ref: "#/components/schemas/BriefPoint"
+        competitorPosition:
+          type: array
+          items:
+            $ref: "#/components/schemas/BriefPoint"
+        risks:
+          type: array
+          items:
+            $ref: "#/components/schemas/BriefPoint"
+        talkingPoints:
+          type: array
+          items:
+            $ref: "#/components/schemas/BriefPoint"
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/BriefPoint"
+        model:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+      required:
+        [language, stakeholders, priorities, competitorPosition, risks, talkingPoints, questions, model, generatedAt]

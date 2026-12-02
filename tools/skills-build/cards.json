@@ -1,0 +1,542 @@
+{
+ "F1": {
+  "en": {
+   "label": "Budget reports arrive late and live in spreadsheets",
+   "description": "Budget vs Actuals Cockpit: overspends flagged at close, AI-drafted commentary, sign-off by day 2. A US media company ($60M revenue) is on track to save $100k a month with its budget app.",
+   "pick": "Late budget reports in spreadsheets"
+  },
+  "fr": {
+   "label": "Les reportings budgétaires arrivent tard, dans des tableurs",
+   "description": "Pilotage budget vs réel : dépassements signalés, commentaires rédigés par l'IA, validés en 2 jours. Un groupe média américain (60 M$ de CA) est en passe d'économiser 100 k$ par mois avec son app budgétaire.",
+   "pick": "Reportings budgétaires tardifs, sous Excel"
+  },
+  "what": "variance flags, owner commentary and approvals by cost centre",
+  "short": "Budget Cockpit",
+  "proof": {
+   "en": "A US media company ($60M revenue) is on track to save $100k a month with its budget app.",
+   "fr": "Un groupe média américain (60 M$ de CA) est en passe d'économiser 100 k$ par mois avec son app budgétaire."
+  }
+ },
+ "F2": {
+  "en": {
+   "label": "Supplier invoices pile up in a shared mailbox",
+   "description": "AP Inbox: invoices matched to purchase orders, duplicates and price gaps stopped before payment. A services firm processed $1M+ of invoices with OCR during an ERP outage.",
+   "pick": "Invoices pile up in a mailbox"
+  },
+  "fr": {
+   "label": "Les factures fournisseurs s'empilent dans une boîte partagée",
+   "description": "Boîte factures fournisseurs : rapprochement avec les commandes, doublons et écarts bloqués. Une société de services a traité plus d'1 M$ de factures par OCR pendant une panne de son ERP.",
+   "pick": "Factures fournisseurs empilées en boîte partagée"
+  },
+  "what": "invoice-to-PO matching, exceptions and payment approval",
+  "short": "AP Inbox",
+  "proof": {
+   "en": "A services firm processed $1M+ of invoices with OCR during an ERP outage.",
+   "fr": "Une société de services a traité plus d'1 M$ de factures par OCR pendant une panne de son ERP."
+  }
+ },
+ "F3": {
+  "en": {
+   "label": "Forecasts depend on one fragile Excel model",
+   "description": "Cash-Flow & Scenario Planner: 13-week cash against the floor, base vs downside. A UK aerospace firm replaced a one-person Excel model for a few hundred dollars instead of a £45–55k contractor build.",
+   "pick": "Forecasts rely on fragile Excel"
+  },
+  "fr": {
+   "label": "Les prévisions reposent sur un fichier Excel fragile",
+   "description": "Trésorerie et scénarios : 13 semaines face au seuil minimum, base et dégradé. Un industriel aéronautique britannique a remplacé un modèle Excel fragile pour quelques centaines de dollars, au lieu d'un développement à 45–55 k£.",
+   "pick": "Prévisions sur un Excel fragile"
+  },
+  "what": "13-week cash forecast, scenarios and funding actions",
+  "short": "Cash Planner",
+  "proof": {
+   "en": "A UK aerospace firm replaced a one-person Excel model for a few hundred dollars instead of a £45–55k contractor build.",
+   "fr": "Un industriel aéronautique britannique a remplacé un modèle Excel fragile pour quelques centaines de dollars, au lieu d'un développement à 45–55 k£."
+  }
+ },
+ "F4": {
+  "en": {
+   "label": "Month-end close runs on checklists and email",
+   "description": "Close Tracker: every close task, owner and blocker in one place, close cut from 10 days to 5. A US marketing group built close automation for 15+ business units, aiming to cut each step from 1–3 hours to about 1.",
+   "pick": "Close runs on checklists and email"
+  },
+  "fr": {
+   "label": "La clôture mensuelle tourne sur checklists et e-mails",
+   "description": "Suivi de clôture : tâches, responsables et blocages au même endroit, clôture ramenée de 10 à 5 jours. Un groupe marketing américain a créé un outil de clôture pour plus de 15 entités, avec l'objectif de passer chaque étape de 1–3 heures à environ 1 heure.",
+   "pick": "Clôture mensuelle par checklists et e-mails"
+  },
+  "what": "close tasks, owners, blockers and sign-off",
+  "short": "Close Tracker",
+  "proof": {
+   "en": "A US marketing group built close automation for 15+ business units, aiming to cut each step from 1–3 hours to about 1.",
+   "fr": "Un groupe marketing américain a créé un outil de clôture pour plus de 15 entités, avec l'objectif de passer chaque étape de 1–3 heures à environ 1 heure."
+  }
+ },
+ "F5": {
+  "en": {
+   "label": "Compliance and audit checks eat hours of manual review",
+   "description": "Payroll & Expense Audit Checker: every line checked against policy, with evidence. A US electrical contractor (3,600 staff) cut payroll audits from 4–8 hours a project to near-instant, an 85% efficiency gain.",
+   "pick": "Manual audit checks eat hours"
+  },
+  "fr": {
+   "label": "Les contrôles de conformité prennent des heures de revue manuelle",
+   "description": "Contrôle paie et frais : chaque ligne vérifiée selon la politique, avec preuves. Un installateur électrique américain (3 600 salariés) : audits de paie de 4–8 heures par projet à quasi instantané, 85 % de gain d'efficacité.",
+   "pick": "Contrôles de conformité manuels et chronophages"
+  },
+  "what": "payroll and expense lines checked against policy rules",
+  "short": "Audit Checker",
+  "proof": {
+   "en": "A US electrical contractor (3,600 staff) cut payroll audits from 4–8 hours a project to near-instant, an 85% efficiency gain.",
+   "fr": "Un installateur électrique américain (3 600 salariés) : audits de paie de 4–8 heures par projet à quasi instantané, 85 % de gain d'efficacité."
+  }
+ },
+ "T1": {
+  "en": {
+   "label": "Ideas wait months before anyone can click on them",
+   "description": "Prototype Studio: idea to clickable prototype in a day, with feedback and go/no-go. A private equity firm ($85bn under management) builds tools in 45 minutes that save its teams 48+ hours a week.",
+   "pick": "Ideas wait months for a prototype"
+  },
+  "fr": {
+   "label": "Les idées attendent des mois avant d'être cliquables",
+   "description": "Studio de prototypes : de l'idée au prototype cliquable en un jour, avec retours et décision. Un fonds de private equity (85 Md$ sous gestion) crée en 45 minutes des outils qui font gagner plus de 48 h par semaine à ses équipes.",
+   "pick": "Des mois avant un prototype cliquable"
+  },
+  "what": "ideas turned into clickable prototypes with feedback and go/no-go",
+  "short": "Prototype Studio",
+  "proof": {
+   "en": "A private equity firm ($85bn under management) builds tools in 45 minutes that save its teams 48+ hours a week.",
+   "fr": "Un fonds de private equity (85 Md$ sous gestion) crée en 45 minutes des outils qui font gagner plus de 48 h par semaine à ses équipes."
+  }
+ },
+ "T2": {
+  "en": {
+   "label": "Designs stay static in Figma",
+   "description": "Figma-to-Flow: static screens turned into a working flow tested with real users. A travel-management company saved $400k+ and gets software to production twice as fast.",
+   "pick": "Designs stay static in Figma"
+  },
+  "fr": {
+   "label": "Les maquettes restent figées dans Figma",
+   "description": "Figma-to-Flow : des écrans statiques transformés en parcours testé par de vrais utilisateurs. Une société de gestion de voyages a économisé plus de 400 k$ et met ses logiciels en production deux fois plus vite.",
+   "pick": "Les maquettes restent figées dans Figma"
+  },
+  "what": "design screens turned into a working, testable flow",
+  "short": "Figma-to-Flow",
+  "proof": {
+   "en": "A travel-management company saved $400k+ and gets software to production twice as fast.",
+   "fr": "Une société de gestion de voyages a économisé plus de 400 k$ et met ses logiciels en production deux fois plus vite."
+  }
+ },
+ "T3": {
+  "en": {
+   "label": "A legacy tool or SaaS contract nobody loves",
+   "description": "Legacy Rebuilder: a costly tool replaced by an app the team owns. A fintech replaced a multimillion-dollar platform; a software firm cuts a $30k SaaS contract every two weeks.",
+   "pick": "A legacy tool nobody loves"
+  },
+  "fr": {
+   "label": "Un outil historique ou un abonnement SaaS que personne n'aime",
+   "description": "Remplacement d'outil : une app maîtrisée en interne remplace un outil coûteux. Une fintech a remplacé une plateforme de plusieurs millions de dollars ; un éditeur résilie un SaaS de 30 k$ toutes les deux semaines.",
+   "pick": "Un outil historique mal-aimé"
+  },
+  "what": "a legacy tool rebuilt as an app the team owns",
+  "short": "Legacy Rebuilder",
+  "proof": {
+   "en": "A fintech replaced a multimillion-dollar platform; a software firm cuts a $30k SaaS contract every two weeks.",
+   "fr": "Une fintech a remplacé une plateforme de plusieurs millions de dollars ; un éditeur résilie un SaaS de 30 k$ toutes les deux semaines."
+  }
+ },
+ "T4": {
+  "en": {
+   "label": "Critical work runs on spreadsheets only one person understands",
+   "description": "Spreadsheet-to-App Factory: critical spreadsheets listed and risk-scored, the riskiest rebuilt as governed apps. A US real-estate marketplace: about 600 employees built 7,000+ apps on Replit in a year.",
+   "pick": "Critical work in one-person spreadsheets"
+  },
+  "fr": {
+   "label": "Des processus critiques reposent sur des tableurs qu'une seule personne maîtrise",
+   "description": "Usine tableurs-vers-apps : tableurs critiques recensés et évalués, les plus risqués reconstruits en apps sécurisées. Une place de marché immobilière américaine : environ 600 collaborateurs ont créé plus de 7 000 apps sur Replit en un an.",
+   "pick": "Tableurs critiques maîtrisés par une personne"
+  },
+  "what": "critical spreadsheets risk-scored and rebuilt as governed apps",
+  "short": "App Factory",
+  "proof": {
+   "en": "A US real-estate marketplace: about 600 employees built 7,000+ apps on Replit in a year.",
+   "fr": "Une place de marché immobilière américaine : environ 600 collaborateurs ont créé plus de 7 000 apps sur Replit en un an."
+  }
+ },
+ "T5": {
+  "en": {
+   "label": "Every customer POC is built from scratch",
+   "description": "Prospect POC Studio: a tailored proof of concept and talk track for each prospect in an afternoon. A US defence software firm cut its bid costs about 20x.",
+   "pick": "Every POC built from scratch"
+  },
+  "fr": {
+   "label": "Chaque POC client est construit de zéro",
+   "description": "Studio de POC : une preuve de concept et un argumentaire adaptés à chaque prospect en un après-midi. Un éditeur de défense américain a divisé par 20 environ le coût de ses offres.",
+   "pick": "Chaque POC repart de zéro"
+  },
+  "what": "tailored proof-of-concepts and talk tracks per prospect",
+  "short": "POC Studio",
+  "proof": {
+   "en": "A US defence software firm cut its bid costs about 20x.",
+   "fr": "Un éditeur de défense américain a divisé par 20 environ le coût de ses offres."
+  }
+ },
+ "C1": {
+  "en": {
+   "label": "Tickets pile up faster than agents can sort them",
+   "description": "Triage Desk: SLA risks first, recurring faults grouped, AI-drafted replies agents approve. A restaurant group cut ticket response time by about 90%.",
+   "pick": "Tickets pile up unsorted"
+  },
+  "fr": {
+   "label": "Les tickets s'accumulent plus vite que les agents ne les trient",
+   "description": "Bureau de tri : risques SLA en tête, incidents récurrents regroupés, réponses rédigées par l'IA. Un groupe de restauration a réduit d'environ 90 % son délai de réponse.",
+   "pick": "Trop de tickets à trier"
+  },
+  "what": "ticket triage, SLA risk, recurring issues and drafted replies",
+  "short": "Triage Desk",
+  "proof": {
+   "en": "A restaurant group cut ticket response time by about 90%.",
+   "fr": "Un groupe de restauration a réduit d'environ 90 % son délai de réponse."
+  }
+ },
+ "C2": {
+  "en": {
+   "label": "Customers wait on the phone for simple answers",
+   "description": "Self-Service Portal: top call reasons answered online, so agents handle what matters. A UK healthcare provider built its patient portal in 4 days and saved £100k+ against agency quotes.",
+   "pick": "Phone queues for simple questions"
+  },
+  "fr": {
+   "label": "Les clients attendent au téléphone pour des questions simples",
+   "description": "Portail en libre-service : les principaux motifs d'appel traités en ligne. Un prestataire de santé britannique a créé son portail patients en 4 jours et économisé plus de 100 k£ face aux devis d'agence.",
+   "pick": "Clients en attente au téléphone"
+  },
+  "what": "customer self-service for the top call reasons",
+  "short": "Self-Service Portal",
+  "proof": {
+   "en": "A UK healthcare provider built its patient portal in 4 days and saved £100k+ against agency quotes.",
+   "fr": "Un prestataire de santé britannique a créé son portail patients en 4 jours et économisé plus de 100 k£ face aux devis d'agence."
+  }
+ },
+ "C3": {
+  "en": {
+   "label": "QA reviews only a sliver of conversations",
+   "description": "QA Scorer: every conversation scored against the rubric, coaching from 100%, not 2%. A mattress brand retired $40k a year of QA software and avoided a $112k build.",
+   "pick": "QA covers a sliver of conversations"
+  },
+  "fr": {
+   "label": "Le contrôle qualité ne couvre qu'une infime part des échanges",
+   "description": "Notation qualité : chaque conversation notée selon la grille, coaching sur 100 % et non 2 %. Une marque de matelas a supprimé 40 k$/an de logiciel qualité et évité un développement à 112 k$.",
+   "pick": "Contrôle qualité très partiel"
+  },
+  "what": "conversation QA scoring and coaching",
+  "short": "QA Scorer",
+  "proof": {
+   "en": "A mattress brand retired $40k a year of QA software and avoided a $112k build.",
+   "fr": "Une marque de matelas a supprimé 40 k$/an de logiciel qualité et évité un développement à 112 k$."
+  }
+ },
+ "C4": {
+  "en": {
+   "label": "SLA breaches surface too late",
+   "description": "SLA & Backlog Dashboard: every queue's SLA risk visible before it breaches. A fintech's support lead built its SLA dashboard in 2 hours and expects to save almost a day a month.",
+   "pick": "SLA breaches surface too late"
+  },
+  "fr": {
+   "label": "Les dépassements de SLA apparaissent trop tard",
+   "description": "Tableau SLA et backlog : le risque de chaque file visible avant dépassement. La responsable support d'une fintech a créé son tableau SLA en 2 heures et prévoit d'y gagner près d'une journée par mois.",
+   "pick": "Dépassements de SLA vus trop tard"
+  },
+  "what": "SLA risk and backlog by queue, with escalation actions",
+  "short": "SLA Dashboard",
+  "proof": {
+   "en": "A fintech's support lead built its SLA dashboard in 2 hours and expects to save almost a day a month.",
+   "fr": "La responsable support d'une fintech a créé son tableau SLA en 2 heures et prévoit d'y gagner près d'une journée par mois."
+  }
+ },
+ "C5": {
+  "en": {
+   "label": "Service visits get booked by phone tag",
+   "description": "Visit Scheduler: visit requests matched to technicians and slots without phone tag. A sports league built its scheduling in-house instead of six-figure vendor quotes.",
+   "pick": "Visits booked by phone tag"
+  },
+  "fr": {
+   "label": "Les interventions se planifient à coups d'appels manqués",
+   "description": "Planificateur d'interventions : demandes associées aux techniciens et créneaux, sans relances. Une ligue sportive a internalisé sa planification au lieu de devis à six chiffres.",
+   "pick": "Interventions planifiées à coups d'appels"
+  },
+  "what": "visit requests matched to technicians and slots",
+  "short": "Visit Scheduler",
+  "proof": {
+   "en": "A sports league built its scheduling in-house instead of six-figure vendor quotes.",
+   "fr": "Une ligue sportive a internalisé sa planification au lieu de devis à six chiffres."
+  }
+ },
+ "M1": {
+  "en": {
+   "label": "Buyers can't see the value before they talk to sales",
+   "description": "Campaign Launchpad: a landing page with a live savings calculator, leads ranked by intent. A B2B media company's valuation calculator has been used 334,835+ times.",
+   "pick": "Buyers can't see the value early"
+  },
+  "fr": {
+   "label": "Les acheteurs ne voient pas la valeur avant de parler aux commerciaux",
+   "description": "Lanceur de campagnes : page avec calculateur d'économies en direct, prospects classés par intention. Le calculateur de valorisation d'un média B2B a été utilisé plus de 334 835 fois.",
+   "pick": "Valeur invisible avant le premier rendez-vous"
+  },
+  "what": "a segment landing page with a live savings calculator and leads ranked by intent",
+  "short": "Campaign Launchpad",
+  "proof": {
+   "en": "A B2B media company's valuation calculator has been used 334,835+ times.",
+   "fr": "Le calculateur de valorisation d'un média B2B a été utilisé plus de 334 835 fois."
+  }
+ },
+ "M2": {
+  "en": {
+   "label": "The CRM doesn't match how we sell",
+   "description": "Custom CRM & Pipeline: a pipeline shaped to how the team sells, quiet deals back in view. A 60-person real estate investor replaced Salesforce with a CRM built in 25 hours, saving $100k+.",
+   "pick": "CRM doesn't match how we sell"
+  },
+  "fr": {
+   "label": "Le CRM ne correspond pas à notre façon de vendre",
+   "description": "CRM sur mesure : un pipeline adapté à la façon de vendre, affaires dormantes remises en lumière. Un investisseur immobilier de 60 personnes a remplacé Salesforce par un CRM créé en 25 heures : plus de 100 k$ économisés.",
+   "pick": "Un CRM inadapté à nos ventes"
+  },
+  "what": "a pipeline shaped to how the team sells",
+  "short": "Custom CRM",
+  "proof": {
+   "en": "A 60-person real estate investor replaced Salesforce with a CRM built in 25 hours, saving $100k+.",
+   "fr": "Un investisseur immobilier de 60 personnes a remplacé Salesforce par un CRM créé en 25 heures : plus de 100 k$ économisés."
+  }
+ },
+ "M3": {
+  "en": {
+   "label": "Quotes and proposals take weeks",
+   "description": "Quote & Proposal Generator: priced, approved quotes in hours, discounts within policy. A data company built its own CPQ for $250 instead of a $50k-a-year tool.",
+   "pick": "Quotes and proposals take weeks"
+  },
+  "fr": {
+   "label": "Devis et propositions prennent des semaines",
+   "description": "Générateur de devis : devis chiffrés et validés en quelques heures, remises encadrées. Une société de données a créé son CPQ pour 250 $ au lieu d'un outil à 50 k$/an.",
+   "pick": "Devis et propositions prennent des semaines"
+  },
+  "what": "priced quotes, discount approval and proposals",
+  "short": "Quote Generator",
+  "proof": {
+   "en": "A data company built its own CPQ for $250 instead of a $50k-a-year tool.",
+   "fr": "Une société de données a créé son CPQ pour 250 $ au lieu d'un outil à 50 k$/an."
+  }
+ },
+ "M4": {
+  "en": {
+   "label": "Reps walk into meetings unprepared",
+   "description": "Account Brief Builder: one-page briefs from CRM, contracts and tickets before every meeting. A YC data start-up's AI account-research app helped close a $200k deal.",
+   "pick": "Reps walk into meetings unprepared"
+  },
+  "fr": {
+   "label": "Les commerciaux arrivent en rendez-vous sans préparation",
+   "description": "Fiches compte : une page de synthèse CRM, contrats et tickets avant chaque rendez-vous. L'app de recherche de comptes d'une start-up YC a aidé à signer un contrat de 200 k$.",
+   "pick": "Commerciaux en rendez-vous sans préparation"
+  },
+  "what": "one-page account briefs before every meeting",
+  "short": "Account Briefs",
+  "proof": {
+   "en": "A YC data start-up's AI account-research app helped close a $200k deal.",
+   "fr": "L'app de recherche de comptes d'une start-up YC a aidé à signer un contrat de 200 k$."
+  }
+ },
+ "M5": {
+  "en": {
+   "label": "Content and SEO can't keep up",
+   "description": "Content & SEO Studio: pages losing traffic found and refreshed on a plan. A media group lifted SEO 26% and Google Discover referrals from 850k to 1.3M in a month.",
+   "pick": "Content and SEO can't keep up"
+  },
+  "fr": {
+   "label": "Le contenu et le SEO n'arrivent pas à suivre",
+   "description": "Studio contenu et SEO : pages en perte de trafic repérées et rafraîchies. Un groupe média : SEO +26 %, trafic Google Discover de 850 k à 1,3 M en un mois.",
+   "pick": "Contenu et SEO à la traîne"
+  },
+  "what": "content planning and SEO page refreshes",
+  "short": "Content Studio",
+  "proof": {
+   "en": "A media group lifted SEO 26% and Google Discover referrals from 850k to 1.3M in a month.",
+   "fr": "Un groupe média : SEO +26 %, trafic Google Discover de 850 k à 1,3 M en un mois."
+  }
+ },
+ "O1": {
+  "en": {
+   "label": "Requests arrive everywhere and wait in inboxes",
+   "description": "Request Router: every request classified and routed by rules, only exceptions reach a manager. An e-commerce tech company (700+ staff) prioritises 30,000+ tasks a year with its task engines.",
+   "pick": "Requests wait in scattered inboxes"
+  },
+  "fr": {
+   "label": "Les demandes arrivent de partout et attendent dans les boîtes",
+   "description": "Routeur de demandes : chaque demande classée et routée par règles, seules les exceptions remontent. Une entreprise tech e-commerce (700+ salariés) priorise plus de 30 000 tâches par an avec ses moteurs de tâches.",
+   "pick": "Demandes éparpillées dans les boîtes mail"
+  },
+  "what": "request intake, routing rules and manager exceptions",
+  "short": "Request Router",
+  "proof": {
+   "en": "An e-commerce tech company (700+ staff) prioritises 30,000+ tasks a year with its task engines.",
+   "fr": "Une entreprise tech e-commerce (700+ salariés) priorise plus de 30 000 tâches par an avec ses moteurs de tâches."
+  }
+ },
+ "O2": {
+  "en": {
+   "label": "Dispatch and scheduling run on phone calls",
+   "description": "Dispatch Board: jobs, crews and vehicles on one board, conflicts caught the night before. A helicopter operator's dispatch app can get firefighting crews to a fire about 30 minutes sooner.",
+   "pick": "Dispatch runs on phone calls"
+  },
+  "fr": {
+   "label": "Le dispatch et la planification se font par téléphone",
+   "description": "Tableau de dispatch : interventions, équipes et véhicules sur un tableau, conflits repérés la veille. L'app d'un opérateur d'hélicoptères peut amener les pompiers sur un feu environ 30 minutes plus tôt.",
+   "pick": "Dispatch et planning par téléphone"
+  },
+  "what": "jobs, crews and vehicles on one dispatch board",
+  "short": "Dispatch Board",
+  "proof": {
+   "en": "A helicopter operator's dispatch app can get firefighting crews to a fire about 30 minutes sooner.",
+   "fr": "L'app d'un opérateur d'hélicoptères peut amener les pompiers sur un feu environ 30 minutes plus tôt."
+  }
+ },
+ "O3": {
+  "en": {
+   "label": "Long documents hide the work",
+   "description": "Document-to-Action Reader: contracts turned into owned, dated obligations. A US electrical contractor cut a 160-page schedule review from 12–14 hours to 6 minutes.",
+   "pick": "Long documents hide the work"
+  },
+  "fr": {
+   "label": "Les longs documents cachent le travail à faire",
+   "description": "Lecteur document-action : contrats transformés en obligations datées, avec responsables. Un installateur électrique américain : l'analyse d'un planning de 160 pages passe de 12–14 heures à 6 minutes.",
+   "pick": "Longs documents, actions cachées"
+  },
+  "what": "contracts turned into dated obligations and actions",
+  "short": "Document Reader",
+  "proof": {
+   "en": "A US electrical contractor cut a 160-page schedule review from 12–14 hours to 6 minutes.",
+   "fr": "Un installateur électrique américain : l'analyse d'un planning de 160 pages passe de 12–14 heures à 6 minutes."
+  }
+ },
+ "O4": {
+  "en": {
+   "label": "Equipment and assets are tracked in spreadsheets",
+   "description": "Asset & Maintenance Tracker: every asset's service status, overdue work planned before it breaks. A 155-site car-wash chain cut its utility spend by $2.2M a year with Replit apps.",
+   "pick": "Assets tracked in spreadsheets"
+  },
+  "fr": {
+   "label": "Les équipements sont suivis dans des tableurs",
+   "description": "Suivi des actifs et de la maintenance : état de chaque équipement, retards planifiés avant la panne. Une chaîne de 155 stations de lavage a réduit de 2,2 M$ par an ses factures d'eau et d'énergie.",
+   "pick": "Équipements suivis dans des tableurs"
+  },
+  "what": "asset register, service status and maintenance plans",
+  "short": "Asset Tracker",
+  "proof": {
+   "en": "A 155-site car-wash chain cut its utility spend by $2.2M a year with Replit apps.",
+   "fr": "Une chaîne de 155 stations de lavage a réduit de 2,2 M$ par an ses factures d'eau et d'énergie."
+  }
+ },
+ "O5": {
+  "en": {
+   "label": "Compliance checks are manual and late",
+   "description": "Compliance Checker: supplier documents checked continuously, gaps chased before they block work. A pharma-data company expects to save at least a day on every compliance review.",
+   "pick": "Compliance checks are manual and late"
+  },
+  "fr": {
+   "label": "Les contrôles de conformité sont manuels et tardifs",
+   "description": "Contrôle de conformité : documents fournisseurs vérifiés en continu, écarts relancés avant blocage. Une société de données pharma prévoit au moins une journée gagnée par revue de conformité.",
+   "pick": "Contrôles de conformité manuels et tardifs"
+  },
+  "what": "supplier compliance checks and gap follow-up",
+  "short": "Compliance Checker",
+  "proof": {
+   "en": "A pharma-data company expects to save at least a day on every compliance review.",
+   "fr": "Une société de données pharma prévoit au moins une journée gagnée par revue de conformité."
+  }
+ },
+ "H1": {
+  "en": {
+   "label": "New hires spend week one chasing information",
+   "description": "Onboarding Hub: every starter's checklist, buddy and training ready before day one. A luxury hotel group is building its procedures platform for 40+ hotels on Replit.",
+   "pick": "New hires chase information for days"
+  },
+  "fr": {
+   "label": "Les nouveaux arrivants passent leur première semaine à chercher l'information",
+   "description": "Hub d'intégration : checklist, parrain et formations prêts avant le premier jour. Un groupe hôtelier de luxe construit sur Replit sa plateforme de procédures pour plus de 40 hôtels.",
+   "pick": "Nouveaux arrivants perdus la première semaine"
+  },
+  "what": "starter checklists, buddies and first-week readiness",
+  "short": "Onboarding Hub",
+  "proof": {
+   "en": "A luxury hotel group is building its procedures platform for 40+ hotels on Replit.",
+   "fr": "Un groupe hôtelier de luxe construit sur Replit sa plateforme de procédures pour plus de 40 hôtels."
+  }
+ },
+ "H2": {
+  "en": {
+   "label": "HR requests and time-off approvals live in email",
+   "description": "HR Request Desk: requests and time off in one queue, routine answers same day. A helicopter operator replaced a 3-day email chain for time-off approvals.",
+   "pick": "HR requests stuck in email"
+  },
+  "fr": {
+   "label": "Les demandes RH et les congés se gèrent par e-mail",
+   "description": "Guichet RH : demandes et congés dans une seule file, réponses courantes le jour même. Un opérateur d'hélicoptères a remplacé un circuit d'e-mails de 3 jours pour les congés.",
+   "pick": "Demandes RH et congés par e-mail"
+  },
+  "what": "HR requests and time-off approvals in one queue",
+  "short": "HR Request Desk",
+  "proof": {
+   "en": "A helicopter operator replaced a 3-day email chain for time-off approvals.",
+   "fr": "Un opérateur d'hélicoptères a remplacé un circuit d'e-mails de 3 jours pour les congés."
+  }
+ },
+ "H3": {
+  "en": {
+   "label": "Thousands of applications, no time to read them",
+   "description": "Candidate Shortlister: every application scored against the role, a shortlist in hours. A B2B events company's AI grader scores 4,000+ applications a year and replaced a $200k-a-year agency.",
+   "pick": "Too many applications to read"
+  },
+  "fr": {
+   "label": "Des milliers de candidatures, pas le temps de les lire",
+   "description": "Présélection des candidats : chaque candidature évaluée selon le poste, une shortlist en quelques heures. L'IA d'un organisateur d'événements B2B note plus de 4 000 candidatures par an et a remplacé une agence à 200 k$/an.",
+   "pick": "Trop de candidatures à lire"
+  },
+  "what": "applications scored against the role into a shortlist",
+  "short": "Candidate Shortlister",
+  "proof": {
+   "en": "A B2B events company's AI grader scores 4,000+ applications a year and replaced a $200k-a-year agency.",
+   "fr": "L'IA d'un organisateur d'événements B2B note plus de 4 000 candidatures par an et a remplacé une agence à 200 k$/an."
+  }
+ },
+ "H4": {
+  "en": {
+   "label": "Training and certifications expire unnoticed",
+   "description": "Training & Certification Tracker: expiries seen months ahead, renewals booked in time. A UK fire and rescue service's learning platform was nominated for a national award.",
+   "pick": "Training and certifications expire unnoticed"
+  },
+  "fr": {
+   "label": "Formations et habilitations expirent sans que personne ne le voie",
+   "description": "Suivi des formations et habilitations : échéances visibles des mois à l'avance. La plateforme de formation d'un service d'incendie britannique a été nommée pour un prix national.",
+   "pick": "Formations et habilitations expirent inaperçues"
+  },
+  "what": "certification expiries and renewal bookings",
+  "short": "Training Tracker",
+  "proof": {
+   "en": "A UK fire and rescue service's learning platform was nominated for a national award.",
+   "fr": "La plateforme de formation d'un service d'incendie britannique a été nommée pour un prix national."
+  }
+ },
+ "H5": {
+  "en": {
+   "label": "Leaders see turnover and staffing too late",
+   "description": "Workforce Dashboard: headcount, turnover and staffing gaps by site, actions agreed early. A US franchise chain built staffing and store apps; pilot stores reported +30% revenue.",
+   "pick": "Turnover and staffing seen too late"
+  },
+  "fr": {
+   "label": "Les dirigeants voient le turnover et les sous-effectifs trop tard",
+   "description": "Tableau des effectifs : effectifs, turnover et sous-effectifs par site, actions décidées tôt. Une chaîne de franchises américaine : +30 % de chiffre d'affaires dans ses magasins pilotes.",
+   "pick": "Turnover et sous-effectifs vus trop tard"
+  },
+  "what": "headcount, turnover and staffing gaps by site",
+  "short": "Workforce Dashboard",
+  "proof": {
+   "en": "A US franchise chain built staffing and store apps; pilot stores reported +30% revenue.",
+   "fr": "Une chaîne de franchises américaine : +30 % de chiffre d'affaires dans ses magasins pilotes."
+  }
+ }
+}

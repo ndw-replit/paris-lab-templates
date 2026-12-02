@@ -1,0 +1,1 @@
+- [Deck rebrand and content rules](deck-rebrand-and-content-rules.md) — one-file rebrand via brand.ts; user-supplied facts only; banned visible words

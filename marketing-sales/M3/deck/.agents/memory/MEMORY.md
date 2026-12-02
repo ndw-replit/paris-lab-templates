@@ -1,0 +1,1 @@
+- [Kestrel deck content rules](deck-content-rules.md) — banned words, supplied-facts-only, no publishing, one-file rebranding for the workshop deck.

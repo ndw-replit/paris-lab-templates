@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/"
+title = "Figma-to-Flow Business Case"
+description = "A 7-slide executive business case asking the Kestrel Facilities leadership team to approve Figma-to-Flow, built on Replit: the problem today, six baseline metrics, the solution and its impact, 3-year financials, why Replit and a 6-week timeline. Used as the starting template for live executive workshops; wording and figures live in src/data/case.ts and the brand in src/brand.ts."
+version = "1.0.0"
+id = "artifacts/figma-to-flow"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22236
+
+[services.development]
+run = "pnpm --filter @workspace/figma-to-flow run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/figma-to-flow", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/figma-to-flow/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22236"
+BASE_PATH = "/"

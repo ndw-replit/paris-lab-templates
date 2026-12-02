@@ -1,0 +1,153 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /draft-reply:
+    post:
+      operationId: draftReply
+      tags: [ai]
+      summary: Draft a cited reply or routing note for an HR request
+      description: >
+        Uses Replit AI Integrations to draft a concise response (handbook answer) or routing note
+        for one HR request, citing the named handbook section and listing missing information.
+        Written in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DraftReplyInput"
+      responses:
+        "200":
+          description: Draft generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DraftReply"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    HandbookSectionInput:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Handbook section name, e.g. "Training budget"
+        text:
+          type: string
+          description: Exact handbook text for the section
+      required:
+        - title
+        - text
+    DraftReplyInput:
+      type: object
+      properties:
+        requestId:
+          type: string
+          description: Request ID, e.g. HR-16
+        employee:
+          type: string
+        requestType:
+          type: string
+          description: Request type as written in the source inbox, e.g. "training request"
+        amountEur:
+          type: ["number", "null"]
+        route:
+          type: string
+          description: Current route name, e.g. "HR director decision"
+        destination:
+          type: string
+          description: Chosen packet destination, e.g. "Employee" or "Line manager"
+        handbookSection:
+          $ref: "#/components/schemas/HandbookSectionInput"
+        handlingNotes:
+          type: string
+        missingFields:
+          type: array
+          items:
+            type: string
+          description: Field names that are Not provided in the source, e.g. "Leave dates"
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+      required:
+        - requestId
+        - employee
+        - requestType
+        - route
+        - handbookSection
+        - missingFields
+        - language
+        - companyName
+    DraftReply:
+      type: object
+      properties:
+        reply:
+          type: string
+          description: Draft reply or routing note text, in the requested language
+        citedSection:
+          type: string
+          description: Handbook section cited by the draft
+        missingInformation:
+          type: array
+          items:
+            type: string
+          description: Information the draft identifies as missing, in the requested language
+        model:
+          type: string
+      required:
+        - reply
+        - citedSection
+        - missingInformation
+        - model

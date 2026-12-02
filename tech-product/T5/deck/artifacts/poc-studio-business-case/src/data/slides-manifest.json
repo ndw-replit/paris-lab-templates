@@ -1,0 +1,58 @@
+[
+  {
+    "id": "aefcee7c-98a0-4e88-a399-1e6d5135dde5",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: a tailored, approved walkthrough for every prospect, prepared in 4 hours instead of 4 days. The decision we need is on the last slide."
+  },
+  {
+    "id": "ca356b35-2579-4573-a594-7a021d5517cd",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel bids for about 180 contracts a year. Each tailored walkthrough takes 4 working days: needs are pulled from notes and emails, screens and data are built from scratch, and the sales manager checks every claim before the meeting. That is about 7,200 hours a year, roughly 4.4 full-time people, and complex bids add €480k a year of agency and contractor builds. Basis: 14 solutions engineers spend 500 hours a month and sales managers 100 hours."
+  },
+  {
+    "id": "28b7de32-c8af-45f0-a707-b4c74b8dffd2",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "2f07a8b3-160a-4922-a826-bfdbf62cef0f",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Prospect POC Studio does and its impact on the six measures",
+    "speakerNotes": "Prospect POC Studio connects CRM, proposal library, brand kit and service data. Reusable modules: energy, compliance and repairs, ready to combine. Prospect set-up: sites and priorities filled in from the CRM. AI-drafted talk tracks: tour and talk track drafted for review. Approval and audit trail: every claim approved; prospects kept apart. Targets: time to prepare from 4 days to 4 hours; preparation effort a month from 600 h to 115 h; win rate from 22% to 27%; packs corrected from 1 in 5 to 1 in 40; agency spend a year from €480k to €96k; licence spend a year from €84k to €0. New capability: a tailored walkthrough for every bid, from a growing library of approved modules. Neither is possible from scratch today."
+  },
+  {
+    "id": "be33a3c0-fb06-4af9-af18-fcabe8d124bf",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Agency spend avoided: 40% of the €480k spent on agency and contractor POCs is avoided in year 1, 80% from year 2. Hires avoided as bids grow: Bid volume grows 24% over three years, so the 14 solutions engineers would need about 3 more colleagues. Released engineering time (about 3.1 full-time people) absorbs that growth, so 1, 2 and then 3 hires at €110k loaded cost are not needed. No redundancies. Manager time released: Sales managers spend 60% less time reviewing packs: 720 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 35 presentation and walkthrough tool seats at €200 a month, switched off mid-year 1. Rework avoided: Corrected packs fall from 1 in 5 to 1 in 40 of 180 a year: 31 fewer at 12 hours and €58 an hour, 60% in year 1. Investment: €150k in year 1 for platform, build, integration and training, then €75k a year. Total €2.0M of benefit for €300k invested; payback within 6 months. Customer proof: A US defence software firm cut its bid costs about 20x. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "aed49ce8-16c6-4aba-acb1-e9ed8d4802a5",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "fd95d39c-d06b-4997-ad7b-225db5c939fe",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two solutions engineers build it with Replit Agent. Weeks 2 to 3: pilot. January's 3 prospect meetings prepared in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 14 solutions engineers and 40 sellers. Week 6: measure. Six measures reported against the baseline. Milestone: First walkthrough ready in 4 hours · Wed 3 Feb. Decision: Approve €150k for year 1 and start on 4 January 2027. Owner: Ines Morel, Sales & Marketing Director."
+  }
+]

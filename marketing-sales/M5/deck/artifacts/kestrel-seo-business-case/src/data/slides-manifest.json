@@ -1,0 +1,58 @@
+[
+  {
+    "id": "611c1335-8a31-4450-a765-35c3bbd584db",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every page that loses visits flagged within a day, and refreshed within a week. The decision we need is on the last slide."
+  },
+  {
+    "id": "7f5f04db-dd73-4c6e-aa9e-f65369b28c03",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Website visits fell from 8,000 in September to 5,480 in October, down 31%, and three key service pages lost more than 20%. A drop only shows in the monthly report; an analyst then compares pages, an agency is briefed and the page is rewritten, 6 weeks in all. That is about 7,900 hours a year, roughly 4.8 full-time people, and €1.3M a year goes on agency content and paid search bought to replace lost visits. Basis: 12 marketers spend 420 hours a month on content and 30 service experts 240 hours reviewing technical advice."
+  },
+  {
+    "id": "bef4acf0-85d5-4c74-a2a7-743d616b927b",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "60953669-4395-4678-a28c-d4ca30858f70",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Content & SEO Studio does and its impact on the six measures",
+    "speakerNotes": "Content & SEO Studio connects web analytics, search console, content library and CRM. Traffic-drop alerts: pages falling more than 20% flagged daily. Editorial checklist: each likely cause marked as a hypothesis. AI-drafted refreshes: pages drafted for expert review. Approval and audit trail: technical advice approved by a specialist. Targets: time to refresh a page from 6 weeks to 1 week; content effort a month from 660 h to 200 h; pages up to date from 45% to 90%; pages rewritten from 1 in 4 to 1 in 20; agency and paid search from €1.3M to €0.5M; licence spend a year from €72k to €0. New capability: a daily view of which pages bring enquiries and which are slipping. Neither is possible from a monthly report today."
+  },
+  {
+    "id": "911f01ba-3bc7-4711-a2b1-251da6dd98e8",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Agency and paid search avoided: 30% of the €1.3M spent on agency rewrites and paid search to replace lost visits is avoided in year 1, 60% from year 2. Hires avoided as content grows: Content volume grows 24% over three years, so the 12 marketers would need about 3 more colleagues. Released marketing time (about 2.1 full-time people) absorbs most of that, so 1, 1 and then 2 hires at €70k loaded cost are not needed. No redundancies. Expert time released: 30 service experts spend 70% less time reviewing content: 2,020 hours a year at €58 an hour, 60% realised in year 1. Licences retired: 20 SEO and content tool seats at €300 a month, switched off mid-year 1. Rework avoided: Rewritten pages fall from 1 in 4 to 1 in 20 of 480 pages a year: 96 fewer at 6 hours and €58 an hour, 60% in year 1. Investment: €150k in year 1 for platform, build, integration and training, then €75k a year. Total €2.8M of benefit for €300k invested; payback within 5 months. Customer proof: A media group lifted SEO 26% and Google Discover referrals from 850k to 1.3M in a month. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "cbc811f4-82eb-4f13-a304-c28d0321dfad",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "10617ebc-e0f4-452c-a907-af48d4426eda",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two content managers build it with Replit Agent. Weeks 2 to 3: pilot. The 3 pages that fell most are refreshed in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 480 pages; 12 marketers trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: First drop flagged and fixed within a week · Fri 5 Feb. Decision: Approve €150k for year 1 and start on 4 January 2027. Owner: Ines Morel, Sales & Marketing Director."
+  }
+]

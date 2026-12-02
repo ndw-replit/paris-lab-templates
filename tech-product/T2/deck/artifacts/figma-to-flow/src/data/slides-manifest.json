@@ -1,0 +1,58 @@
+[
+  {
+    "id": "97a08f50-20c5-42fe-aff3-9d25688966c3",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every new design turned into a working flow that users can try within 2 days. The decision we need is on the last slide."
+  },
+  {
+    "id": "36fc4db3-49d6-493c-a6bd-242f975c1885",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "A new design waits 8 weeks before users can try it: static screens are signed off, queued for an engineering sprint and coded, and missing error, cancel and accessibility states are found late. That is about 10,300 hours a year of handoff and rework, roughly 6.3 full-time people, and €900k a year goes on fixing missing states after release. Basis: engineers spend 560 hours a month building research versions and redoing screens, and 22 designers spend 300 hours on handoff documents and rework."
+  },
+  {
+    "id": "92318466-8b42-4d40-ae0b-c4533346f9e3",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "8cf01822-dfde-494a-a119-91cd865c0e12",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Figma-to-Flow does and its impact on the six measures",
+    "speakerNotes": "Figma-to-Flow connects design files, design system, backlog and research panel. Design to working flow: signed-off screens become a working flow. Missing-state check: every error, empty and cancel state listed. AI-drafted research pack: tasks and questions drafted for review. Approval and audit trail: design lead approves; every change logged. Targets: time to user research from 8 weeks to 2 days; handoff effort a month from 860 h to 260 h; states covered from 55% to 95%; screens reworked from 1 in 5 to 1 in 25; post-release fixes a year from €900k to €270k; licence spend a year from €72k to €0. New capability: research on every design before production code is written, and a library of approved flows to reuse. Neither is possible with static screens today."
+  },
+  {
+    "id": "47fd9063-ad3f-4d61-ac21-3d1cb967c771",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Post-release fixes avoided: 35% of the €900k spent fixing missing states after release is avoided in year 1, 70% from year 2. Hires avoided as demand grows: Digital demand grows 24% over three years, so the 40-person engineering team would need about 10 more people. Released engineering time (about 3 full-time people) absorbs part of that, so 1, 2 and then 3 hires at €95k loaded cost are not needed. No redundancies. Designer time released: 22 designers spend 60% less time on handoff documents and rework: 2,160 hours a year at €58 an hour, 60% realised in year 1. Licences retired: 40 prototyping and handoff plug-in seats at €150 a month, switched off mid-year 1. Rework avoided: Reworked screens fall from 1 in 5 to 1 in 25 of 300 released a year: 48 fewer at 40 hours and €58 an hour, 60% in year 1. Investment: €150k in year 1 for platform, build, integration and training, then €75k a year. Total €2.9M of benefit for €300k invested; payback within 5 months. Customer proof: A travel-management company saved $400k+ and gets software to production twice as fast. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "a23ad816-66d2-40cf-ac12-a17546a1ed29",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "9e5cd82c-b675-48f6-a65f-f73f8a817b51",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two product designers build it with Replit Agent. Weeks 2 to 3: pilot. 6 building managers try the booking flow. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 4 product squads and 22 designers. Week 6: measure. Six measures reported against the baseline. Milestone: First new design with users in 2 days · Thu 4 Feb. Decision: Approve €150k for year 1 and start on 4 January 2027. Owner: Sofia Rinaldi, IT & Digital."
+  }
+]

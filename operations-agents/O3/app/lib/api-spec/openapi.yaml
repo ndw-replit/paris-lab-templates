@@ -1,0 +1,178 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI-assisted obligation extraction
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/extract-obligations:
+    post:
+      operationId: extractObligations
+      tags: [ai]
+      summary: Extract obligations from a contract
+      description: >
+        Sends the selected document's numbered clauses to the AI model and returns
+        proposed clause-linked obligations (task, owner, due date or recurrence,
+        penalty, risk). Proposals are written in the requested UI language and must
+        be reviewed and edited by a person before submission.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExtractionRequest"
+      responses:
+        "200":
+          description: Proposed obligations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExtractionResult"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: The AI model failed or returned an unusable answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    ExtractionClause:
+      type: object
+      properties:
+        ref:
+          type: string
+          description: Clause number as written in the document, e.g. "3.1"
+        heading:
+          type: string
+          description: Short clause heading, e.g. "Term"
+        text:
+          type: string
+          description: Exact clause text
+      required: [ref, heading, text]
+    ExtractionOwner:
+      type: object
+      properties:
+        name:
+          type: string
+        title:
+          type: string
+          description: Job title, e.g. "Legal Counsel"
+      required: [name, title]
+    ExtractionRequest:
+      type: object
+      properties:
+        documentTitle:
+          type: string
+          minLength: 1
+        counterparty:
+          type: string
+        language:
+          type: string
+          enum: [en, fr]
+          description: Language the proposals must be written in
+        referenceDate:
+          type: string
+          description: Today's date as YYYY-MM-DD, used to compute next occurrences
+        clauses:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/ExtractionClause"
+        owners:
+          type: array
+          description: People who may be proposed as owners
+          items:
+            $ref: "#/components/schemas/ExtractionOwner"
+      required: [documentTitle, language, referenceDate, clauses, owners]
+    ProposedObligation:
+      type: object
+      properties:
+        clauseRef:
+          type: string
+          description: Clause number this obligation is derived from (must match a provided clause ref)
+        title:
+          type: string
+          description: Short obligation title
+        task:
+          type: string
+          description: Concrete action Kestrel must take
+        owner:
+          type: string
+          description: Proposed owner, one of the provided owner names
+        scheduleType:
+          type: string
+          enum: [one_off, recurring, continuous]
+          description: one_off has a dueDate; recurring duties have a recurrence (and a dueDate only for the next occurrence when the document supports it); continuous duties have a recurrence and never a dueDate
+        dueDate:
+          type: ["string", "null"]
+          description: YYYY-MM-DD for a one-off deadline, or the next occurrence of a recurring duty within the contract term; null for continuous duties or when the date cannot be confirmed from the document
+        recurrence:
+          type: ["string", "null"]
+          description: Plain-language recurrence for recurring or continuous duties, otherwise null
+        penalty:
+          type: ["string", "null"]
+          description: Financial or contractual consequence stated in the document, otherwise null
+        risk:
+          type: string
+          enum: [high, medium, low]
+        riskReason:
+          type: string
+          description: One sentence explaining the risk rating
+      required: [clauseRef, title, task, owner, scheduleType, dueDate, recurrence, penalty, risk, riskReason]
+    ExtractionResult:
+      type: object
+      properties:
+        model:
+          type: string
+        generatedAt:
+          type: string
+          description: ISO timestamp
+        language:
+          type: string
+          enum: [en, fr]
+        obligations:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProposedObligation"
+      required: [model, generatedAt, language, obligations]

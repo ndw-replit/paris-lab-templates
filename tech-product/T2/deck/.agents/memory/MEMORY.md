@@ -1,0 +1,1 @@
+- [Figma-to-Flow deck rules](deck-rules.md) — one-file rebrand, banned words, user-supplied facts only, do not publish

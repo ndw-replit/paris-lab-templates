@@ -1,0 +1,58 @@
+[
+  {
+    "id": "0b5f92fb-e669-4175-a5f7-8101868f0681",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every starter ready on day one, with buddy, kit and safety training in place and gaps flagged two weeks ahead. The decision we need is on the last slide."
+  },
+  {
+    "id": "c1961837-848c-41a1-a140-f22c22cc1381",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel welcomes about 1,200 starters a year, 100 a month across 40 sites. Paperwork is chased by email, kit and access are raised as separate tickets, buddies are found by the manager when there is time and safety training is booked after day one, so 1 in 3 starters begins with a gap. That is about 9,600 hours a year, roughly 5.8 full-time people, and replacing starters who leave within 90 days costs €1.2M a year. Basis: 15 HR coordinators spend 600 hours a month on onboarding and line managers 200 hours chasing it."
+  },
+  {
+    "id": "62f7a57d-7048-42e0-a87e-fc903ea0f437",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "4f08dd12-a69d-48e3-aa3d-2cdde70f4d5e",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Onboarding Hub does and its impact on the six measures",
+    "speakerNotes": "Onboarding Hub connects HR system, IT service desk, learning system and handbook. Role-based checklists: first-week tasks set by role and site. Gap alerts: missing buddy or safety training flagged. AI-drafted answers: starters' questions answered with citations. Approval and audit trail: HR approves answer sources; all logged. Targets: time to productive from 8 weeks to 5 weeks; onboarding effort a month from 800 h to 270 h; ready on day one from 67% to 98%; set-up requests re-raised from 1 in 5 to 1 in 25; early-leaver cost a year from €1.2M to €0.6M; licence spend a year from €90k to €0. New capability: a live view of every starter's readiness by site and manager, two weeks before day one. Neither is possible from email and tickets today."
+  },
+  {
+    "id": "8630d30b-d733-4049-aae4-764e2b2c59c5",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Early leavers avoided: 25% of the €1.2M spent replacing starters who leave within 90 days is avoided in year 1, 50% from year 2. Hires avoided as hiring grows: Hiring grows 24% over three years, so the 15 HR coordinators would need about 4 more colleagues. Released coordinator time (about 2.9 full-time people) absorbs part of that, so 1, 1 and then 2 hires at €52k loaded cost are not needed. No redundancies. Manager time released: Line managers spend 65% less time chasing onboarding: 1,560 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 50 onboarding add-on seats at €150 a month, switched off mid-year 1. Rework avoided: Re-raised kit and access requests fall from 1 in 5 to 1 in 25 of 6,000 a year: 960 fewer at 1 hour and €58 an hour, 60% in year 1. Investment: €140k in year 1 for platform, build, integration and training, then €70k a year. Total €2.4M of benefit for €280k invested; payback within 5 months. Customer proof: A luxury hotel group is building its procedures platform for 40+ hotels on Replit. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "f078871a-1fd7-45d7-adc5-fdc22abcee65",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "de0bb168-6b6d-45b9-a1bc-77fd26fe6d38",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two HR coordinators build it with Replit Agent. Weeks 2 to 3: pilot. January's Lyon starters are prepared in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 40 sites; 15 coordinators trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: February starters all ready on day one · Mon 1 Feb. Decision: Approve €140k for year 1 and start on 4 January 2027. Owner: Lea Garnier, HR Director."
+  }
+]

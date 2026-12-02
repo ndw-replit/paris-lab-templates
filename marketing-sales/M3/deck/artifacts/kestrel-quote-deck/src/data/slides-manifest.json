@@ -1,0 +1,58 @@
+[
+  {
+    "id": "573d91bf-9cc9-490e-a513-4f9ad7d014ae",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every multi-site quote priced from the 2027 list, approved within policy and sent in 4 hours. The decision we need is on the last slide."
+  },
+  {
+    "id": "6640531c-0c84-4483-a422-61a362c78844",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel sends about 2,000 quotes a year. A multi-site quote takes 15 working days: sites, units and visits are counted from emails, each line is priced by hand from the price list across 4 spreadsheets, and discounts over 10% wait for the CFO. That is about 11,200 hours a year, roughly 6.8 full-time people, and discounts over policy and prices below the list cost about €1.5M a year. Basis: 45 bid staff spend 780 hours a month on quotes and 12 sales managers 150 hours checking them."
+  },
+  {
+    "id": "2fd13d98-e4b8-472a-af25-8f2f565b1c6e",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "72d264c2-3d0c-4b45-ad6d-f290ba7a5d83",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Quote & Proposal Generator does and its impact on the six measures",
+    "speakerNotes": "Quote & Proposal Generator connects price list, CRM, site register and finance system. Configure and price: sites, units and visits priced from the list. Discount routing: over 5% to the director, over 10% to the CFO. AI-drafted proposals: branded proposal drafted from the approved quote. Approval and audit trail: only approved versions can be sent; all logged. Targets: time to quote from 3 weeks to 4 hours; quoting effort a month from 930 h to 280 h; quotes within policy from 68% to 97%; quotes re-issued from 1 in 5 to 1 in 40; discount leakage a year from €1.5M to €0.6M; licence spend a year from €126k to €0. New capability: margin and discount by client and region, visible before each quote is sent. Neither is possible from spreadsheets today."
+  },
+  {
+    "id": "0ec1f293-508e-4767-aaa2-cae60ec70f78",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Discount leakage stopped: 30% of the €1.5M lost to discounts over policy and prices below the list is stopped in year 1, 60% from year 2. Hires avoided as quotes grow: Quote volume grows 24% over three years, so the 45 bid staff would need about 11 more colleagues. Released bid-team time (about 4 full-time people) absorbs part of that, so 1, 2 and then 3 hires at €70k loaded cost are not needed. No redundancies. Manager time released: 12 sales managers spend 70% less time checking quotes: 1,260 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 50 quoting add-on seats at €210 a month, switched off mid-year 1. Rework avoided: Re-issued quotes fall from 1 in 5 to 1 in 40 of 2,000 a year: 350 fewer at 3 hours and €58 an hour, 60% in year 1. Investment: €180k in year 1 for platform, build, integration and training, then €90k a year. Total €3.4M of benefit for €360k invested; payback within 5 months. Customer proof: A data company built its own CPQ for $250 instead of a $50k-a-year tool. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "b9cd5e85-3b32-4ab4-a269-11c712b9d5ed",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "a2f72740-c9a6-49b4-a8ac-161cfc588516",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two bid managers build it with Replit Agent. Weeks 2 to 3: pilot. The healthcare sales team quotes through it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All sales teams; 45 bid staff trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: First multi-site quote sent in 4 hours · Tue 2 Feb. Decision: Approve €180k for year 1 and start on 4 January 2027. Owner: Ines Morel, Sales & Marketing Director."
+  }
+]

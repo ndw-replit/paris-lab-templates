@@ -1,0 +1,112 @@
+{
+ "M1": {
+  "app_name": "Campaign Launchpad",
+  "card": {
+   "en": {
+    "label": "Buyers can't see the value before they talk to sales",
+    "description": "Campaign Launchpad: a landing page with a live savings calculator, leads ranked by intent. A B2B media company's valuation calculator has been used 334,835+ times."
+   },
+   "fr": {
+    "label": "Les acheteurs ne voient pas la valeur avant de parler aux commerciaux",
+    "description": "Lanceur de campagnes : page avec calculateur d'économies en direct, prospects classés par intention. Le calculateur de valorisation d'un média B2B a été utilisé plus de 334 835 fois."
+   }
+  },
+  "titles": {
+   "app": "Campaign Launchpad · {{COMPANY}}",
+   "deck": "Campaign Launchpad deck · {{COMPANY}}",
+   "video": "Campaign Launchpad video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "marketing-sales/M1/app",
+   "deck": "marketing-sales/M1/deck"
+  }
+ },
+ "M4": {
+  "app_name": "Account Brief Builder",
+  "card": {
+   "en": {
+    "label": "Reps walk into meetings unprepared",
+    "description": "Account Brief Builder: one-page briefs from CRM, contracts and tickets before every meeting. A YC data start-up's AI account-research app helped close a $200k deal."
+   },
+   "fr": {
+    "label": "Les commerciaux arrivent en rendez-vous sans préparation",
+    "description": "Fiches compte : une page de synthèse CRM, contrats et tickets avant chaque rendez-vous. L'app de recherche de comptes d'une start-up YC a aidé à signer un contrat de 200 k$."
+   }
+  },
+  "titles": {
+   "app": "Account Briefs · {{COMPANY}}",
+   "deck": "Account Briefs deck · {{COMPANY}}",
+   "video": "Account Briefs video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "marketing-sales/M4/app",
+   "deck": "marketing-sales/M4/deck"
+  }
+ },
+ "M5": {
+  "app_name": "Content & SEO Studio",
+  "card": {
+   "en": {
+    "label": "Content and SEO can't keep up",
+    "description": "Content & SEO Studio: pages losing traffic found and refreshed on a plan. A media group lifted SEO 26% and Google Discover referrals from 850k to 1.3M in a month."
+   },
+   "fr": {
+    "label": "Le contenu et le SEO n'arrivent pas à suivre",
+    "description": "Studio contenu et SEO : pages en perte de trafic repérées et rafraîchies. Un groupe média : SEO +26 %, trafic Google Discover de 850 k à 1,3 M en un mois."
+   }
+  },
+  "titles": {
+   "app": "Content Studio · {{COMPANY}}",
+   "deck": "Content Studio deck · {{COMPANY}}",
+   "video": "Content Studio video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "marketing-sales/M5/app",
+   "deck": "marketing-sales/M5/deck"
+  }
+ },
+ "M2": {
+  "app_name": "Custom CRM & Pipeline",
+  "card": {
+   "en": {
+    "label": "The CRM doesn't match how we sell",
+    "description": "Custom CRM & Pipeline: a pipeline shaped to how the team sells, quiet deals back in view. A 60-person real estate investor replaced Salesforce with a CRM built in 25 hours, saving $100k+."
+   },
+   "fr": {
+    "label": "Le CRM ne correspond pas à notre façon de vendre",
+    "description": "CRM sur mesure : un pipeline adapté à la façon de vendre, affaires dormantes remises en lumière. Un investisseur immobilier de 60 personnes a remplacé Salesforce par un CRM créé en 25 heures : plus de 100 k$ économisés."
+   }
+  },
+  "titles": {
+   "app": "Custom CRM · {{COMPANY}}",
+   "deck": "Custom CRM deck · {{COMPANY}}",
+   "video": "Custom CRM video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "marketing-sales/M2/app",
+   "deck": "marketing-sales/M2/deck"
+  }
+ },
+ "M3": {
+  "app_name": "Quote & Proposal Generator",
+  "card": {
+   "en": {
+    "label": "Quotes and proposals take weeks",
+    "description": "Quote & Proposal Generator: priced, approved quotes in hours, discounts within policy. A data company built its own CPQ for $250 instead of a $50k-a-year tool."
+   },
+   "fr": {
+    "label": "Devis et propositions prennent des semaines",
+    "description": "Générateur de devis : devis chiffrés et validés en quelques heures, remises encadrées. Une société de données a créé son CPQ pour 250 $ au lieu d'un outil à 50 k$/an."
+   }
+  },
+  "titles": {
+   "app": "Quote Generator · {{COMPANY}}",
+   "deck": "Quote Generator deck · {{COMPANY}}",
+   "video": "Quote Generator video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "marketing-sales/M3/app",
+   "deck": "marketing-sales/M3/deck"
+  }
+ }
+}

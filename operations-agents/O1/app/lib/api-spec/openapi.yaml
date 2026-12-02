@@ -1,0 +1,134 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: classification
+    description: AI request classification
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /classify-request:
+    post:
+      operationId: classifyRequest
+      tags: [classification]
+      summary: Propose a classification for an operations request
+      description: >
+        Sends the selected request (email subject/body and current fields) to a fast AI model and
+        returns a proposed type, amount in EUR, safety flag and a routing explanation written in the
+        requested UI language. Nothing is saved server-side.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassificationInput"
+      responses:
+        "200":
+          description: Proposed classification
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassificationProposal"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed or returned an unusable answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    RequestType:
+      type: string
+      enum:
+        - Parts order
+        - Subcontractor booking
+        - Access request
+        - Tool purchase
+        - Overtime request
+        - Site visit
+    Language:
+      type: string
+      enum: [en, fr]
+    ClassificationInput:
+      type: object
+      required: [requestId, site, subject, body, currentType, currentAmountEur, currentSafetyRelated, language]
+      properties:
+        requestId:
+          type: string
+          description: Request ID, e.g. RQ-703
+        site:
+          type: string
+          description: Site name (Lyon, Grenoble, Annecy, Saint-Etienne)
+        requester:
+          type: string
+          description: Requester name as received
+        subject:
+          type: string
+          description: Email subject line of the incoming request
+        body:
+          type: string
+          description: Email body text of the incoming request
+        currentType:
+          $ref: "#/components/schemas/RequestType"
+        currentAmountEur:
+          type: number
+        currentSafetyRelated:
+          type: boolean
+        language:
+          $ref: "#/components/schemas/Language"
+    ClassificationProposal:
+      type: object
+      required: [type, amountEur, safetyRelated, routingExplanation, model]
+      properties:
+        type:
+          $ref: "#/components/schemas/RequestType"
+        amountEur:
+          type: number
+          description: Proposed amount in EUR
+        safetyRelated:
+          type: boolean
+        routingExplanation:
+          type: string
+          description: Short explanation of the routing decision, written in the requested language
+        model:
+          type: string
+          description: Model identifier that produced the proposal

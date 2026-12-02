@@ -1,0 +1,108 @@
+{
+ "nestle": {
+  "name": "Nestlé",
+  "brand": "Nestlé",
+  "stream": "operations-agents",
+  "domain": "nestle.com",
+  "website": "nestle.com",
+  "lang_default": "en",
+  "lang_rule": "French if their first message is in French, otherwise English.",
+  "order": ["O1", "O3", "O5", "O4", "O2"],
+  "welcome": {
+   "en": "Welcome, Nestlé team. Pick the problem you want to solve: Replit builds a working app, an executive deck and a short video for it in parallel, already in Nestlé's colours.",
+   "fr": "Bienvenue à l'équipe Nestlé. Choisissez le problème à résoudre : Replit construit en parallèle une app, une présentation pour la direction et une courte vidéo, déjà aux couleurs de Nestlé."
+  },
+  "example": {
+   "en": "Example: the team, market or process to focus on",
+   "fr": "Exemple : l'équipe, le marché ou le processus à cibler"
+  },
+  "profile": "About Nestlé: a global food and beverage company. The people building this lead digital transformation, data and AI, and commercial development and excellence for Nestlé in Europe."
+ },
+ "sanofi": {
+  "name": "Sanofi",
+  "brand": "Sanofi",
+  "stream": "marketing-sales",
+  "domain": "sanofi.com",
+  "website": "sanofi.com",
+  "lang_default": "en",
+  "lang_rule": "French if their first message is in French, otherwise English.",
+  "order": ["M1", "M4", "M5", "M2", "M3"],
+  "welcome": {
+   "en": "Welcome, Sanofi team. Pick the problem you want to solve: Replit builds a working app, an executive deck and a short video for it in parallel, already in Sanofi's colours.",
+   "fr": "Bienvenue à l'équipe Sanofi. Choisissez le problème à résoudre : Replit construit en parallèle une app, une présentation pour la direction et une courte vidéo, déjà aux couleurs de Sanofi."
+  },
+  "example": {
+   "en": "Example: the brand, channel or team to focus on",
+   "fr": "Exemple : la marque, le canal ou l'équipe à cibler"
+  },
+  "profile": "About Sanofi: a global healthcare company (medicines and vaccines). The people building this run customer engagement: omnichannel strategy, precision engagement, medical customer experience, content operations and marketing operations. They engage healthcare professionals across channels, and customer-facing content goes through medical, legal and regulatory review before use."
+ },
+ "slb": {
+  "name": "SLB",
+  "brand": "SLB",
+  "stream": "hr-talent",
+  "domain": "slb.com",
+  "website": "slb.com",
+  "lang_default": "en",
+  "lang_rule": "French if their first message is in French, otherwise English.",
+  "order": ["S1", "S2", "S3", "S4", "H1"],
+  "welcome": {
+   "en": "Welcome, SLB team. Here are the four workforce topics you asked us to cover, plus the onboarding app this session is named after. Pick one: Replit builds a working app, an executive deck and a short video for it in parallel, already in SLB's colours.",
+   "fr": "Bienvenue à l'équipe SLB. Voici les quatre sujets que vous nous avez demandés, plus l'app d'intégration qui donne son nom à cette session. Choisissez-en un : Replit construit en parallèle une app, une présentation pour la direction et une courte vidéo, déjà aux couleurs de SLB."
+  },
+  "example": {
+   "en": "Example: the region, site or role to focus on",
+   "fr": "Exemple : la région, le site ou le métier à cibler"
+  },
+  "profile": "About SLB (formerly Schlumberger): a global technology company for the energy industry, with field operations and people in many countries. The people building this run workforce planning, learning and competency, compensation and benefits, business performance and SLB's AI Lab.",
+  "custom": {
+   "S1": {
+    "base": "H5",
+    "short": "Workforce Forecast",
+    "en": {"pick": "Forecast headcount from business activity", "description": "Workforce Forecast: the headcount and skills each site needs from planned activity, compared with today's team."},
+    "fr": {"pick": "Prévoir les effectifs selon l'activité", "description": "Prévision des effectifs : les effectifs et compétences nécessaires par site selon l'activité prévue, comparés à l'équipe actuelle."},
+    "focus": "Their priority for this session: forecasting the headcount and capability each site needs from planned business activity, compared with today's team."
+   },
+   "S2": {
+    "base": "H4",
+    "short": "Skills Gap Tracker",
+    "en": {"pick": "Close skills gaps: training or experience", "description": "Skills Gap Tracker: required versus current capability by role, and whether training or field experience closes each gap."},
+    "fr": {"pick": "Combler les écarts de compétences", "description": "Suivi des écarts de compétences : exigences et capacités actuelles par poste, et si la formation ou l'expérience terrain comble chaque écart."},
+    "focus": "Their priority for this session: identifying the gap between what each role requires and current capability, and whether training or experience closes it."
+   },
+   "S3": {
+    "base": "H3",
+    "short": "Internal Talent Match",
+    "en": {"pick": "Redeploy people before hiring", "description": "Internal Talent Match: existing people scored against an open role, so a move or a shared assignment comes before a new hire."},
+    "fr": {"pick": "Redéployer avant de recruter", "description": "Mobilité interne : les collaborateurs existants évalués pour un poste ouvert, pour qu'une mobilité ou un partage passe avant un recrutement."},
+    "focus": "Their priority for this session: redeploying or sharing existing people rather than automatically hiring or training. Treat the candidates as existing employees from other teams and sites."
+   },
+   "S4": {
+    "base": "H5",
+    "short": "Workforce Cost Planner",
+    "en": {"pick": "Optimise workforce cost and pay", "description": "Workforce Cost Planner: compensation cost by site and what each staffing option costs: hire, train or redeploy."},
+    "fr": {"pick": "Optimiser coûts et rémunérations", "description": "Pilotage des coûts : coût des rémunérations par site et coût de chaque option : recruter, former ou redéployer."},
+    "focus": "Their priority for this session: compensation and cost as an optimisation factor, comparing what each staffing option costs: hire, train or redeploy."
+   }
+  }
+ },
+ "sncf": {
+  "name": "SNCF Gares & Connexions",
+  "brand": "SNCF Gares & Connexions",
+  "stream": "operations-agents",
+  "domain": "sncf.fr",
+  "website": "garesetconnexions.sncf",
+  "lang_default": "fr",
+  "lang_rule": "English if their first message is in English, otherwise French: this group is French-speaking.",
+  "order": ["O4", "O1", "O2", "O3", "O5"],
+  "welcome": {
+   "en": "Welcome, SNCF Gares & Connexions team. Pick the problem you want to solve: Replit builds a working app, an executive deck and a short video for it in parallel, already in your company's colours.",
+   "fr": "Bienvenue à l'équipe SNCF Gares & Connexions. Choisissez le problème à résoudre : Replit construit en parallèle une app, une présentation pour la direction et une courte vidéo, déjà aux couleurs de SNCF Gares & Connexions."
+  },
+  "example": {
+   "en": "Example: a station, a team or a process to focus on",
+   "fr": "Exemple : une gare, une équipe ou un processus à cibler"
+  },
+  "profile": "About SNCF Gares & Connexions: the SNCF Group company that manages, operates and develops France's railway stations. AREP, its architecture and engineering subsidiary, designs station projects. The people building this are its senior leadership: the managing director and the customer and digital, strategy and HR directors, with AREP's managing director."
+ }
+}

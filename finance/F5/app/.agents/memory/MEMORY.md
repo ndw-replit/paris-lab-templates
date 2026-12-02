@@ -1,0 +1,1 @@
+- [Interactive UI testing](ui-interaction-testing.md) — playwright-core in /tmp + /repl/tools/bin/chromium verifies role/approval flows the screenshot tool can't click.

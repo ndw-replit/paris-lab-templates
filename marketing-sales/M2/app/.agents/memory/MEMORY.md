@@ -1,0 +1,1 @@
+- [CRM testing and UI gotchas](crm-testing-and-ui-gotchas.md) — headless Chromium click-through recipe; toasts must not cover drawer footers; no English server text in FR UI.

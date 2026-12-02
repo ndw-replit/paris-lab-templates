@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Campaign Launchpad"
+description = "Campaign Launchpad is an enterprise campaign workspace for Kestrel Facilities, a Lyon-based facilities and field-services company. It helps the sales and marketing team turn school interest in an HVAC energy-audit campaign into qualified meetings: lead scoring, a weekly call queue, a campaign landing-page builder with savings calculator, an outreach-pack approval workflow, an audit trail and an admin area."
+version = "1.0.0"
+id = "artifacts/campaign-launchpad"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23113
+
+[services.development]
+run = "pnpm --filter @workspace/campaign-launchpad run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/campaign-launchpad", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/campaign-launchpad/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23113"
+BASE_PATH = "/"

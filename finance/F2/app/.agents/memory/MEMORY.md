@@ -1,0 +1,2 @@
+- [Verifying gated UI](ui-verification.md) — check role/SoD gating via headless Chromium + DevTools protocol; fieldset-disabled and tooltip gotchas.
+- [Shared preview path](shared-preview-path.md) — a stray "Budget vs Actuals Cockpit" artifact under .local also claims "/"; AP Inbox must stay the one serving it.

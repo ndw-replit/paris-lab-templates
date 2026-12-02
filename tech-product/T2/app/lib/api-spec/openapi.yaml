@@ -1,0 +1,176 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: research
+    description: AI-assisted research script drafting
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /research/draft-script:
+    post:
+      operationId: draftResearchScript
+      tags: [research]
+      summary: Draft a three-task research script with AI
+      description: >
+        Uses Replit AI Integrations to write exactly three usability tasks
+        (book, reschedule/cancel, track) with success criteria, based on the
+        design brief and the recorded missing-state gaps. Output is written in
+        the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResearchScriptRequest"
+      responses:
+        "200":
+          description: Drafted script
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResearchScriptDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed or returned an unusable response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    ResearchGapInput:
+      type: object
+      properties:
+        group:
+          type: string
+          description: Gap group name, e.g. "Error states"
+        severity:
+          type: string
+          description: Severity label, e.g. "High"
+        status:
+          type: string
+          description: Open, In progress or Resolved
+        screen:
+          type: string
+          description: Screen the gap applies to
+        notes:
+          type: string
+          description: Evidence or error copy recorded for the gap
+      required:
+        - group
+        - severity
+        - status
+    ResearchScriptRequest:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+          description: UI language the script must be written in
+        brief:
+          type: string
+          description: The design brief text
+          minLength: 1
+          maxLength: 8000
+        flowVersion:
+          type: string
+          description: Flow / release version the pack covers
+        participantProfile:
+          type: string
+          description: Who the participants are, e.g. "6 building managers"
+        gaps:
+          type: array
+          maxItems: 40
+          items:
+            $ref: "#/components/schemas/ResearchGapInput"
+      required:
+        - language
+        - brief
+        - gaps
+    ResearchScriptTask:
+      type: object
+      properties:
+        key:
+          type: string
+          enum: [book, reschedule_cancel, track]
+        title:
+          type: string
+        scenario:
+          type: string
+          description: The prompt read to the participant
+        successCriteria:
+          type: array
+          items:
+            type: string
+        linkedGaps:
+          type: array
+          description: Gap group names this task probes
+          items:
+            type: string
+      required:
+        - key
+        - title
+        - scenario
+        - successCriteria
+        - linkedGaps
+    ResearchScriptDraft:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        model:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+        tasks:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            $ref: "#/components/schemas/ResearchScriptTask"
+      required:
+        - language
+        - model
+        - generatedAt
+        - tasks

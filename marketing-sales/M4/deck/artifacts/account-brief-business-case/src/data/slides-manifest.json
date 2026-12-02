@@ -1,0 +1,58 @@
+[
+  {
+    "id": "b50c49be-f6fe-4e87-ad46-ab6a82f608ef",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: a sourced, one-page brief for every key account meeting, ready two days ahead. The decision we need is on the last slide."
+  },
+  {
+    "id": "0390421f-4c95-42a8-a25b-40f0da594fb2",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "60 account managers prepare about 2,400 key meetings a year. Each brief takes 4 hours: notes, CRM and emails are searched, contract terms and SLAs read again, finance asked about payments, and the brief written the night before. 1 in 3 renewal meetings goes ahead without a full brief. That is about 9,600 hours a year, roughly 5.8 full-time people, and lost renewals and price concessions cost about €1.9M of margin a year. Basis: account managers spend 680 hours a month preparing and finance and service leads 120 hours answering their questions."
+  },
+  {
+    "id": "f12692fb-8e7b-45a9-ae8b-c8558e333799",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "16194282-2d91-46d9-afe2-50f985457e6f",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Account Brief Builder does and its impact on the six measures",
+    "speakerNotes": "Account Brief Builder connects CRM, contracts, service tickets and finance system. Sourced account brief: contacts, contract and service history, with sources. Stakeholder priorities: what each person cares about, and why. AI-drafted talking points: points drafted for the account manager to edit. Approval and audit trail: service promises checked by operations; logged. Targets: time to prepare from 4 hours to 30 min; preparation effort a month from 800 h to 200 h; briefs ready 2 days ahead from 20% to 95%; promises corrected from 1 in 8 to 1 in 40; margin lost at renewal from €1.9M to €1.1M; licence spend a year from €108k to €0. New capability: a renewal calendar with risk flags for every key account, 90 days ahead. Neither is possible from scattered notes today."
+  },
+  {
+    "id": "c494c4b2-1474-4167-adca-e0a6a1d77fa0",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Renewal margin retained: 20% of the €1.9M of margin lost at renewal is retained in year 1, 40% from year 2. This counts margin, not contract value. Hires avoided as accounts grow: Key accounts grow 24% over three years, so the 60 account managers would need about 14 more colleagues. Released preparation time (about 3.7 full-time people) absorbs part of that, so 1, 2 and then 3 hires at €85k loaded cost are not needed. No redundancies. Specialist time released: Finance and service leads spend 75% less time answering account questions: 1,080 hours a year at €58 an hour, 60% realised in year 1. Licences retired: 30 account-research tool seats at €300 a month, switched off mid-year 1. Rework avoided: Corrected commitments fall from 1 in 8 to 1 in 40 of 2,400 key meetings a year: 240 fewer at 4 hours and €58 an hour, 60% in year 1. Investment: €160k in year 1 for platform, build, integration and training, then €80k a year. Total €3.0M of benefit for €320k invested; payback within 5 months. Customer proof: A YC data start-up's AI account-research app helped close a $200k deal. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "2cacdcbb-8d58-4c7d-afd8-10f971810b85",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "3675cfa1-c631-4109-a55c-076490d277a1",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two account managers build it with Replit Agent. Weeks 2 to 3: pilot. The 20 largest accounts are prepared in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 400 key accounts; 60 managers trained. Week 6: measure. Six measures reported against the baseline. Milestone: Every key meeting briefed 2 days ahead · Fri 5 Feb. Decision: Approve €160k for year 1 and start on 4 January 2027. Owner: Ines Morel, Sales & Marketing Director."
+  }
+]

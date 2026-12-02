@@ -1,0 +1,1 @@
+- [QA Scorer deck content rules](qa-scorer-deck-content-rules.md) — only user-supplied facts/numbers, banned words, no invented scores, single rebrand file, don't publish.

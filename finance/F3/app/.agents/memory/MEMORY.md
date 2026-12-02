@@ -1,0 +1,2 @@
+- [Browser testing](browser-testing.md) — Playwright from /tmp with /repl/tools/bin/chromium; clear localStorage first; Gate tooltips need forced hover.
+- [French completeness](french-completeness.md) — anything seeded must carry a translation key; FR mode is checked for stray English in workshops.

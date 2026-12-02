@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Payroll & Expense Audit Checker"
+description = "Payroll & Expense Audit Checker for Kestrel Facilities (Lyon). Runs six policy rules over a month of payroll and expense lines, surfaces exceptions, lets reviewers attach evidence and draft AI-assisted review notes, and routes exception review decisions through a maker-checker approval workflow with a full audit trail. Front end over built-in data stored in the browser; the only server call is the AI review-note draft."
+version = "1.0.0"
+id = "artifacts/audit-checker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23263
+
+[services.development]
+run = "pnpm --filter @workspace/audit-checker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/audit-checker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/audit-checker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23263"
+BASE_PATH = "/"

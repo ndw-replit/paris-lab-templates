@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: talkTrack
+    description: AI talk-track drafting for prospect walkthrough packs
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /talk-track/draft:
+    post:
+      operationId: draftTalkTrack
+      tags: [talkTrack]
+      summary: Draft a talk track with AI
+      description: >-
+        Writes a short presenter script for a prospect walkthrough, tied to the
+        prospect's stated priority and the selected guided-tour steps, in the
+        requested UI language. Nothing is stored server-side.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TalkTrackDraftInput"
+      responses:
+        "200":
+          description: Drafted talk track
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TalkTrackDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed or returned an empty draft
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    TalkTrackTourStep:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+        callout:
+          type: string
+      required:
+        - title
+    TalkTrackDraftInput:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        presentingCompany:
+          type: string
+          minLength: 1
+          description: Company running the walkthrough (from the branding config)
+        prospectName:
+          type: string
+          minLength: 1
+        region:
+          type: string
+        priority:
+          type: string
+          minLength: 1
+          description: The prospect's stated priority (what they care about)
+        moduleName:
+          type: string
+          minLength: 1
+        configurationTitle:
+          type: string
+        configurationVersion:
+          type: string
+        meetingDate:
+          type: string
+          description: ISO date of the prospect meeting
+        tourSteps:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/TalkTrackTourStep"
+      required:
+        - language
+        - presentingCompany
+        - prospectName
+        - priority
+        - moduleName
+        - tourSteps
+    TalkTrackDraft:
+      type: object
+      properties:
+        talkTrack:
+          type: string
+        language:
+          type: string
+          enum: [en, fr]
+        model:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+      required:
+        - talkTrack
+        - language
+        - model
+        - generatedAt

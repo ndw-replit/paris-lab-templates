@@ -1,0 +1,1 @@
+- [Browser click-through testing](browser-click-testing.md) — playwright-core + /repl/tools/bin/chromium for scripted UI checks the screenshot tool can't do.

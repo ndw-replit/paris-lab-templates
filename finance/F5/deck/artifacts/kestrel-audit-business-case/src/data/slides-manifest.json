@@ -1,0 +1,58 @@
+[
+  {
+    "id": "007eee40-5646-4c09-a5c3-73330bb7e7a1",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every payroll and expense line checked against all six policy rules before anyone is paid. The decision we need is on the last slide."
+  },
+  {
+    "id": "ef4944ff-89f9-4f64-adde-21a2ba9e7a3f",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Each month 15,000 payroll and expense lines are exported to spreadsheets, reviewers check 1 line in 20 against six policy rules, and missing receipts and approvals are chased by email before payment on day 8. That is about 9,500 hours a year, roughly 5.7 full-time people, and €620k was paid outside policy last year. Basis: the payroll and finance team spends 490 hours a month on review and 600 approving managers spend 30 minutes a month each (300 h)."
+  },
+  {
+    "id": "ee457e51-b0ce-48d4-a063-bfe29a045f82",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "e74bc364-356c-4d9b-a5d9-5f1cb7182c16",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Payroll & Expense Audit Checker does and its impact on the six measures",
+    "speakerNotes": "Payroll & Expense Audit Checker connects payroll, expenses, receipts and HR system. Every line checked: all 15,000 lines checked against six rules. Exception queue: each failure shown with its evidence. AI-drafted findings: reviewer notes drafted from the evidence. Decisions and audit trail: decisions kept; payroll access scoped by role. Targets: lines checked from 5% to 100%; review effort a month from 790 h to 225 h; resolved on time from 64% to 95%; payroll corrections from 1 in 60 to 1 in 300; paid outside policy from €620k to €190k; licence spend a year from €130k to €0. New capability: rule changes tried on last year's lines before they go live, and policy trends by team. Neither is possible with spot-checks today."
+  },
+  {
+    "id": "49af13d3-e5bb-42c1-ad19-b95c0c27e8c6",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Out-of-policy pay stopped: 35% of the €620k paid outside policy is stopped before payment in year 1, 70% from year 2. Hires avoided as the business grows: Headcount and claims grow 24% over three years, so the 14-person payroll and finance team would need about 3 more people. Released team time (about 3.0 full-time people) absorbs that growth, so 1, 2 and then 3 hires at €70k loaded cost are not needed. No redundancies. Manager time released: 600 approving managers spend half as long on expense queries and approvals: 1,800 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 40 expense-audit add-on seats at €270 a month, switched off mid-year 1. Rework avoided: Payroll corrections fall from 1 in 60 to 1 in 300 of 72,000 payslips a year: 960 fewer at 1 hour and €58 an hour, 60% in year 1. Investment: €150k in year 1 for platform, build, integration and training, then €75k a year. Total €2.3M of benefit for €300k invested; payback within 5 months. Customer proof: A US electrical contractor (3,600 staff) cut payroll audits from 4–8 hours a project to near-instant, an 85% efficiency gain. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "a082909d-c44c-4876-a310-01d427971171",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "b74ff530-2137-43f9-a345-d23f999e81af",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two payroll analysts build it with Replit Agent. Weeks 2 to 3: pilot. January expenses checked alongside today's review. Weeks 2 to 4: secure and connect. SSO, scoped payroll access, audit log, IT review. Weeks 4 to 5: roll out. Payroll and expenses for all 6,000 staff. Week 6: measure. Six measures reported against the baseline. Milestone: First payroll with every line checked · Thu 4 Feb. Decision: Approve €150k for year 1 and start on 4 January 2027. Owner: Thomas Petit, CFO."
+  }
+]

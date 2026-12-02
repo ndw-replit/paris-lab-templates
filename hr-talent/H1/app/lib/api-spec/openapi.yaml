@@ -1,0 +1,126 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: handbook
+    description: AI-drafted, cited answers from the employee handbook extract
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /handbook/ask:
+    post:
+      operationId: askHandbook
+      tags: [handbook]
+      summary: Draft a cited answer from the handbook extract
+      description: >
+        Sends a question plus the handbook extract sections to the AI model.
+        The model answers using only those sections, cites the section titles it
+        relied on, and writes in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HandbookQuestion"
+      responses:
+        "200":
+          description: Drafted answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HandbookAnswer"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI model call failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    HandbookSection:
+      type: object
+      required: [title, body]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        body:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    HandbookQuestion:
+      type: object
+      required: [question, language, sections]
+      properties:
+        question:
+          type: string
+          minLength: 3
+          maxLength: 600
+        language:
+          type: string
+          enum: [en, fr]
+        starterContext:
+          type: string
+          maxLength: 300
+          description: Optional context such as the starter's role and site
+        sections:
+          type: array
+          minItems: 1
+          maxItems: 30
+          items:
+            $ref: "#/components/schemas/HandbookSection"
+    HandbookAnswer:
+      type: object
+      required: [answer, citations, covered, model]
+      properties:
+        answer:
+          type: string
+        citations:
+          type: array
+          description: Exact titles of the handbook sections the answer relies on
+          items:
+            type: string
+        covered:
+          type: boolean
+          description: False when the extract does not answer the question
+        model:
+          type: string
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

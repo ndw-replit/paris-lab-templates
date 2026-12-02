@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Budget vs Actuals Cockpit"
+description = "Budget vs Actuals Cockpit for Kestrel Facilities: an executive finance web app that compares monthly budget and actual spend across eight cost centres, flags overspends above 5%, lets budget owners draft variance commentary (with AI help), routes commentary through an approval workflow with segregation of duties, models a what-if November forecast, and keeps a full audit trail. Built-in data, no sign-in."
+version = "1.0.0"
+id = "artifacts/budget-cockpit"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25633
+
+[services.development]
+run = "pnpm --filter @workspace/budget-cockpit run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/budget-cockpit", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/budget-cockpit/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25633"
+BASE_PATH = "/"

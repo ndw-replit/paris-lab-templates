@@ -1,0 +1,179 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/leadership-summary:
+    post:
+      operationId: draftLeadershipSummary
+      tags: [ai]
+      summary: Draft a leadership summary with AI
+      description: >
+        Drafts a short site-level leadership summary from reported headcount
+        snapshots and an optional saved workforce scenario (forecast). Written
+        in the requested UI language. Never names employees.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadershipSummaryRequest"
+      responses:
+        "200":
+          description: Drafted summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadershipSummaryDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    SiteSnapshot:
+      type: object
+      description: One reported monthly headcount snapshot for a site
+      properties:
+        site:
+          type: string
+        month:
+          type: string
+          description: ISO month, e.g. 2026-10
+        plannedHeadcount:
+          type: integer
+        actualHeadcount:
+          type: integer
+        hires:
+          type: integer
+        leavers:
+          type: integer
+      required: [site, month, plannedHeadcount, actualHeadcount, hires, leavers]
+    ScenarioProjectionPoint:
+      type: object
+      properties:
+        month:
+          type: string
+          description: ISO month, e.g. 2026-11
+        closingHeadcount:
+          type: integer
+      required: [month, closingHeadcount]
+    ScenarioForecast:
+      type: object
+      description: A saved workforce scenario (forecast, not reported data)
+      properties:
+        name:
+          type: string
+        site:
+          type: string
+        openingActual:
+          type: integer
+        openingMonth:
+          type: string
+          description: ISO month of the opening actual, e.g. 2026-10
+        monthlyHires:
+          type: integer
+        monthlyLeavers:
+          type: integer
+        horizonMonths:
+          type: integer
+        threshold:
+          type: integer
+        projections:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScenarioProjectionPoint"
+        firstMonthBelowThreshold:
+          type: ["string", "null"]
+          description: ISO month, or null if never below threshold in horizon
+      required:
+        - name
+        - site
+        - openingActual
+        - openingMonth
+        - monthlyHires
+        - monthlyLeavers
+        - horizonMonths
+        - threshold
+        - projections
+        - firstMonthBelowThreshold
+    LeadershipSummaryRequest:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+        scope:
+          type: string
+          description: Site name, or "All sites"
+        month:
+          type: string
+          description: ISO month the summary reports on, e.g. 2026-10
+        snapshots:
+          type: array
+          description: Reported snapshots in scope (typically Aug-Oct for the site or all sites)
+          items:
+            $ref: "#/components/schemas/SiteSnapshot"
+        scenario:
+          oneOf:
+            - $ref: "#/components/schemas/ScenarioForecast"
+            - type: "null"
+      required: [language, companyName, scope, month, snapshots]
+    LeadershipSummaryDraft:
+      type: object
+      properties:
+        text:
+          type: string
+        model:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+      required: [text, model, generatedAt]

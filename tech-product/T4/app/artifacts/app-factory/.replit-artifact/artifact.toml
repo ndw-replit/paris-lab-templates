@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Spreadsheet-to-App Factory"
+description = "Spreadsheet-to-App Factory for Kestrel Facilities: an executive workshop web app to inventory critical spreadsheets, score their risk factor by factor, queue rebuild requests with AI-drafted app specs and approvals with segregation of duties, track hours freed by live apps, an immutable audit trail and simulated integrations. Built-in data with localStorage persistence, EN/FR, four switchable roles, and one AI feature that drafts the app spec."
+version = "1.0.0"
+id = "artifacts/app-factory"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23987
+
+[services.development]
+run = "pnpm --filter @workspace/app-factory run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/app-factory", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/app-factory/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23987"
+BASE_PATH = "/"

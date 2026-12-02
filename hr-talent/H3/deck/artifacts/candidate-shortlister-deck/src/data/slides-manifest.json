@@ -1,0 +1,58 @@
+[
+  {
+    "id": "113a3913-3cbf-4f22-a5d1-8f28a8b67e42",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every application checked against published criteria, with a shortlist in 2 days and a person deciding on every candidate. The decision we need is on the last slide."
+  },
+  {
+    "id": "490ee319-e6d8-4013-a40d-c65555167d05",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel hires about 1,200 people a year from about 36,000 applications. Recruiters download CVs from 3 job boards, read each one against the must-haves, confirm licences and clearances by phone and send a shortlist on day 5, by which time strong technicians have often accepted elsewhere. That is about 10,800 hours a year, roughly 6.5 full-time people, and agency cover while roles stay open costs €2.0M a year. Basis: 14 recruiters spend 750 hours a month screening (15 minutes an application) and hiring managers 150 hours reviewing CVs."
+  },
+  {
+    "id": "d998b6f9-0c47-4c96-a1df-e26e5ae2e56d",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "e00650ba-3edf-4cdc-ab85-19763d80d69d",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Candidate Shortlister does and its impact on the six measures",
+    "speakerNotes": "Candidate Shortlister connects job boards, careers site, HR system and role criteria. Published criteria: must-haves agreed per role before screening. Evidence checks: licences and clearances matched to each CV. AI-drafted assessments: each score explained for the recruiter. Approval and audit trail: a person decides on every candidate; all logged. Targets: time to shortlist from 5 days to 2 days; screening effort a month from 900 h to 300 h; shortlists accepted from 60% to 90%; interviews without a must-have from 1 in 6 to 1 in 30; agency cover for open roles from €2.0M to €1.4M; licence spend a year from €75k to €0. New capability: an explained record of why each candidate was shortlisted, ready for any fairness review. Neither is possible from inbox screening today."
+  },
+  {
+    "id": "d074c8ba-e340-48c6-ad0e-1a0515e99b87",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Agency cover avoided: Shortlists 3 days sooner mean roles fill sooner: 15% of the €2.0M spent on agency cover and overtime is avoided in year 1, 30% from year 2. Hires avoided as hiring grows: Hiring grows 24% over three years, so the 14 recruiters would need about 3 more colleagues. Released recruiter time (about 3.6 full-time people) absorbs that, so 1, 2 and then 3 hires at €60k loaded cost are not needed. No redundancies. Manager time released: Hiring managers spend 67% less time reviewing CVs: 1,200 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 25 screening add-on seats at €250 a month, switched off mid-year 1. Rework avoided: Interviews with candidates who lack a must-have fall from 1 in 6 to 1 in 30 of 4,800 a year: 640 fewer at 2 hours and €58 an hour, 60% in year 1. Investment: €140k in year 1 for platform, build, integration and training, then €70k a year. Total €2.5M of benefit for €280k invested; payback within 5 months. Customer proof: A B2B events company's AI grader scores 4,000+ applications a year and replaced a $200k-a-year agency. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "9e041ef0-068a-44fa-acb1-c32b94c11ee2",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "e2a57557-ca54-434c-af09-774eef94fecb",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two recruiters build it with Replit Agent. Weeks 2 to 3: pilot. Technician roles in Lyon are screened in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All roles; 14 recruiters trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: Every open role shortlisted within 2 days · Fri 5 Feb. Decision: Approve €140k for year 1 and start on 4 January 2027. Owner: Lea Garnier, HR Director."
+  }
+]

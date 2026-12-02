@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Prospect POC Studio"
+description = "Prospect POC Studio for Kestrel Facilities (Lyon-based facilities and field-services company). Solutions engineers and product managers configure reusable proof-of-concept walkthroughs per prospect, build guided tours and talk tracks, and route walkthrough packs through an approval workflow with segregation of duties, audit trail and simulated integrations. Used in live executive workshops."
+version = "1.0.0"
+id = "artifacts/prospect-poc-studio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24561
+
+[services.development]
+run = "pnpm --filter @workspace/prospect-poc-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/prospect-poc-studio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/prospect-poc-studio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24561"
+BASE_PATH = "/"

@@ -1,0 +1,1 @@
+- [Workshop seed state](workshop-seed-state.md) — why each commentary starts where it does, role/SoD decisions, and the October numbers to re-check after seed edits.

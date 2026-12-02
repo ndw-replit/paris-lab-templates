@@ -1,0 +1,2 @@
+- [AI suggest-fix prompting](ai-suggest-fix-prompting.md) — exclude the job itself from busySlots; external options count as fixes once confirmed; send translated labels.
+- [UI and testing quirks](ui-and-testing-quirks.md) — shadcn SelectTrigger span line-clamp pitfall; headless Chromium path for preview checks.

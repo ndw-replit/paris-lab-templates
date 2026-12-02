@@ -1,0 +1,1 @@
+- [Close Tracker verification](close-tracker-verification.md) — screenshots can't switch role/language; use headless Chromium + DevTools; restart API server if AI returns 502.

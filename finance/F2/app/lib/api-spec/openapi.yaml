@@ -1,0 +1,192 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: resolutions
+    description: AI-assisted exception resolution drafting
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /resolution-drafts:
+    post:
+      operationId: draftResolution
+      tags: [resolutions]
+      summary: Draft an exception resolution with AI
+      description: >
+        Proposes an editable explanation and next action for an invoice exception,
+        using the invoice, the purchase order, the AP matching policy and linked emails.
+        Writes in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResolutionDraftRequest"
+      responses:
+        "200":
+          description: Draft generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResolutionDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    ResolutionActionCode:
+      type: string
+      enum: [hold, request_correction, confirm_po, release]
+    ExceptionReasonCode:
+      type: string
+      enum: [over_tolerance, missing_po, duplicate, po_not_found]
+    DraftInvoice:
+      type: object
+      required: [invoiceNumber, receivedDate, supplier, poNumber, amountEur, invoiceDate, description]
+      properties:
+        invoiceNumber: { type: string }
+        receivedDate: { type: string }
+        supplier: { type: string }
+        poNumber: { type: ["string", "null"] }
+        amountEur: { type: number }
+        invoiceDate: { type: string }
+        description: { type: string }
+        receivedPoNumber: { type: ["string", "null"] }
+        receivedAmountEur: { type: ["number", "null"] }
+    DraftPurchaseOrder:
+      type: object
+      required: [poNumber, supplier, amountEur, poDate, costCentre]
+      properties:
+        poNumber: { type: string }
+        supplier: { type: string }
+        amountEur: { type: number }
+        poDate: { type: string }
+        costCentre: { type: string }
+    DraftDuplicateOf:
+      type: object
+      required: [invoiceNumber, receivedDate, amountEur]
+      properties:
+        invoiceNumber: { type: string }
+        receivedDate: { type: string }
+        amountEur: { type: number }
+    DraftException:
+      type: object
+      required: [reason, exposureEur]
+      properties:
+        reason:
+          $ref: "#/components/schemas/ExceptionReasonCode"
+        variancePct: { type: ["number", "null"] }
+        varianceEur: { type: ["number", "null"] }
+        exposureEur: { type: number }
+        duplicateOf:
+          oneOf:
+            - $ref: "#/components/schemas/DraftDuplicateOf"
+            - type: "null"
+    DraftEmail:
+      type: object
+      required: [from, to, date, subject, body]
+      properties:
+        from: { type: string }
+        to: { type: string }
+        date: { type: string }
+        subject: { type: string }
+        body: { type: string }
+    DraftEvidence:
+      type: object
+      required: [title, note]
+      properties:
+        title: { type: string }
+        note: { type: string }
+    ResolutionDraftRequest:
+      type: object
+      required: [language, allowedActions, requestedBy, invoice, purchaseOrder, candidatePurchaseOrders, exception, policy, emails]
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        allowedActions:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/ResolutionActionCode"
+        requestedBy:
+          type: object
+          required: [name, role]
+          properties:
+            name: { type: string }
+            role: { type: string }
+        companyName: { type: string }
+        invoice:
+          $ref: "#/components/schemas/DraftInvoice"
+        purchaseOrder:
+          oneOf:
+            - $ref: "#/components/schemas/DraftPurchaseOrder"
+            - type: "null"
+        candidatePurchaseOrders:
+          type: array
+          items:
+            $ref: "#/components/schemas/DraftPurchaseOrder"
+        exception:
+          $ref: "#/components/schemas/DraftException"
+        policy: { type: string }
+        emails:
+          type: array
+          items:
+            $ref: "#/components/schemas/DraftEmail"
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/DraftEvidence"
+    ResolutionDraft:
+      type: object
+      required: [explanation, nextAction, releaseJustification, model, language]
+      properties:
+        explanation: { type: string }
+        nextAction:
+          $ref: "#/components/schemas/ResolutionActionCode"
+        releaseJustification: { type: ["string", "null"] }
+        model: { type: string }
+        language:
+          type: string
+          enum: [en, fr]

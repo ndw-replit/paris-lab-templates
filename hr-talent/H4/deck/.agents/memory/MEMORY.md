@@ -1,0 +1,1 @@
+- [Deck one-file rebrand](deck-rebrand-single-file.md) — workshop deck must stay rebrandable from one brand file; no hex or company name in slides/CSS.

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Figma-to-Flow"
+description = "Figma-to-Flow for Kestrel Facilities: turns the static Kestrel Fix booking-flow designs into a clickable flow, tracks missing interaction states (readiness checklist), and builds research packs (participants, three-task script with AI drafting, results) that move through a Draft/Submitted/Approved/Rejected approval workflow with segregation of duties, audit trail, simulated integrations and role-based permissions. Used in live executive workshops."
+version = "1.0.0"
+id = "artifacts/figma-to-flow"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22236
+
+[services.development]
+run = "pnpm --filter @workspace/figma-to-flow run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/figma-to-flow", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/figma-to-flow/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22236"
+BASE_PATH = "/"

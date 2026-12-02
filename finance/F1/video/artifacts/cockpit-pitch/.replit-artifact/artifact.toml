@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "16:9"
+previewPath = "/cockpit-pitch/"
+title = "Budget vs Actuals Cockpit Pitch"
+description = "A 40-second silent animated executive video for the Kestrel Facilities leadership team pitching the Budget vs Actuals Cockpit project, for live showing at a workshop."
+version = "1.0.0"
+id = "artifacts/cockpit-pitch"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/cockpit-pitch/" ]
+localPort = 23038
+
+[services.development]
+run = "pnpm --filter @workspace/cockpit-pitch run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cockpit-pitch", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cockpit-pitch/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23038"
+BASE_PATH = "/cockpit-pitch/"

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "HR Request Desk"
+description = "HR Request Desk for Kestrel Facilities (Lyon, 1,200 people, four sites). An enterprise front end over built-in seed data where HR triages employee requests, routes them (handbook answer, manager decision, HR director decision, budget check), drafts cited replies with AI, and approves response packets with segregation of duties, an audit trail, simulated integrations and EN/FR language support."
+version = "1.0.0"
+id = "artifacts/hr-request-desk"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24935
+
+[services.development]
+run = "pnpm --filter @workspace/hr-request-desk run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hr-request-desk", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/hr-request-desk/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24935"
+BASE_PATH = "/"

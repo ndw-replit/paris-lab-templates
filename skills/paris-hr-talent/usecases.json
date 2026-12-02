@@ -1,0 +1,112 @@
+{
+ "H1": {
+  "app_name": "Onboarding Hub",
+  "card": {
+   "en": {
+    "label": "New hires spend week one chasing information",
+    "description": "Onboarding Hub: every starter's checklist, buddy and training ready before day one. A luxury hotel group is building its procedures platform for 40+ hotels on Replit."
+   },
+   "fr": {
+    "label": "Les nouveaux arrivants passent leur première semaine à chercher l'information",
+    "description": "Hub d'intégration : checklist, parrain et formations prêts avant le premier jour. Un groupe hôtelier de luxe construit sur Replit sa plateforme de procédures pour plus de 40 hôtels."
+   }
+  },
+  "titles": {
+   "app": "Onboarding Hub · {{COMPANY}}",
+   "deck": "Onboarding Hub deck · {{COMPANY}}",
+   "video": "Onboarding Hub video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H1/app",
+   "deck": "hr-talent/H1/deck"
+  }
+ },
+ "H2": {
+  "app_name": "HR Request Desk",
+  "card": {
+   "en": {
+    "label": "HR requests and time-off approvals live in email",
+    "description": "HR Request Desk: requests and time off in one queue, routine answers same day. A helicopter operator replaced a 3-day email chain for time-off approvals."
+   },
+   "fr": {
+    "label": "Les demandes RH et les congés se gèrent par e-mail",
+    "description": "Guichet RH : demandes et congés dans une seule file, réponses courantes le jour même. Un opérateur d'hélicoptères a remplacé un circuit d'e-mails de 3 jours pour les congés."
+   }
+  },
+  "titles": {
+   "app": "HR Request Desk · {{COMPANY}}",
+   "deck": "HR Request Desk deck · {{COMPANY}}",
+   "video": "HR Request Desk video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H2/app",
+   "deck": "hr-talent/H2/deck"
+  }
+ },
+ "H3": {
+  "app_name": "Candidate Shortlister",
+  "card": {
+   "en": {
+    "label": "Thousands of applications, no time to read them",
+    "description": "Candidate Shortlister: every application scored against the role, a shortlist in hours. A B2B events company's AI grader scores 4,000+ applications a year and replaced a $200k-a-year agency."
+   },
+   "fr": {
+    "label": "Des milliers de candidatures, pas le temps de les lire",
+    "description": "Présélection des candidats : chaque candidature évaluée selon le poste, une shortlist en quelques heures. L'IA d'un organisateur d'événements B2B note plus de 4 000 candidatures par an et a remplacé une agence à 200 k$/an."
+   }
+  },
+  "titles": {
+   "app": "Candidate Shortlister · {{COMPANY}}",
+   "deck": "Candidate Shortlister deck · {{COMPANY}}",
+   "video": "Candidate Shortlister video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H3/app",
+   "deck": "hr-talent/H3/deck"
+  }
+ },
+ "H4": {
+  "app_name": "Training & Certification Tracker",
+  "card": {
+   "en": {
+    "label": "Training and certifications expire unnoticed",
+    "description": "Training & Certification Tracker: expiries seen months ahead, renewals booked in time. A UK fire and rescue service's learning platform was nominated for a national award."
+   },
+   "fr": {
+    "label": "Formations et habilitations expirent sans que personne ne le voie",
+    "description": "Suivi des formations et habilitations : échéances visibles des mois à l'avance. La plateforme de formation d'un service d'incendie britannique a été nommée pour un prix national."
+   }
+  },
+  "titles": {
+   "app": "Training Tracker · {{COMPANY}}",
+   "deck": "Training Tracker deck · {{COMPANY}}",
+   "video": "Training Tracker video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H4/app",
+   "deck": "hr-talent/H4/deck"
+  }
+ },
+ "H5": {
+  "app_name": "Workforce Dashboard",
+  "card": {
+   "en": {
+    "label": "Leaders see turnover and staffing too late",
+    "description": "Workforce Dashboard: headcount, turnover and staffing gaps by site, actions agreed early. A US franchise chain built staffing and store apps; pilot stores reported +30% revenue."
+   },
+   "fr": {
+    "label": "Les dirigeants voient le turnover et les sous-effectifs trop tard",
+    "description": "Tableau des effectifs : effectifs, turnover et sous-effectifs par site, actions décidées tôt. Une chaîne de franchises américaine : +30 % de chiffre d'affaires dans ses magasins pilotes."
+   }
+  },
+  "titles": {
+   "app": "Workforce Dashboard · {{COMPANY}}",
+   "deck": "Workforce Dashboard deck · {{COMPANY}}",
+   "video": "Workforce Dashboard video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "hr-talent/H5/app",
+   "deck": "hr-talent/H5/deck"
+  }
+ }
+}

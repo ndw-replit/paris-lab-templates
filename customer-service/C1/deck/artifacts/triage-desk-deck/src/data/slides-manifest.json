@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1c5490ec-9335-4645-a332-0998ebfe6b1a",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every urgent ticket answered within 30 minutes, and every repeated fault investigated once. The decision we need is on the last slide."
+  },
+  {
+    "id": "7c364365-e579-4772-aaf8-4552e1fdb71c",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "About 900 tickets a day arrive in one queue and are worked oldest first. Agents read and re-route them by hand, and the same fault is investigated again by different people: in November, 9 schools reported the same boiler error separately. Urgent tickets wait up to 7 hours for a first reply against a 4-hour target. That is about 15,800 hours a year of sorting and chasing, roughly 9.6 full-time people, and missed response targets cost €900k in service credits last year. Basis: agents spend 1,100 hours a month sorting and re-routing, and 12 team leads 220 hours managing the queue."
+  },
+  {
+    "id": "bfa417ef-7211-487d-aada-7e39db81c8ed",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "e3d589a4-70fd-4c8e-ad71-79427ffe7ca3",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Triage Desk does and its impact on the six measures",
+    "speakerNotes": "Triage Desk connects ticket system, phone and email, site register and job system. Risk-first queue: urgent and safety tickets sorted to the top. Linked problems: the same fault at many sites grouped as one. AI-drafted replies: replies and site updates drafted for approval. Approval and audit trail: agents approve every reply; every step logged. Targets: urgent first reply from 7 h to 30 min; triage effort a month from 1,320 h to 400 h; urgent on target from 78% to 98%; duplicate investigations from 1 in 6 to 1 in 40; service credits a year from €900k to €360k; licence spend a year from €168k to €0. New capability: one view of every fault across all sites, so a pattern is spotted on the second ticket, not the ninth. Neither is possible with a hand-sorted queue today."
+  },
+  {
+    "id": "dd098a1c-2135-4621-ad98-fe17c29beea8",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Service credits avoided: 30% of the €900k paid in service credits for missed response targets is avoided in year 1, 60% from year 2. Hires avoided as volume grows: Ticket volume grows 24% over three years, so the 140 agents would need about 34 more colleagues. Released agent time (about 5.8 full-time people) absorbs part of that, so 2, 4 and then 5 hires at €52k loaded cost are not needed. No redundancies. Manager time released: 12 team leads spend 58% less time managing the queue: 1,540 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 140 ticket-routing add-on seats at €100 a month, switched off mid-year 1. Rework avoided: Duplicate investigations fall from 1 in 6 to 1 in 40 of 1,200 fault investigations a month: 2,040 fewer a year at 1 hour of engineer time and €58 an hour, 60% in year 1. Investment: €180k in year 1 for platform, build, integration and training, then €90k a year. Total €3.0M of benefit for €360k invested; payback within 5 months. Customer proof: A restaurant group cut ticket response time by about 90%. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "aab3bd87-e5bd-40f0-a5ae-1b5b99d0b4f6",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "26232d28-fa13-4fb7-ad6f-d2c95659101a",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two team leads build it with Replit Agent. Weeks 2 to 3: pilot. The emergency queue runs through it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 5 queues; 140 agents trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: Every urgent ticket answered in 30 min · Fri 5 Feb. Decision: Approve €180k for year 1 and start on 4 January 2027. Owner: Nadia Haddad, Customer Service Lead."
+  }
+]

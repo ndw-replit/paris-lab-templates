@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Visit Scheduler"
+description = "Visit Scheduler for Kestrel Facilities (Lyon-based facilities and field-services company). Service schedulers match visit requests to technicians by skill and area, surface coverage gaps, prepare gap-cover proposals with AI drafting, and route booking proposals through a Draft/Submitted/Approved/Rejected approval workflow with segregation of duties, audit trail, EN/FR UI and simulated integrations."
+version = "1.0.0"
+id = "artifacts/visit-scheduler"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23507
+
+[services.development]
+run = "pnpm --filter @workspace/visit-scheduler run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/visit-scheduler", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/visit-scheduler/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23507"
+BASE_PATH = "/"

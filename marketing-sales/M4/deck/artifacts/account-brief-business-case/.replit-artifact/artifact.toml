@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/"
+title = "Account Brief Builder Business Case"
+description = "A 7-slide executive business case asking the Kestrel Facilities leadership team to approve Account Brief Builder, built on Replit: the problem today, six baseline metrics, the solution and its impact, 3-year financials, why Replit and a 6-week timeline. Used as the starting template for live executive workshops; wording and figures live in src/data/case.ts and the brand in src/brand.ts."
+version = "1.0.0"
+id = "artifacts/account-brief-business-case"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23083
+
+[services.development]
+run = "pnpm --filter @workspace/account-brief-business-case run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/account-brief-business-case", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/account-brief-business-case/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23083"
+BASE_PATH = "/"

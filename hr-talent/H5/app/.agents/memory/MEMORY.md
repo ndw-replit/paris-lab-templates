@@ -1,0 +1,1 @@
+- [Scripted browser checks](browser-e2e-checks.md) — use playwright-core + /repl/tools/bin/chromium for click/role/FR checks; Escape closes toasts before drawers.

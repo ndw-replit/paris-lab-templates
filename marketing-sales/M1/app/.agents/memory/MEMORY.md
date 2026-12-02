@@ -1,0 +1,3 @@
+- [Recharts axes](recharts-axes.md) — axes inside fragments are ignored; render separate charts per layout.
+- [Click-through testing](ui-click-testing.md) — playwright-core in /tmp + system chromium to verify roles, approvals, AI drafting.
+- [AI opener model](ai-opener-model.md) — gpt-5.4-mini, reasoning none: fast enough for live workshops; ban [Name] fill-ins.

@@ -1,0 +1,2 @@
+- [Headless UI verification](headless-ui-verification.md) — click-through checks via puppeteer-core in /tmp + system Chromium; switch role/lang through localStorage keys.
+- [Stray Budget Cockpit artifact](stray-budget-artifact.md) — unrelated artifact also at "/" under .local/; don't touch, tell the user if it takes over the preview.

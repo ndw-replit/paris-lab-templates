@@ -1,0 +1,58 @@
+[
+  {
+    "id": "c44b8e90-327c-4504-a8b1-ae76745405b4",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every supplier's insurance, safety certificate and data agreement checked daily, with gaps chased before they block work. The decision we need is on the last slide."
+  },
+  {
+    "id": "28805220-c384-4b0d-aa3f-590d8413b421",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel works with about 1,500 suppliers. Once a quarter buyers request certificates by email, check each document by hand, chase gaps by phone and type results into the supplier file, so a lapsed insurance policy can go unseen for up to 3 months. 1 in 5 suppliers has a gap today. That is about 7,400 hours a year, roughly 4.5 full-time people, and paused orders, emergency suppliers and audit findings cost €900k a year. Basis: 20 buyers spend 520 hours a month on checks and 6 category managers 100 hours."
+  },
+  {
+    "id": "c8e1328f-52dc-49da-a4e9-ea8c1ffb0886",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "a7979371-2560-4120-a40e-4c706cc9c4eb",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Compliance Checker does and its impact on the six measures",
+    "speakerNotes": "Compliance Checker connects supplier file, purchasing, document inbox and contracts. Three rules, every supplier: insurance, safety certificate and DPA checked daily. Gap owners and deadlines: each gap assigned with a due date. AI-drafted requests: evidence requests drafted for buyers to send. Approval and audit trail: new evidence approved by a second person. Targets: time to spot a gap from 3 months to 1 day; checking effort a month from 620 h to 160 h; suppliers fully compliant from 80% to 98%; documents re-requested from 1 in 4 to 1 in 20; disruption and rework a year from €900k to €360k; licence spend a year from €60k to €0. New capability: a live compliance view of every supplier, ready for any audit. Neither is possible from a quarterly spreadsheet today."
+  },
+  {
+    "id": "83a27131-f48b-42da-ae5e-297588b80875",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Disruption avoided: 30% of the €900k lost to paused orders, emergency suppliers and audit findings is avoided in year 1, 60% from year 2. Hires avoided as suppliers grow: The supplier base grows 24% over three years, so the 20 buyers would need about 5 more colleagues. Released buyer time (about 2.8 full-time people) absorbs most of that, so 1, 1 and then 2 hires at €65k loaded cost are not needed. No redundancies. Manager time released: 6 category managers spend 70% less time on compliance reviews: 840 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 25 supplier-compliance add-on seats at €200 a month, switched off mid-year 1. Rework avoided: Re-requested documents fall from 1 in 4 to 1 in 20 of 4,500 a year: 900 fewer at 1 hour and €58 an hour, 60% in year 1. Investment: €140k in year 1 for platform, build, integration and training, then €70k a year. Total €2.1M of benefit for €280k invested; payback within 5 months. Customer proof: A pharma-data company expects to save at least a day on every compliance review. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "c624a0b1-2dab-4d66-a99c-ebeedde92b2d",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "24bc32a0-9f19-4007-ad70-4cdb7c408a88",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two buyers build it with Replit Agent. Weeks 2 to 3: pilot. The 25 facilities suppliers are checked in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 1,500 suppliers; 20 buyers trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: Every supplier checked daily · Mon 1 Feb. Decision: Approve €140k for year 1 and start on 4 January 2027. Owner: Hugo Lambert, Procurement."
+  }
+]

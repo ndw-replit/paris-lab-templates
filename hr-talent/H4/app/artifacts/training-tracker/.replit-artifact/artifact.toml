@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Training & Certification Tracker"
+description = "Kestrel Facilities' enterprise Training & Certification Tracker: monitors expiring training and certifications across four sites, plans renewals with an approval workflow (Draft, Submitted, Approved, Rejected) and segregation of duties, keeps a full audit trail, shows simulated integrations, and drafts renewal briefs with AI. Bilingual EN/FR, role switcher, data persisted locally."
+version = "1.0.0"
+id = "artifacts/training-tracker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19966
+
+[services.development]
+run = "pnpm --filter @workspace/training-tracker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/training-tracker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/training-tracker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19966"
+BASE_PATH = "/"

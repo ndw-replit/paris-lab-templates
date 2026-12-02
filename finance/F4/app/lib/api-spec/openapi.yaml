@@ -1,0 +1,167 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting of close communications
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/close-draft:
+    post:
+      operationId: draftCloseCommunication
+      tags: [ai]
+      summary: Draft an owner reminder or a daily CFO status note with AI
+      description: >
+        Generates a subject and body for either an owner reminder about one
+        late/blocked close task, or a daily CFO status note summarising the
+        close checklist. The text is written in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CloseDraftInput"
+      responses:
+        "200":
+          description: Draft generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CloseDraft"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    CloseDraftTask:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        owner:
+          type: string
+        dueDay:
+          type: integer
+        status:
+          type: string
+          description: Human-readable status in the UI language
+        late:
+          type: boolean
+        blocked:
+          type: boolean
+        note:
+          type: ["string", "null"]
+      required: [id, title, owner, dueDay, status, late, blocked]
+    CloseDraftChecklist:
+      type: object
+      properties:
+        totalTasks:
+          type: integer
+        doneTasks:
+          type: integer
+        completionPct:
+          type: integer
+        lateTasks:
+          type: array
+          items:
+            $ref: "#/components/schemas/CloseDraftTask"
+        blockedTasks:
+          type: array
+          items:
+            $ref: "#/components/schemas/CloseDraftTask"
+        dueTodayOpenTasks:
+          type: array
+          items:
+            $ref: "#/components/schemas/CloseDraftTask"
+      required: [totalTasks, doneTasks, completionPct, lateTasks, blockedTasks, dueTodayOpenTasks]
+    CloseDraftAuthor:
+      type: object
+      properties:
+        name:
+          type: string
+        title:
+          type: string
+      required: [name, title]
+    CloseDraftInput:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum: [reminder, status_note]
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+        closePeriod:
+          type: string
+          description: e.g. "November 2026"
+        closeDay:
+          type: integer
+        todayLabel:
+          type: string
+          description: Today's date as displayed, e.g. "Friday 27 November 2026"
+        author:
+          $ref: "#/components/schemas/CloseDraftAuthor"
+        recipientName:
+          type: string
+        task:
+          $ref: "#/components/schemas/CloseDraftTask"
+        checklist:
+          $ref: "#/components/schemas/CloseDraftChecklist"
+      required: [kind, language, companyName, closePeriod, closeDay, author]
+    CloseDraft:
+      type: object
+      properties:
+        subject:
+          type: string
+        body:
+          type: string
+        model:
+          type: string
+      required: [subject, body, model]

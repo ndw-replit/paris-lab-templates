@@ -1,0 +1,177 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/risk-note:
+    post:
+      operationId: draftRiskNote
+      tags: [ai]
+      summary: Draft a queue risk note
+      description: >
+        Uses Replit AI Integrations to draft a short queue action plan from the
+        queue's October SLA facts, its current tickets and the selected capacity
+        scenario. Written in the requested UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RiskNoteRequest"
+      responses:
+        "200":
+          description: Drafted risk note
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskNoteDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    RiskNoteQueueFacts:
+      type: object
+      description: October 2026 SLA facts for the queue (averages, not live clocks)
+      properties:
+        queue:
+          type: string
+        responseSlaHours:
+          type: number
+        avgResponseHours:
+          type: number
+        resolutionSlaHours:
+          type: number
+        avgResolutionHours:
+          type: number
+      required:
+        - queue
+        - responseSlaHours
+        - avgResponseHours
+        - resolutionSlaHours
+        - avgResolutionHours
+    RiskNoteTicket:
+      type: object
+      description: A current open ticket in the queue at the snapshot time
+      properties:
+        id:
+          type: string
+        agent:
+          type: string
+        ageHours:
+          type: number
+        hoursRemaining:
+          type: number
+        risk:
+          type: string
+          enum: [on_track, at_risk, breached]
+      required:
+        - id
+        - agent
+        - ageHours
+        - hoursRemaining
+        - risk
+    RiskNoteScenario:
+      type: object
+      description: The selected backlog capacity scenario
+      properties:
+        storm:
+          type: boolean
+        demand:
+          type: number
+        capacity:
+          type: number
+        uncovered:
+          type: number
+        onCallTechnician:
+          type: string
+      required:
+        - storm
+        - demand
+        - capacity
+        - uncovered
+        - onCallTechnician
+    RiskNoteRequest:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        snapshotLabel:
+          type: string
+          description: Human-readable snapshot time, e.g. "27 Nov 2026 09:00"
+        facts:
+          $ref: "#/components/schemas/RiskNoteQueueFacts"
+        tickets:
+          type: array
+          items:
+            $ref: "#/components/schemas/RiskNoteTicket"
+        scenario:
+          $ref: "#/components/schemas/RiskNoteScenario"
+      required:
+        - language
+        - snapshotLabel
+        - facts
+        - tickets
+        - scenario
+    RiskNoteDraft:
+      type: object
+      properties:
+        summary:
+          type: string
+          description: Two to four sentence risk note for the queue
+        suggestedAction:
+          type: string
+          description: The proposed action plan text, editable before saving
+        model:
+          type: string
+      required:
+        - summary
+        - suggestedAction
+        - model

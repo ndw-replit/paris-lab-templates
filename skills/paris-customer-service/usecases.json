@@ -1,0 +1,112 @@
+{
+ "C1": {
+  "app_name": "Triage Desk",
+  "card": {
+   "en": {
+    "label": "Tickets pile up faster than agents can sort them",
+    "description": "Triage Desk: SLA risks first, recurring faults grouped, AI-drafted replies agents approve. A restaurant group cut ticket response time by about 90%."
+   },
+   "fr": {
+    "label": "Les tickets s'accumulent plus vite que les agents ne les trient",
+    "description": "Bureau de tri : risques SLA en tête, incidents récurrents regroupés, réponses rédigées par l'IA. Un groupe de restauration a réduit d'environ 90 % son délai de réponse."
+   }
+  },
+  "titles": {
+   "app": "Triage Desk · {{COMPANY}}",
+   "deck": "Triage Desk deck · {{COMPANY}}",
+   "video": "Triage Desk video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "customer-service/C1/app",
+   "deck": "customer-service/C1/deck"
+  }
+ },
+ "C2": {
+  "app_name": "Self-Service Portal",
+  "card": {
+   "en": {
+    "label": "Customers wait on the phone for simple answers",
+    "description": "Self-Service Portal: top call reasons answered online, so agents handle what matters. A UK healthcare provider built its patient portal in 4 days and saved £100k+ against agency quotes."
+   },
+   "fr": {
+    "label": "Les clients attendent au téléphone pour des questions simples",
+    "description": "Portail en libre-service : les principaux motifs d'appel traités en ligne. Un prestataire de santé britannique a créé son portail patients en 4 jours et économisé plus de 100 k£ face aux devis d'agence."
+   }
+  },
+  "titles": {
+   "app": "Self-Service Portal · {{COMPANY}}",
+   "deck": "Self-Service Portal deck · {{COMPANY}}",
+   "video": "Self-Service Portal video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "customer-service/C2/app",
+   "deck": "customer-service/C2/deck"
+  }
+ },
+ "C3": {
+  "app_name": "QA Scorer",
+  "card": {
+   "en": {
+    "label": "QA reviews only a sliver of conversations",
+    "description": "QA Scorer: every conversation scored against the rubric, coaching from 100%, not 2%. A mattress brand retired $40k a year of QA software and avoided a $112k build."
+   },
+   "fr": {
+    "label": "Le contrôle qualité ne couvre qu'une infime part des échanges",
+    "description": "Notation qualité : chaque conversation notée selon la grille, coaching sur 100 % et non 2 %. Une marque de matelas a supprimé 40 k$/an de logiciel qualité et évité un développement à 112 k$."
+   }
+  },
+  "titles": {
+   "app": "QA Scorer · {{COMPANY}}",
+   "deck": "QA Scorer deck · {{COMPANY}}",
+   "video": "QA Scorer video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "customer-service/C3/app",
+   "deck": "customer-service/C3/deck"
+  }
+ },
+ "C4": {
+  "app_name": "SLA & Backlog Dashboard",
+  "card": {
+   "en": {
+    "label": "SLA breaches surface too late",
+    "description": "SLA & Backlog Dashboard: every queue's SLA risk visible before it breaches. A fintech's support lead built its SLA dashboard in 2 hours and expects to save almost a day a month."
+   },
+   "fr": {
+    "label": "Les dépassements de SLA apparaissent trop tard",
+    "description": "Tableau SLA et backlog : le risque de chaque file visible avant dépassement. La responsable support d'une fintech a créé son tableau SLA en 2 heures et prévoit d'y gagner près d'une journée par mois."
+   }
+  },
+  "titles": {
+   "app": "SLA Dashboard · {{COMPANY}}",
+   "deck": "SLA Dashboard deck · {{COMPANY}}",
+   "video": "SLA Dashboard video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "customer-service/C4/app",
+   "deck": "customer-service/C4/deck"
+  }
+ },
+ "C5": {
+  "app_name": "Visit Scheduler",
+  "card": {
+   "en": {
+    "label": "Service visits get booked by phone tag",
+    "description": "Visit Scheduler: visit requests matched to technicians and slots without phone tag. A sports league built its scheduling in-house instead of six-figure vendor quotes."
+   },
+   "fr": {
+    "label": "Les interventions se planifient à coups d'appels manqués",
+    "description": "Planificateur d'interventions : demandes associées aux techniciens et créneaux, sans relances. Une ligue sportive a internalisé sa planification au lieu de devis à six chiffres."
+   }
+  },
+  "titles": {
+   "app": "Visit Scheduler · {{COMPANY}}",
+   "deck": "Visit Scheduler deck · {{COMPANY}}",
+   "video": "Visit Scheduler video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "customer-service/C5/app",
+   "deck": "customer-service/C5/deck"
+  }
+ }
+}

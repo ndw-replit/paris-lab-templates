@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "QA Scorer"
+description = "QA Scorer for Kestrel Facilities: a conversation quality-review workspace where QA analysts score support conversations against a five-criterion rubric, draft coaching with AI, route scorecards through approval, plan coaching sessions, and keep a full audit trail. Front end over built-in data with one AI route."
+version = "1.0.0"
+id = "artifacts/qa-scorer"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25018
+
+[services.development]
+run = "pnpm --filter @workspace/qa-scorer run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/qa-scorer", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/qa-scorer/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25018"
+BASE_PATH = "/"

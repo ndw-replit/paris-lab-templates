@@ -1,0 +1,112 @@
+{
+ "T1": {
+  "app_name": "Prototype Studio",
+  "card": {
+   "en": {
+    "label": "Ideas wait months before anyone can click on them",
+    "description": "Prototype Studio: idea to clickable prototype in a day, with feedback and go/no-go. A private equity firm ($85bn under management) builds tools in 45 minutes that save its teams 48+ hours a week."
+   },
+   "fr": {
+    "label": "Les idées attendent des mois avant d'être cliquables",
+    "description": "Studio de prototypes : de l'idée au prototype cliquable en un jour, avec retours et décision. Un fonds de private equity (85 Md$ sous gestion) crée en 45 minutes des outils qui font gagner plus de 48 h par semaine à ses équipes."
+   }
+  },
+  "titles": {
+   "app": "Prototype Studio · {{COMPANY}}",
+   "deck": "Prototype Studio deck · {{COMPANY}}",
+   "video": "Prototype Studio video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "tech-product/T1/app",
+   "deck": "tech-product/T1/deck"
+  }
+ },
+ "T2": {
+  "app_name": "Figma-to-Flow",
+  "card": {
+   "en": {
+    "label": "Designs stay static in Figma",
+    "description": "Figma-to-Flow: static screens turned into a working flow tested with real users. A travel-management company saved $400k+ and gets software to production twice as fast."
+   },
+   "fr": {
+    "label": "Les maquettes restent figées dans Figma",
+    "description": "Figma-to-Flow : des écrans statiques transformés en parcours testé par de vrais utilisateurs. Une société de gestion de voyages a économisé plus de 400 k$ et met ses logiciels en production deux fois plus vite."
+   }
+  },
+  "titles": {
+   "app": "Figma-to-Flow · {{COMPANY}}",
+   "deck": "Figma-to-Flow deck · {{COMPANY}}",
+   "video": "Figma-to-Flow video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "tech-product/T2/app",
+   "deck": "tech-product/T2/deck"
+  }
+ },
+ "T3": {
+  "app_name": "Legacy Rebuilder",
+  "card": {
+   "en": {
+    "label": "A legacy tool or SaaS contract nobody loves",
+    "description": "Legacy Rebuilder: a costly tool replaced by an app the team owns. A fintech replaced a multimillion-dollar platform; a software firm cuts a $30k SaaS contract every two weeks."
+   },
+   "fr": {
+    "label": "Un outil historique ou un abonnement SaaS que personne n'aime",
+    "description": "Remplacement d'outil : une app maîtrisée en interne remplace un outil coûteux. Une fintech a remplacé une plateforme de plusieurs millions de dollars ; un éditeur résilie un SaaS de 30 k$ toutes les deux semaines."
+   }
+  },
+  "titles": {
+   "app": "Legacy Rebuilder · {{COMPANY}}",
+   "deck": "Legacy Rebuilder deck · {{COMPANY}}",
+   "video": "Legacy Rebuilder video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "tech-product/T3/app",
+   "deck": "tech-product/T3/deck"
+  }
+ },
+ "T4": {
+  "app_name": "Spreadsheet-to-App Factory",
+  "card": {
+   "en": {
+    "label": "Critical work runs on spreadsheets only one person understands",
+    "description": "Spreadsheet-to-App Factory: critical spreadsheets listed and risk-scored, the riskiest rebuilt as governed apps. A US real-estate marketplace: about 600 employees built 7,000+ apps on Replit in a year."
+   },
+   "fr": {
+    "label": "Des processus critiques reposent sur des tableurs qu'une seule personne maîtrise",
+    "description": "Usine tableurs-vers-apps : tableurs critiques recensés et évalués, les plus risqués reconstruits en apps sécurisées. Une place de marché immobilière américaine : environ 600 collaborateurs ont créé plus de 7 000 apps sur Replit en un an."
+   }
+  },
+  "titles": {
+   "app": "App Factory · {{COMPANY}}",
+   "deck": "App Factory deck · {{COMPANY}}",
+   "video": "App Factory video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "tech-product/T4/app",
+   "deck": "tech-product/T4/deck"
+  }
+ },
+ "T5": {
+  "app_name": "Prospect POC Studio",
+  "card": {
+   "en": {
+    "label": "Every customer POC is built from scratch",
+    "description": "Prospect POC Studio: a tailored proof of concept and talk track for each prospect in an afternoon. A US defence software firm cut its bid costs about 20x."
+   },
+   "fr": {
+    "label": "Chaque POC client est construit de zéro",
+    "description": "Studio de POC : une preuve de concept et un argumentaire adaptés à chaque prospect en un après-midi. Un éditeur de défense américain a divisé par 20 environ le coût de ses offres."
+   }
+  },
+  "titles": {
+   "app": "POC Studio · {{COMPANY}}",
+   "deck": "POC Studio deck · {{COMPANY}}",
+   "video": "POC Studio video · {{COMPANY}}"
+  },
+  "templates": {
+   "app": "tech-product/T5/app",
+   "deck": "tech-product/T5/deck"
+  }
+ }
+}

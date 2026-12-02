@@ -1,0 +1,6 @@
+{
+ "Nestlé": {"keys": ["nestle.com", "fr.nestle.com", "nestle.fr", "Nestlé", "Nestlé France", "Nestlé Europe"], "p": "#63513D", "a": "#007CBA", "bg": "#FFFFFF", "f": "Source Sans 3"},
+ "Sanofi": {"keys": ["sanofi.com", "sanofi.fr", "Sanofi"], "p": "#7A00E6", "a": "#3C217B", "bg": "#FFFFFF", "f": "DM Sans"},
+ "SLB": {"keys": ["slb.com", "SLB", "Schlumberger"], "p": "#0014DC", "a": "#1D4F76", "bg": "#FFFFFF", "f": "Outfit"},
+ "SNCF Gares & Connexions": {"keys": ["garesetconnexions.sncf", "SNCF Gares & Connexions", "SNCF Gares et Connexions", "Gares & Connexions", "Gares et Connexions", "SNCF G&C"], "p": "#A1006B", "a": "#CD0037", "bg": "#FFFFFF", "f": "Nunito Sans"}
+}

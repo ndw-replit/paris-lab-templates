@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Close Tracker"
+description = "Close Tracker for Kestrel Facilities (Lyon, 4 sites): a month-end close command centre. Tracks the November close checklist by day, owners, late and blocked tasks, drafts owner reminders and CFO status notes (with AI), routes them through a Draft-Submitted-Approved/Rejected workflow with segregation of duties, and keeps an immutable audit trail. Bilingual EN/FR, role switcher, no sign-in."
+version = "1.0.0"
+id = "artifacts/close-tracker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23721
+
+[services.development]
+run = "pnpm --filter @workspace/close-tracker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/close-tracker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/close-tracker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23721"
+BASE_PATH = "/"

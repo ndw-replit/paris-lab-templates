@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Onboarding Hub"
+description = "Onboarding Hub for Kestrel Facilities (Lyon HQ, four sites). A workspace where HR, onboarding coordinators, team managers and internal audit prepare December 2026 new hires: starter readiness, buddies, safety training, first-week planner, approval workflow for readiness plans and AI-drafted handbook answers, audit trail and admin (integrations and permissions). Front end over built-in data with one AI route."
+version = "1.0.0"
+id = "artifacts/onboarding-hub"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21083
+
+[services.development]
+run = "pnpm --filter @workspace/onboarding-hub run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/onboarding-hub", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/onboarding-hub/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21083"
+BASE_PATH = "/"

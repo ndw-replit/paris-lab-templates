@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Prototype Studio"
+description = "Prototype Studio for Kestrel Facilities: an enterprise web app used in executive workshops to turn building-manager feedback into a clickable Kestrel Fix repair-booking journey and an approved, versioned pilot product brief. Includes an overview dashboard, feedback board, booking journey, product brief with approval workflow, audit trail and admin pages, with role switching, EN/FR, and AI brief drafting."
+version = "1.0.0"
+id = "artifacts/prototype-studio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19043
+
+[services.development]
+run = "pnpm --filter @workspace/prototype-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/prototype-studio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/prototype-studio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19043"
+BASE_PATH = "/"

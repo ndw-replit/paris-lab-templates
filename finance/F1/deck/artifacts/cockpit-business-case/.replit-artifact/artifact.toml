@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/"
+title = "Budget vs Actuals Cockpit — Business Case"
+description = "A 7-slide executive business case asking the Kestrel Facilities leadership team to approve Budget vs Actuals Cockpit, built on Replit: the problem today, six baseline metrics, the solution and its impact, 3-year financials, why Replit and a 6-week timeline. Used as the starting template for live executive workshops; wording and figures live in src/data/case.ts and the brand in src/brand.ts."
+version = "1.0.0"
+id = "artifacts/cockpit-business-case"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19316
+
+[services.development]
+run = "pnpm --filter @workspace/cockpit-business-case run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cockpit-business-case", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cockpit-business-case/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19316"
+BASE_PATH = "/"

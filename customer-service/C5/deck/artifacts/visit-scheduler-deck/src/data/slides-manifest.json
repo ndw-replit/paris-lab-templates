@@ -1,0 +1,58 @@
+[
+  {
+    "id": "e5033d73-71b5-4ec4-a1ef-dd81489c8785",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every planned visit confirmed in one contact, with the right technician and cover gaps raised a week ahead. The decision we need is on the last slide."
+  },
+  {
+    "id": "b80f1c1b-c5a6-4ca4-a0ab-774406be0cd4",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "About 9,000 planned visits are booked each month. Each takes 3 calls and a voicemail over 2 days while a planner checks skills and areas by hand, and 3 requests in 20 have no technician with the right skill in that area. That is about 12,700 hours a year, roughly 7.7 full-time people, and failed visits cost €1.2M last year. Basis: 24 planners spend 900 hours a month booking and 10 field supervisors 160 hours covering gaps."
+  },
+  {
+    "id": "eced19db-3eb1-4d81-aff7-8ca15b0c4e49",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "b810a151-f48d-40c5-a2be-ad72c8763280",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Visit Scheduler does and its impact on the six measures",
+    "speakerNotes": "Visit Scheduler connects job system, technician skills, rota and site register. Customer slot choice: customers pick from slots that fit. Skill and area match: only technicians who can do the job. AI-drafted reminders: day-before reminders with access notes. Approval and audit trail: cover gaps approved; every change logged. Targets: time to confirm from 2 days to Same call; booking effort a month from 1,060 h to 330 h; booked in one contact from 35% to 90%; failed visits from 1 in 12 to 1 in 30; failed-visit cost a year from €1.2M to €0.5M; licence spend a year from €130k to €0. New capability: a week-ahead view of skill gaps by area, so cover is arranged before customers wait. Neither is possible with phone booking today."
+  },
+  {
+    "id": "8da46019-07cd-406d-ae1d-5fd067c768fe",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Failed visits avoided: 30% of the €1.2M of technician time and travel lost to failed visits is avoided in year 1, 60% from year 2. Hires avoided as volume grows: Visit volume grows 24% over three years, so the 24 planners would need about 6 more colleagues. Released planner time (about 4.6 full-time people) absorbs most of that, so 1, 3 and then 4 hires at €55k loaded cost are not needed. No redundancies. Manager time released: 10 field supervisors spend 62% less time covering gaps: 1,200 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 45 scheduling add-on seats at €240 a month, switched off mid-year 1. Chase calls avoided: Customers chasing a booking fall by 60% from 3,000 calls a month: 21,600 fewer a year at 5 minutes of agent time and €58 an hour, 60% in year 1. Investment: €180k in year 1 for platform, build, integration and training, then €90k a year. Total €3.1M of benefit for €360k invested; payback within 5 months. Customer proof: A sports league built its scheduling in-house instead of six-figure vendor quotes. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "3f8ffc8f-65bd-4802-ad04-8884bcff34a3",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "37116f7a-bd63-4998-a512-f307ade19779",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two planners build it with Replit Agent. Weeks 2 to 3: pilot. Lyon and Annecy book their visits in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All regions; 24 planners trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: Every region booking in one contact · Wed 3 Feb. Decision: Approve €180k for year 1 and start on 4 January 2027. Owner: Claire Fontaine, Field Operations."
+  }
+]

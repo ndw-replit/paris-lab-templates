@@ -1,0 +1,2 @@
+- [AI extraction model settings](ai-extraction-model.md) — gpt-5.4-mini needs reasoning_effort "low"; owner/clause enums in the schema keep AI drafts assigned to real people.
+- [Verifying roles in the preview](ui-verification.md) — use headless chromium + prefs localStorage to test other roles/FR; check tables at 1280 px.

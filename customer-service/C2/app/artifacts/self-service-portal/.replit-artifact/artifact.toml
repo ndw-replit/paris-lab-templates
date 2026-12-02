@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Self-Service Portal"
+description = "Kestrel Facilities customer self-service portal used in executive workshops: demand overview with call-reason analysis and adoption scenarios, customer desk for technician status, visit change requests and invoice copies, help content authoring with AI drafting, review queue with approval workflow and segregation of duties, audit trail, and admin integrations and permissions. Front end over built-in seed data with localStorage persistence, four switchable roles and EN/FR UI."
+version = "1.0.0"
+id = "artifacts/self-service-portal"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25047
+
+[services.development]
+run = "pnpm --filter @workspace/self-service-portal run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/self-service-portal", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/self-service-portal/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25047"
+BASE_PATH = "/"

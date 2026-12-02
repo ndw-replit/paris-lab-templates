@@ -1,0 +1,1 @@
+- [Kestrel deck rules](kestrel-deck-rules.md) — user-set content, banned-word, no-publish and one-file rebrand rules for the Content & SEO Studio deck

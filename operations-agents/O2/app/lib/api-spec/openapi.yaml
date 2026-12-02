@@ -1,0 +1,190 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/suggest-fix:
+    post:
+      operationId: suggestFix
+      tags: [ai]
+      summary: Draft a conflict resolution for a job
+      description: >
+        Uses Replit AI Integrations to draft a resolution and explanation from the
+        selected job's failed checks and the current resources. The draft is
+        returned to the client for editing; nothing is persisted server-side.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SuggestFixInput"
+      responses:
+        "200":
+          description: Drafted fix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuggestFixResult"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    FixJobContext:
+      type: object
+      properties:
+        id:
+          type: string
+        date:
+          type: string
+          description: ISO date, e.g. 2026-11-28
+        area:
+          type: string
+        skill:
+          type: string
+        start:
+          type: string
+          description: HH:mm
+        end:
+          type: string
+          description: HH:mm
+        crewId:
+          type: ["string", "null"]
+        vehicleId:
+          type: ["string", "null"]
+      required: [id, date, area, skill, start, end, crewId, vehicleId]
+    FixFailedCheck:
+      type: object
+      properties:
+        check:
+          type: string
+          enum: [area, skill, vehicle, overlap]
+        detail:
+          type: string
+      required: [check, detail]
+    FixCrewContext:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        area:
+          type: string
+        skill:
+          type: string
+        vehicleId:
+          type: ["string", "null"]
+        availability:
+          type: string
+          description: e.g. 08:00-17:00
+        busySlots:
+          type: array
+          description: Time ranges already booked on the job's date, e.g. 13:00-14:30 JOB-914
+          items:
+            type: string
+      required: [id, name, area, skill, vehicleId, availability, busySlots]
+    FixExternalOption:
+      type: object
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum: [vehicle, crew]
+        label:
+          type: string
+        condition:
+          type: string
+          description: What must be confirmed before this option can be used
+      required: [id, kind, label, condition]
+    SuggestFixInput:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        job:
+          $ref: "#/components/schemas/FixJobContext"
+        failedChecks:
+          type: array
+          items:
+            $ref: "#/components/schemas/FixFailedCheck"
+        crews:
+          type: array
+          items:
+            $ref: "#/components/schemas/FixCrewContext"
+        externalOptions:
+          type: array
+          items:
+            $ref: "#/components/schemas/FixExternalOption"
+      required: [language, job, failedChecks, crews, externalOptions]
+    SuggestFixResult:
+      type: object
+      properties:
+        resolution:
+          type: string
+          description: One-line summary of the proposed fix
+        proposedCrewId:
+          type: ["string", "null"]
+          description: A roster crew id, an external option id, or null to keep the current crew
+        proposedVehicleId:
+          type: ["string", "null"]
+          description: A roster vehicle id, an external option id, or null to keep the current vehicle
+        explanation:
+          type: string
+          description: Short explanation of why this fix resolves the failed checks
+        dependencies:
+          type: array
+          description: Unconfirmed resources the fix depends on, stated explicitly
+          items:
+            type: string
+        model:
+          type: string
+      required: [resolution, proposedCrewId, proposedVehicleId, explanation, dependencies, model]

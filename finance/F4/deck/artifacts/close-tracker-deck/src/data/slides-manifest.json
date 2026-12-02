@@ -1,0 +1,58 @@
+[
+  {
+    "id": "757b6eae-2c86-420f-a3e4-3d1e2806e31d",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every close task, owner and blocker on one calendar, closing in 5 days instead of 10. The decision we need is on the last slide."
+  },
+  {
+    "id": "da1595ef-79a4-4067-a66e-49e9c26716f2",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "The close takes 10 working days. Journals and accruals for 12 entities take three days, reconciliations in 60 spreadsheets another three, then late tasks are chased by email until the group pack is signed off on day 10. Tracking and chasing 420 close tasks takes about 8,400 hours a year, roughly 5.1 full-time people, and slipping closes cost €480k a year in contractors and audit overruns. Basis: close managers spend 280 hours a month, 60 task owners 300 hours and business managers 120 hours on status updates, chasing and meetings."
+  },
+  {
+    "id": "42e4a6d4-18a4-45ad-a092-5492b43a5ad9",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "2d04fee2-810c-41d0-a260-407745a5fad7",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Close Tracker does and its impact on the six measures",
+    "speakerNotes": "Close Tracker connects ledger, bank, payroll and email. Live close calendar: all 420 tasks by day, owner and entity. Blocker alerts: late or blocked tasks flagged to the owner. AI-drafted daily brief: CFO brief and reminders drafted for approval. Sign-off and audit trail: preparer and reviewer kept apart; every step logged. Targets: time to close from Day 10 to Day 5; coordination a month from 700 h to 180 h; tasks on time from 72% to 95%; reopened accounts from 1 in 7 to 1 in 40; outside close help from €480k to €120k; licence spend a year from €210k to €0. New capability: a live view of close status for every entity, and a CFO brief each morning. Neither is possible with checklists and email today."
+  },
+  {
+    "id": "9f97a49d-10be-4604-a062-37380a588a3e",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Outside help avoided: 40% of the €480k spent on contractors and audit overruns is avoided in year 1, 75% from year 2. Hires avoided as the business grows: Close volume grows 24% over three years, so the 30-person accounting team would need about 7 more people. Released finance time (about 3.1 full-time people) absorbs part of that, so 1, 2 and then 3 hires at €85k loaded cost are not needed. No redundancies. Manager time released: Business managers spend 75% less time on close queries and status meetings: 1,080 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 70 close-management add-on seats at €250 a month, switched off mid-year 1. Rework avoided: Reopened accounts fall from 1 in 7 to 1 in 40 across 7,200 account reviews a year: 850 fewer at 1.5 hours and €58 an hour, 60% in year 1. Investment: €160k in year 1 for platform, build, integration and training, then €80k a year. Total €2.4M of benefit for €320k invested; payback within 6 months. Customer proof: A US marketing group built close automation for 15+ business units, aiming to cut each step from 1–3 hours to about 1. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "7df41a7e-00c4-44c3-accf-60c6f24ea057",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "ff67b5a2-994b-42bd-a6c0-64b7e5648cc2",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two accountants build it with Replit Agent. Weeks 2 to 3: pilot. 3 entities run the December close in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 12 entities; 60 task owners trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: January close signed off on day 5 · Fri 5 Feb. Decision: Approve €160k for year 1 and start on 4 January 2027. Owner: Thomas Petit, CFO."
+  }
+]

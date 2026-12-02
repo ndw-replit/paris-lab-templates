@@ -1,0 +1,1 @@
+- [Kestrel deck rules](kestrel-deck-rules.md) — one-file rebrand via theme file, banned words (demo/sample/test…), use only user-supplied figures.

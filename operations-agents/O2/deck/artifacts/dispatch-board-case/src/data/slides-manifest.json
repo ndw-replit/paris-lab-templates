@@ -1,0 +1,58 @@
+[
+  {
+    "id": "160b0248-a2dc-4ee9-afce-1468eafa80cf",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every job, crew and van on one board, with tomorrow's conflicts fixed before 18:00. The decision we need is on the last slide."
+  },
+  {
+    "id": "53a59fa1-74a4-452d-ae6e-da71edea37b0",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel plans about 900 jobs a day for 300 crews. Every evening dispatchers export tomorrow's jobs, phone crews for availability and match skills, areas and vans from memory, so 15% of jobs are at risk before crews leave. That is about 12,500 hours a year, roughly 7.6 full-time people, and aborted visits and idle crews cost €1.6M a year. Basis: 40 dispatchers spend 880 hours a month planning and 12 area managers 160 hours fixing plans."
+  },
+  {
+    "id": "c4b91a4f-7e05-40b0-a821-6e443095a9ec",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "c5f2e907-584a-4a3a-a2cb-6f6b527c00ad",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the Dispatch Board does and its impact on the six measures",
+    "speakerNotes": "Dispatch Board connects job system, crew rota, fleet and technician skills. Crew timeline: every job on one board, crew by crew. Constraint checks: skill, area, van and hours checked together. AI-drafted fixes: swaps proposed for the dispatcher to approve. Approval and audit trail: fixes approved before 18:00; every change logged. Targets: evening planning from 90 min to 30 min; planning effort a month from 1,040 h to 350 h; first-visit completion from 78% to 92%; morning re-plans from 1 in 10 to 1 in 50; aborted visits and idle crews from €1.6M to €0.8M; licence spend a year from €144k to €0. New capability: a live view of every crew, van and job, so a gap is fixed the evening before, not on site. Neither is possible by phone today."
+  },
+  {
+    "id": "7ab37bc8-ad43-4e32-ae55-866a3b83dd5a",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Aborted visits avoided: 25% of the €1.6M of crew time and travel lost to aborted visits is avoided in year 1, 50% from year 2. Hires avoided as jobs grow: Job volume grows 24% over three years, so the 40 dispatchers would need about 10 more colleagues. Released dispatcher time (about 4.3 full-time people) absorbs part of that, so 1, 3 and then 4 hires at €58k loaded cost are not needed. No redundancies. Manager time released: 12 area managers spend 62% less time fixing plans: 1,190 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 40 route-planning add-on seats at €300 a month, switched off mid-year 1. Rework avoided: Morning re-plans fall from 1 in 10 to 1 in 50 of 72,000 crew-day plans a year: 5,760 fewer at 15 minutes and €58 an hour, 60% in year 1. Investment: €180k in year 1 for platform, build, integration and training, then €90k a year. Total €3.3M of benefit for €360k invested; payback within 5 months. Customer proof: A helicopter operator's dispatch app can get firefighting crews to a fire about 30 minutes sooner. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "b34ad636-2395-4202-a15a-a2f5891fcc29",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "88bd68f5-55c3-4483-a963-3a19b356fadb",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two dispatchers build it with Replit Agent. Weeks 2 to 3: pilot. Annecy and Saint-Etienne plan their crews in it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All areas; 40 dispatchers trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: First week with no conflict at departure · Fri 5 Feb. Decision: Approve €180k for year 1 and start on 4 January 2027. Owner: Claire Fontaine, Field Operations."
+  }
+]

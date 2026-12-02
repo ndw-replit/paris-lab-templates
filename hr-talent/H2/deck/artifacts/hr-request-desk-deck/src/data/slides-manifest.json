@@ -1,0 +1,58 @@
+[
+  {
+    "id": "f05683ba-5052-4d77-a157-9b92cf95353b",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every HR question answered the same day with the policy cited, and every leave request sent to the right manager. The decision we need is on the last slide."
+  },
+  {
+    "id": "8cd3e54c-c9ed-472e-ab20-0705004b2968",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel's 6,000 staff send about 3,000 HR requests a month to one shared inbox. An adviser reads each one, checks policy in the handbook by hand and forwards leave and remote-work requests to managers, so an answer takes 3 days and 8 requests in 20 could have been answered from the handbook at once. That is about 14,400 hours a year, roughly 8.7 full-time people, and leave clashes and payroll corrections cost €1.0M a year. Basis: 18 HR advisers spend 1,000 hours a month on requests (20 minutes each) and line managers 200 hours."
+  },
+  {
+    "id": "ea01b7f4-f6ba-4856-ab23-106efc9a7bd6",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "5d42483c-875c-44b0-af76-4e8855c97762",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the HR Request Desk does and its impact on the six measures",
+    "speakerNotes": "HR Request Desk connects HR inbox, HR system, handbook and team rotas. One request queue: email and portal requests in one place. Approver routing: leave and remote work to the right manager. AI-drafted cited replies: answers with the handbook section, for approval. Approval and audit trail: leave decisions stay with managers; all logged. Targets: time to answer from 3 days to 4 hours; handling effort a month from 1,200 h to 480 h; routed the same day from 50% to 95%; requests re-opened from 1 in 8 to 1 in 40; leave clashes and corrections from €1.0M to €0.4M; licence spend a year from €72k to €0. New capability: a live view of what staff ask about, by site and topic, so confusing policies get fixed. Neither is possible from one inbox today."
+  },
+  {
+    "id": "9f9444a3-4891-4802-ac0b-2bccf81ea2df",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Leave clashes avoided: 30% of the €1.0M spent on agency cover for clashing leave and on payroll corrections is avoided in year 1, 60% from year 2. Hires avoided as staff grow: Headcount grows 24% over three years, so the 18 HR advisers would need about 4 more colleagues. Released adviser time (about 4.4 full-time people) absorbs that, so 1, 3 and then 4 hires at €52k loaded cost are not needed. No redundancies. Manager time released: Line managers spend 60% less time on HR requests: 1,440 hours a year at €80 an hour, 60% realised in year 1. Licences retired: 30 HR ticketing add-on seats at €200 a month, switched off mid-year 1. Rework avoided: Re-opened requests fall from 1 in 8 to 1 in 40 of 36,000 a year: 3,600 fewer at 20 minutes and €58 an hour, 60% in year 1. Investment: €160k in year 1 for platform, build, integration and training, then €80k a year. Total €2.6M of benefit for €320k invested; payback within 5 months. Customer proof: A helicopter operator replaced a 3-day email chain for time-off approvals. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "4eed6462-810f-4862-a5ac-1ea073b8b1c3",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "18baeed2-5cab-4f8f-ac8e-c07e6475da3a",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two HR advisers build it with Replit Agent. Weeks 2 to 3: pilot. Lyon staff send their requests through it. Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review. Weeks 4 to 5: roll out. All 6,000 staff; 18 advisers trained in 30 minutes. Week 6: measure. Six measures reported against the baseline. Milestone: Every request routed on the day it arrives · Wed 3 Feb. Decision: Approve €160k for year 1 and start on 4 January 2027. Owner: Lea Garnier, HR Director."
+  }
+]

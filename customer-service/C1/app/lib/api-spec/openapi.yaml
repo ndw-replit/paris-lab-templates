@@ -1,0 +1,176 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/draft-reply:
+    post:
+      operationId: draftReply
+      tags: [ai]
+      summary: Draft a customer reply or a shared problem update
+      description: >
+        Generates an editable draft. In "ticket" mode it drafts one customer reply
+        for a single ticket. In "problem" mode it drafts one shared customer update
+        for all tickets linked to a problem record, based on investigation notes,
+        without asserting a confirmed diagnosis. The draft is written in the
+        requested language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DraftReplyInput"
+      responses:
+        "200":
+          description: Draft generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DraftReplyResult"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    DraftTicketContext:
+      type: object
+      properties:
+        id:
+          type: string
+        channel:
+          type: string
+        category:
+          type: string
+        subject:
+          type: string
+        waitingHours:
+          type: number
+        priority:
+          type: string
+        customerName:
+          type: string
+        site:
+          type: string
+        triageNote:
+          type: string
+      required:
+        - id
+        - channel
+        - category
+        - subject
+        - waitingHours
+        - priority
+    DraftProblemContext:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        fault:
+          type: string
+        stage:
+          type: string
+        causeHypothesis:
+          type: string
+        investigationNotes:
+          type: string
+        schools:
+          type: array
+          items:
+            type: string
+        linkedTicketIds:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - title
+        - fault
+        - schools
+        - linkedTicketIds
+    DraftReplyInput:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum: [ticket, problem]
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+        authorName:
+          type: string
+        authorRole:
+          type: string
+        currentDraft:
+          type: string
+        ticket:
+          $ref: "#/components/schemas/DraftTicketContext"
+        problem:
+          $ref: "#/components/schemas/DraftProblemContext"
+      required:
+        - mode
+        - language
+        - companyName
+        - authorName
+    DraftReplyResult:
+      type: object
+      properties:
+        text:
+          type: string
+        model:
+          type: string
+        generatedAt:
+          type: string
+      required:
+        - text
+        - model
+        - generatedAt

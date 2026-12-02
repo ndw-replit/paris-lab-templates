@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Compliance Checker"
+description = "Compliance Checker for Kestrel Facilities: an enterprise supplier-compliance web app that checks every supplier against three rules (valid insurance, safety certificate, signed GDPR DPA), tracks remediation of gaps on a board, routes remediation packets through a Draft/Submitted/Approved/Rejected approval workflow with segregation of duties, keeps an immutable audit trail, and offers AI drafting of document requests. Built for executive workshops; bilingual EN/FR."
+version = "1.0.0"
+id = "artifacts/compliance-checker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20756
+
+[services.development]
+run = "pnpm --filter @workspace/compliance-checker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/compliance-checker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/compliance-checker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20756"
+BASE_PATH = "/"

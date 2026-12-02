@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Request Router"
+description = "Request Router for Kestrel Facilities: an enterprise web app that triages 50 open operations requests across four sites (Lyon, Grenoble, Annecy, Saint-Etienne), applies approval rules (over EUR 5,000 or safety-related needs site manager approval), routes requests to manager approval or standard booking, with role switching, segregation of duties, audit trail, simulated integrations, EN/FR, and AI request classification."
+version = "1.0.0"
+id = "artifacts/request-router"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18243
+
+[services.development]
+run = "pnpm --filter @workspace/request-router run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/request-router", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/request-router/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18243"
+BASE_PATH = "/"

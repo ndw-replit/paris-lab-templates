@@ -1,0 +1,2 @@
+- [Segregation-of-duties ordering](sod-ordering.md) — pack eligibility checks maker (created/last edited) before role so the SoD notice is visible.
+- [Browser regression testing](browser-regression-testing.md) — playwright-core + /repl/tools/bin/chromium drives the app headless for multi-role checks.

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "553a8ba7-4a0d-4a5e-aeb5-f141d575dc9c",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Title",
+    "description": "Company name and business case title on a business background",
+    "speakerNotes": "Open with the ask in one line: every customer conversation scored with evidence, and coaching for agents within a day. The decision we need is on the last slide."
+  },
+  {
+    "id": "f6a39f6a-8ce9-41a0-a3f5-1296a05e0f40",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "The problem",
+    "description": "How the work is done today and what it costs",
+    "speakerNotes": "Kestrel handles about 45,000 customer conversations a month. Team leads pick 900 at random, replay calls and read chats, score five criteria in a spreadsheet and give feedback about 3 weeks later, so 98 in 100 are never reviewed. That is about 9,000 hours a year, roughly 5.5 full-time people, and poor conversations cost €650k last year in goodwill credits and complaint handling. Basis: 12 team leads spend 450 hours a month reviewing and 4 QA analysts 300 hours on scoring and reports."
+  },
+  {
+    "id": "0e5a2122-fce9-470a-a410-f1029a0c6249",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "How we will measure it",
+    "description": "Six measures and today's baseline",
+    "speakerNotes": "These six measures are the scorecard. Every benefit on the following slides ties back to one of them. Baselines are from the last 12 months, and we report them monthly from go-live."
+  },
+  {
+    "id": "2b6f2881-54c8-42a0-a7ef-106dcb39f1fc",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "The solution",
+    "description": "What the QA Scorer does and its impact on the six measures",
+    "speakerNotes": "QA Scorer connects call recordings, chat and email, ticket system and HR system. Every conversation scored: five criteria, each with its evidence. Coaching flags: low scores sent to the team lead in a day. AI-drafted coaching notes: notes drafted for the team lead to approve. Approval and audit trail: scores used for coaching only; all logged. Targets: time to feedback from 3 weeks to 1 day; review effort a month from 750 h to 225 h; conversations reviewed from 2% to 100%; repeat contacts from 1 in 7 to 1 in 9; credits and complaints from €650k to €325k; licence spend a year from €110k to €0. New capability: quality trends by agent, queue and topic every morning, with the evidence behind each score. Neither is possible from 2 reviews in 100 today."
+  },
+  {
+    "id": "728661d5-97ed-41cd-a501-c2156b9d4f0a",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "Financial impact over 3 years",
+    "description": "Projected benefit by year and by driver, investment, net benefit and payback",
+    "speakerNotes": "All figures are projections in thousands of euros for a 6,000-employee organisation with a €900M cost base. Credits and complaints avoided: 25% of the €650k spent on goodwill credits and complaint handling is avoided in year 1, 50% from year 2. Hires avoided as volume grows: Conversation volume grows 24% over three years, so the 12 team leads would need about 3 more colleagues. Released team-lead time (about 2.3 full-time people) absorbs most of that, so 1, 1 and then 2 hires at €75k loaded cost are not needed. No redundancies. QA analyst time released: 4 QA analysts spend 70% less time scoring and reporting: 2,520 hours a year at €58 an hour, 60% realised in year 1. Licences retired: 150 quality-monitoring add-on seats at €61 a month, switched off mid-year 1. Repeat contacts avoided: Repeat contacts fall from 1 in 7 to 1 in 9 of 45,000 conversations a month: 17,100 fewer a year at 6 minutes and €58 an hour, 60% in year 1. Investment: €150k in year 1 for platform, build, integration and training, then €75k a year. Total €2.0M of benefit for €300k invested; payback within 6 months. Customer proof: A mattress brand retired $40k a year of QA software and avoided a $112k build. It is another company's result, shown for context and not included in this projection."
+  },
+  {
+    "id": "d61589d1-b069-4364-a18b-271405353e8f",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Why Replit",
+    "description": "Security and governance, time to value, scale and complexity, with customer results",
+    "speakerNotes": "IT sets security and governance once and it applies to every app: SOC 2 Type 2, SAML single sign-on and SCIM, roles and groups, audit logs to the security monitoring tools, encryption in transit and at rest, private deployments and security scans, connector controls, and no training on Enterprise data. Customer results are other companies' public stories, anonymised here and shown for context."
+  },
+  {
+    "id": "72512b29-ff29-44c9-a702-0545b5f7cd99",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Timeline",
+    "description": "Six-week plan compared with the typical route, and the decision",
+    "speakerNotes": "Week 1: build. Two QA analysts build it with Replit Agent. Weeks 2 to 3: pilot. Scores calibrated with 12 team leads on one queue. Weeks 2 to 4: secure and connect. SSO, scoped recordings access, audit log, IT review. Weeks 4 to 5: roll out. All 5 queues; 140 agents briefed on coaching use. Week 6: measure. Six measures reported against the baseline. Milestone: Every conversation scored for the first time · Tue 2 Feb. Decision: Approve €150k for year 1 and start on 4 January 2027. Owner: Nadia Haddad, Customer Service Lead."
+  }
+]

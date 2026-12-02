@@ -1,0 +1,1 @@
+- [Workshop template rules](workshop-template-rules.md) — no publish, Replit AI only, banned UI words; headless store test recipe; ignore stray budget-cockpit artifact at "/".

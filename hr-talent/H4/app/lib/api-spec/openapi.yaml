@@ -1,0 +1,141 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/renewal-brief:
+    post:
+      operationId: draftRenewalBrief
+      tags: [ai]
+      summary: Draft a renewal brief
+      description: >
+        Drafts a short manager briefing for one expiring certification and its
+        proposed renewal booking, identifying missing evidence. Written in the
+        requested UI language. Returns an error (never canned text) if the
+        model call fails.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenewalBriefInput"
+      responses:
+        "200":
+          description: Drafted brief
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RenewalBrief"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    RenewalBriefInput:
+      type: object
+      required:
+        - language
+        - companyName
+        - asOfDate
+        - employee
+        - course
+        - completedDate
+        - expiryDate
+        - daysRemaining
+        - missingEvidence
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+        asOfDate:
+          type: string
+          description: ISO date (YYYY-MM-DD) the app treats as today
+        employee:
+          type: string
+        course:
+          type: string
+        completedDate:
+          type: string
+        expiryDate:
+          type: string
+        daysRemaining:
+          type: integer
+        proposedDate:
+          type: ["string", "null"]
+        provider:
+          type: ["string", "null"]
+        planningOwner:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        requirementSummary:
+          type: ["string", "null"]
+          description: Skills-to-course policy context for this course
+        technicianLinkStatus:
+          type: ["string", "null"]
+          description: Whether the employee is linked to a technician record
+        missingEvidence:
+          type: array
+          items:
+            type: string
+    RenewalBrief:
+      type: object
+      required:
+        - brief
+        - model
+        - generatedAt
+      properties:
+        brief:
+          type: string
+        model:
+          type: string
+        generatedAt:
+          type: string

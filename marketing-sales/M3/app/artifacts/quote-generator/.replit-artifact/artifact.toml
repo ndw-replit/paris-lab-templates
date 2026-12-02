@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Quote & Proposal Generator"
+description = "Kestrel Facilities' internal quote and proposal generator: price facilities services from the locked 2027 list, apply discounts within a three-tier authority policy (rep, director, CFO), draft proposals with AI, route priced quote versions through approval with segregation of duties, and keep a tamper-proof audit trail. Used by sales, the CFO and internal audit."
+version = "1.0.0"
+id = "artifacts/quote-generator"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23738
+
+[services.development]
+run = "pnpm --filter @workspace/quote-generator run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/quote-generator", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/quote-generator/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23738"
+BASE_PATH = "/"

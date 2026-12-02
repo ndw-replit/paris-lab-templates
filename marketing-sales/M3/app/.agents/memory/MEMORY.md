@@ -1,0 +1,1 @@
+- [Kestrel quote workflow rules](kestrel-quote-rules.md) — approval bands, SoD display order, Serenval acceptance figures, banned UI words.

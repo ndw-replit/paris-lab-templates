@@ -1,0 +1,151 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ai
+    description: AI drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/gap-resolution:
+    post:
+      operationId: draftGapResolution
+      tags: [ai]
+      summary: Draft a gap resolution
+      description: >
+        Uses Replit AI Integrations to draft an editable cover request and a
+        customer-update message for a visit request that internal matching
+        could not cover by skill and area. Output is written in the requested
+        UI language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GapResolutionInput"
+      responses:
+        "200":
+          description: Draft generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GapResolutionDraft"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    TechnicianSummary:
+      type: object
+      required: [techId, name, area, skills]
+      properties:
+        techId:
+          type: string
+        name:
+          type: string
+        area:
+          type: string
+        skills:
+          type: array
+          items:
+            type: string
+    GapResolutionInput:
+      type: object
+      required:
+        - language
+        - companyName
+        - requestId
+        - site
+        - area
+        - skillNeeded
+        - preferredSlot
+        - gapReason
+        - technicians
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        companyName:
+          type: string
+        requestId:
+          type: string
+        site:
+          type: string
+        area:
+          type: string
+        skillNeeded:
+          type: string
+        preferredSlot:
+          type: string
+          description: Human-readable preferred window, e.g. "Tue 24 Nov 2026, PM (14:00-17:00)"
+        proposedTime:
+          type: ["string", "null"]
+          description: Currently proposed date/time if the scheduler edited it
+        gapReason:
+          type: string
+          description: Why internal matching failed, e.g. "No technician with lift skill in any area"
+        technicians:
+          type: array
+          description: Full technician roster with areas and skills
+          items:
+            $ref: "#/components/schemas/TechnicianSummary"
+        operationsContext:
+          type: array
+          description: Reference-only operations requests (not approved spend)
+          items:
+            type: string
+        makerNotes:
+          type: ["string", "null"]
+    GapResolutionDraft:
+      type: object
+      required: [coverRequest, customerUpdate, model, generatedAt]
+      properties:
+        coverRequest:
+          type: string
+        customerUpdate:
+          type: string
+        model:
+          type: string
+        generatedAt:
+          type: string

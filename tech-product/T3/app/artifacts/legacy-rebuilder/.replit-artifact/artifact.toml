@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Legacy Rebuilder"
+description = "Legacy Rebuilder is an enterprise job-costing web app for Kestrel Facilities (facilities and field services, Lyon HQ, four sites). It replaces a fragile 2014 Excel/VBA job-costing workbook: job costing with versions and reconciliation against workbook totals, monthly per-site cost packs with an approval workflow and segregation of duties, effective-dated labour rates, accounting CSV export planning, an immutable audit trail, simulated integrations admin, EN/FR UI and an AI reconciliation-note drafter."
+version = "1.0.0"
+id = "artifacts/legacy-rebuilder"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18173
+
+[services.development]
+run = "pnpm --filter @workspace/legacy-rebuilder run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/legacy-rebuilder", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/legacy-rebuilder/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18173"
+BASE_PATH = "/"

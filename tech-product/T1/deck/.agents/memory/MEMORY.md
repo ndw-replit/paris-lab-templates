@@ -1,0 +1,1 @@
+- [Prototype Studio deck rules](deck-content-rules.md) — banned words, supplied-facts-only, one-file rebrand via brand.ts, no publishing unless asked.

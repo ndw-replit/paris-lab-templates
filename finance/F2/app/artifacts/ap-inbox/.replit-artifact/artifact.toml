@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "AP Inbox"
+description = "AP Inbox for Kestrel Facilities: an accounts-payable workspace that matches October supplier invoices to purchase orders, flags exceptions (overpayment, missing PO, duplicates), and routes exception resolutions through a Draft → Submitted → Approved/Rejected workflow with segregation of duties, audit trail, admin integrations and EN/FR support."
+version = "1.0.0"
+id = "artifacts/ap-inbox"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20358
+
+[services.development]
+run = "pnpm --filter @workspace/ap-inbox run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ap-inbox", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ap-inbox/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20358"
+BASE_PATH = "/"

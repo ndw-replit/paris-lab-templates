@@ -1,0 +1,1 @@
+- [Deck content rules](deck-content-rules.md) — content constraints, facts-only, single rebrand file, no publishing for the Spreadsheet-to-App Factory deck

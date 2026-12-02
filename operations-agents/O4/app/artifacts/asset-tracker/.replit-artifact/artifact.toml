@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Asset & Maintenance Tracker"
+description = "Asset & Maintenance Tracker for Kestrel Facilities (Lyon, Grenoble, Annecy, Saint-Etienne): asset register with custody and QR labels, service planner with AI-drafted service plans, booking approvals with segregation of duties, audit trail and admin. Bilingual EN/FR front end over built-in data with localStorage persistence, used in executive workshops."
+version = "1.0.0"
+id = "artifacts/asset-tracker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22952
+
+[services.development]
+run = "pnpm --filter @workspace/asset-tracker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/asset-tracker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/asset-tracker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22952"
+BASE_PATH = "/"

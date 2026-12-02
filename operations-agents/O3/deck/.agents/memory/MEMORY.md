@@ -1,0 +1,1 @@
+- [Kestrel deck rules](kestrel-deck-rules.md) — banned words, facts-only copy, and one-file rebranding for the Kestrel business-case slides.

@@ -1,0 +1,1 @@
+- [Scripted preview verification](preview-verification.md) — headless click-through of the studio with system chromium; close Radix sheets before using the header.

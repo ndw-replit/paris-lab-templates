@@ -1,0 +1,157 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: review-notes
+    description: AI-assisted drafting of exception review notes
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /review-notes/draft:
+    post:
+      operationId: draftReviewNote
+      tags: [review-notes]
+      summary: Draft a review note for a failed policy rule
+      description: >
+        Uses Replit AI Integrations to draft a short reviewer note explaining why the
+        selected rule failed for the source line, using the attached evidence, and
+        suggests a disposition. The person edits both before saving or submitting.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewNoteRequest"
+      responses:
+        "200":
+          description: Drafted note
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewNoteDraft"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider failed or returned an unusable answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    ReviewDisposition:
+      type: string
+      description: Proposed reviewer action for the exception
+      enum: [hold, request_evidence, propose_correction, clear_with_evidence]
+    ReviewNoteEvidence:
+      type: object
+      required: [name, description]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+    ReviewNoteSourceLine:
+      type: object
+      description: Source fields of the payroll or expense line, preserved as received
+      required: [line_id, employee, type, category, amount_eur, date, receipt, approval_ref, note]
+      properties:
+        line_id: { type: string }
+        employee: { type: string }
+        type: { type: string }
+        category: { type: string }
+        amount_eur: { type: number }
+        date: { type: string }
+        receipt: { type: string }
+        approval_ref: { type: string }
+        note: { type: string }
+    ReviewNoteRequest:
+      type: object
+      required: [language, line, ruleId, ruleText, failureDetail, evidence]
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+          description: Language the note must be written in (current UI language)
+        line:
+          $ref: "#/components/schemas/ReviewNoteSourceLine"
+        site:
+          type: ["string", "null"]
+          description: Employee site (Lyon, Grenoble, Annecy, Saint-Etienne)
+        receiptRef:
+          type: ["string", "null"]
+          description: Receipt reference matched from the receipts store
+        ruleId:
+          type: string
+          description: Policy rule identifier, e.g. R1
+        ruleText:
+          type: string
+          description: Policy rule wording
+        failureDetail:
+          type: string
+          description: Plain-language explanation of what the rule check found
+        relatedContext:
+          type: ["string", "null"]
+          description: Extra context such as the original line for a duplicate receipt
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReviewNoteEvidence"
+        currentNote:
+          type: ["string", "null"]
+          description: Existing reviewer note, if any, to refine
+        currentDisposition:
+          oneOf:
+            - $ref: "#/components/schemas/ReviewDisposition"
+            - type: "null"
+    ReviewNoteDraft:
+      type: object
+      required: [note, suggestedDisposition, suggestedRecoverableEur, model]
+      properties:
+        note:
+          type: string
+          description: Drafted reviewer note in the requested language
+        suggestedDisposition:
+          $ref: "#/components/schemas/ReviewDisposition"
+        suggestedRecoverableEur:
+          type: number
+          description: Amount in EUR the reviewer may propose to recover (0 if none)
+        model:
+          type: string
+          description: Model identifier used for the draft

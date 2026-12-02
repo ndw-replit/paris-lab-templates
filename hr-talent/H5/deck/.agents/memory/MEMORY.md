@@ -1,0 +1,1 @@
+- [Kestrel deck content rules](kestrel-deck-content-rules.md) — banned words, supplied-facts-only, one-file rebrand, no photos, don't publish.

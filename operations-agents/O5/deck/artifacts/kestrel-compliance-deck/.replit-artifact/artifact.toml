@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/"
+title = "Compliance Checker Business Case"
+description = "A 7-slide executive business case asking the Kestrel Facilities leadership team to approve Compliance Checker, built on Replit: the problem today, six baseline metrics, the solution and its impact, 3-year financials, why Replit and a 6-week timeline. Used as the starting template for live executive workshops; wording and figures live in src/data/case.ts and the brand in src/brand.ts."
+version = "1.0.0"
+id = "artifacts/kestrel-compliance-deck"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22190
+
+[services.development]
+run = "pnpm --filter @workspace/kestrel-compliance-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kestrel-compliance-deck", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/kestrel-compliance-deck/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22190"
+BASE_PATH = "/"

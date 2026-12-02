@@ -1,0 +1,1 @@
+- [Visit Scheduler deck rules](deck-content-rules.md) — facts-only, banned words, no publishing, one-file rebrand via brand.ts
