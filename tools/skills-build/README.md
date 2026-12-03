@@ -14,7 +14,7 @@ Cards 1 and 2 are generated as exact MessageUser JSON per stream, so the chat ag
 | `SKILL.template.md` | The skill flow: cards 1 to 3, the launch block and the reply |
 | `cards.json` | Per use case: card 1 option label (`pick`, 6 words at most, en and fr) and description, short name, one-line summary and customer proof |
 | `brands.source.json` | Brand colours and font per registered company, with the website domains, email domains and company names that select it. The build writes them to each stream skill's `brands.json` keyed by a hash, and the company skills use them directly |
-| `companies.json` | Per private-session company: the stream it asked for, card 1 order and welcome, language, website, email domain and a short profile with no names or figures. `custom` adds extra card 1 options that reuse another use case's briefs with a `focus` line |
+| `companies.json` | Per private-session company: the stream it asked for, card 1 order and welcome, language, website, email domain and a short profile with no names or figures. `custom` adds extra card 1 options with a `focus` line. One with `base` reuses that use case's briefs; one without has its own templates in `<stream>/<code>/`, its spec in `prd/`, its case in `cases/` and its entry in `cards.json`, like a stream use case, but isn't added to the stream skill |
 | `SKILL.company.template.md` | The company skill flow: card 1 (problem), card 2 (outputs and optional context), the launch block with the company fixed, and the reply |
 | `prd/<stream>/<code>/app.md` | The app spec; the build uses its `APP_NAME` |
 | `cases/<code>.md` | The deck's business case, which the video brief quotes |

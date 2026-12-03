@@ -1,0 +1,1 @@
+- [Deck rebrand via one file](deck-rebrand-single-file.md) — company name and colours live only in the deck's brand file; slides must use theme tokens, never hard-coded names or hex.

@@ -1,0 +1,107 @@
+openapi: 3.1.0
+info:
+  # Keep title: generated import paths depend on it.
+  title: Api
+  version: 0.4.0
+  description: Internal Talent Match proposal drafting
+servers:
+  - url: /api
+tags:
+  - name: health
+  - name: assessments
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /assessments/draft:
+    post:
+      operationId: draftAssessment
+      tags: [assessments]
+      summary: Draft move proposal
+      description: >
+        Receives a human-labelled, translated evidence brief for one computed
+        allocation. Dates are written in the requested language, decisions and
+        exclusion reasons use the app's translations, and fit is stated in words.
+        The model writes 70 to 100 words of manager-facing prose, at most 120,
+        without arithmetic, pay, identifiers, quoted values or ISO dates.
+        Content-check failures trigger one corrective retry before a 502 response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssessmentRequest"
+      responses:
+        "200":
+          description: Validated plain-language proposal text
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssessmentDraft"
+        "400":
+          description: Invalid proposal evidence brief
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: Integration failed or both draft attempts failed validation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    Language:
+      type: string
+      enum: [en, fr]
+    AssessmentRequest:
+      type: object
+      required: [language, roleId, brief]
+      properties:
+        language:
+          $ref: "#/components/schemas/Language"
+        roleId:
+          type: string
+          pattern: "^R-[0-9]{2}$"
+        brief:
+          type: string
+          minLength: 1
+          maxLength: 16000
+          description: Translated human-labelled source evidence with computed scores and written-out dates, not raw field names or codes
+    AssessmentDraft:
+      type: object
+      required: [roleId, language, text, model, generatedAt]
+      properties:
+        roleId:
+          type: string
+        language:
+          $ref: "#/components/schemas/Language"
+        text:
+          type: string
+          description: Validated manager-facing prose, at most 120 words, for human review
+        model:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time

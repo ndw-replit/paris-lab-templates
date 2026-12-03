@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/"
+title = "Candidate Shortlister Business Case"
+description = "A 10-slide 16:9 executive presentation for the Kestrel Facilities leadership team making the business case for approving Candidate Shortlister, a recruitment shortlisting solution built on Replit. Used as the starting template for live executive workshops; branding lives in one theme file."
+version = "1.0.0"
+id = "artifacts/candidate-shortlister-deck"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20070
+
+[services.development]
+run = "pnpm --filter @workspace/candidate-shortlister-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/candidate-shortlister-deck", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/candidate-shortlister-deck/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20070"
+BASE_PATH = "/"

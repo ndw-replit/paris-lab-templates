@@ -176,8 +176,40 @@ def company_card2(co, lang):
                                     "placeholder": co["example"][lang]}}]}
 
 
+def write_briefs(slug, code, cards, d, report):
+    """Writes the app, deck and video briefs for one use case into d/briefs and returns its usecases.json entry."""
+    ameta, _ = read_spec(os.path.join(HERE, "prd", slug, code, "app.md"))
+    dbody = open(os.path.join(HERE, "cases", f"{code}.md")).read().strip()
+    c = cards[code]
+    app_name = ameta["APP_NAME"]
+    short = c.get("short", app_name)
+    u = {
+        "app_name": app_name,
+        "card": {"en": {"label": c["en"]["label"], "description": c["en"]["description"]},
+                 "fr": {"label": c["fr"]["label"], "description": c["fr"]["description"]}},
+        "titles": {"app": f"{short} · {{{{COMPANY}}}}", "deck": f"{short} deck · {{{{COMPANY}}}}",
+                   "video": f"{short} video · {{{{COMPANY}}}}"},
+        "templates": {"app": f"{slug}/{code}/app", "deck": f"{slug}/{code}/deck"},
+    }
+    what = c["what"]
+    assert '"' not in what and '"' not in app_name, code
+    for kind, t in (("app", APP), ("deck", DECK)):
+        folder = f"{slug}/{code}/{kind}"
+        aslug = artifact_slug(folder, "slides" if kind == "deck" else "web")
+        txt = t.format(app_name=app_name, what=what, folder=folder, clone=CLONE.format(folder=folder), proof=c["proof"]["en"], slug=aslug)
+        open(os.path.join(d, "briefs", f"{code}-{kind}.md"), "w").write(txt)
+    vid = VIDEO.format(app_name=app_name, deck_body=dbody)
+    open(os.path.join(d, "briefs", f"{code}-video.md"), "w").write(vid)
+    for kind in ("app", "deck", "video"):
+        t = open(os.path.join(d, "briefs", f"{code}-{kind}.md")).read()
+        hits = BANNED.findall(re.sub(r"never show the words[^;]*;", "", t))
+        report.append((code, kind, len(t), hits))
+    return u
+
+
 def build_companies(cards, report):
-    """Private-session skills: the requested stream's briefs, a fixed company and brand, and two cards instead of three."""
+    """Private-session skills: the requested stream's briefs, a fixed company and brand, and two cards instead of three.
+    A custom use case with a `base` reuses that use case's briefs; one without has its own templates in <stream>/<code>/."""
     companies = json.load(open(os.path.join(HERE, "companies.json")))
     brands = json.load(open(os.path.join(HERE, "brands.source.json")))
     tpl = open(os.path.join(HERE, "SKILL.company.template.md")).read()
@@ -192,8 +224,13 @@ def build_companies(cards, report):
         uc = {}
         for code in co["order"]:
             cu = custom.get(code)
-            base = cu["base"] if cu else code
-            u = dict(stream_uc[base])
+            if cu and "base" not in cu:
+                u = write_briefs(co["stream"], code, cards, d, report)
+            else:
+                base = cu["base"] if cu else code
+                u = dict(stream_uc[base])
+                for kind in ("app", "deck", "video"):
+                    shutil.copyfile(os.path.join(src, "briefs", f"{base}-{kind}.md"), os.path.join(d, "briefs", f"{code}-{kind}.md"))
             if cu:
                 short = cu["short"]
                 u["card"] = {lang: {"label": cu[lang]["pick"], "description": cu[lang]["description"]} for lang in ("en", "fr")}
@@ -201,8 +238,6 @@ def build_companies(cards, report):
                                "video": f"{short} video · {{{{COMPANY}}}}"}
                 u["focus"] = cu["focus"]
             uc[code] = u
-            for kind in ("app", "deck", "video"):
-                shutil.copyfile(os.path.join(src, "briefs", f"{base}-{kind}.md"), os.path.join(d, "briefs", f"{code}-{kind}.md"))
         json.dump(uc, open(os.path.join(d, "usecases.json"), "w"), ensure_ascii=False, indent=1)
         b = brands[co["brand"]]
         cj = {"company": co["name"], "domain": co["domain"], "website": co["website"], "primary": b["p"], "accent": b["a"],
@@ -261,34 +296,7 @@ def main():
         if os.path.exists(d):
             shutil.rmtree(d)
         os.makedirs(os.path.join(d, "briefs"))
-        uc = {}
-        for code in codes:
-            ameta, _ = read_spec(os.path.join(HERE, "prd", slug, code, "app.md"))
-            dbody = open(os.path.join(HERE, "cases", f"{code}.md")).read().strip()
-            c = cards[code]
-            app_name = ameta["APP_NAME"]
-            short = c.get("short", app_name)
-            uc[code] = {
-                "app_name": app_name,
-                "card": {"en": {"label": c["en"]["label"], "description": c["en"]["description"]},
-                         "fr": {"label": c["fr"]["label"], "description": c["fr"]["description"]}},
-                "titles": {"app": f"{short} · {{{{COMPANY}}}}", "deck": f"{short} deck · {{{{COMPANY}}}}",
-                           "video": f"{short} video · {{{{COMPANY}}}}"},
-                "templates": {"app": f"{slug}/{code}/app", "deck": f"{slug}/{code}/deck"},
-            }
-            what = c["what"]
-            assert '"' not in what and '"' not in app_name, code
-            for kind, t in (("app", APP), ("deck", DECK)):
-                folder = f"{slug}/{code}/{kind}"
-                aslug = artifact_slug(folder, "slides" if kind == "deck" else "web")
-                txt = t.format(app_name=app_name, what=what, folder=folder, clone=CLONE.format(folder=folder), proof=c["proof"]["en"], slug=aslug)
-                open(os.path.join(d, "briefs", f"{code}-{kind}.md"), "w").write(txt)
-            vid = VIDEO.format(app_name=app_name, deck_body=dbody)
-            open(os.path.join(d, "briefs", f"{code}-video.md"), "w").write(vid)
-            for kind in ("app", "deck", "video"):
-                t = open(os.path.join(d, "briefs", f"{code}-{kind}.md")).read()
-                hits = BANNED.findall(re.sub(r"never show the words[^;]*;", "", t))
-                report.append((code, kind, len(t), hits))
+        uc = {code: write_briefs(slug, code, cards, d, report) for code in codes}
         json.dump(uc, open(os.path.join(d, "usecases.json"), "w"), ensure_ascii=False, indent=1)
         s = tpl.replace("{{STREAM_SLUG}}", slug).replace("{{STREAM_NAME}}", name).replace("{{FIRST_CODE}}", codes[0])
         for key, card in (("CARD1_EN", card1(codes, cards, "en")), ("CARD1_FR", card1(codes, cards, "fr")),

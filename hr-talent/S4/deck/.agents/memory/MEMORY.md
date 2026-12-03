@@ -1,0 +1,1 @@
+- [SLB deck content rules](slb-deck-content-rules.md) — banned words, supplied-facts-only, keep "in this model" qualifiers, one-file rebrand, don't publish.

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "113a3913-3cbf-4f22-a5d1-8f28a8b67e42",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Internal Talent Match",
+    "description": "SLB division approval case for Internal Talent Match",
+    "speakerNotes": "Ask six SLB division leaders to approve Internal Talent Match, built on Replit. Scope is one division: in this model, 16 field people and 8 roles across 3 receiving locations. The app checks move, share, train-and-move, then hire; managers decide. Propose a 2-day proposal turnaround. All operational figures are illustrative division projections, not measured SLB data. No public SLB company figures are used."
+  },
+  {
+    "id": "490ee319-e6d8-4013-a40d-c65555167d05",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "In this model, 8 roles default to external hiring.",
+    "description": "The division's projected hiring default and manual move process",
+    "speakerNotes": "In this model, 8 roles default to external hiring: 6 in Saudi Arabia, 1 in Argentina and 1 in Brazil, while 16 field people can move or share. These counts come from the app records, not SLB operating data. Assume 8 hires at $40k each, or $320k, before an internal search. Assume 5 working days to propose a move: export records on day 1, compare availability and rotation on days 2–3, check certifications and mobility on day 4, propose on day 5. The opportunity is a cross-border view before hiring, not removing existing jobs."
+  },
+  {
+    "id": "d998b6f9-0c47-4c96-a1df-e26e5ae2e56d",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "Six measures start from this model's baseline.",
+    "description": "Six illustrative division baselines",
+    "speakerNotes": "All six baselines are in this model, not measured SLB performance: 5 days to proposal; 50 coordination hours a month (40 comparison, 10 review); 0 of 8 internal fills before searching; 2 of 8 unresolved readiness gaps; $320k hiring cost per wave; $24k annual add-on licences. The two gaps derive from the app: a share backfill from 1 June 2027 and a maintenance Level 2 sign-off. Zero unresolved means both tracked with conditions, not that either has already happened. Licence assumption: 10 seats × $200 × 12 = $24k. Track all six monthly after go-live."
+  },
+  {
+    "id": "e00650ba-3edf-4cdc-ab85-19763d80d69d",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "In this model, 7 of 8 roles filled internally.",
+    "description": "Rules-led matching, readiness checks, proposals and approval",
+    "speakerNotes": "Connect HR, competency records and resourcing; use Replit AI only to draft from computed fit. Match by role, level, dates, certifications, mobility, rotation and language, processing roles in start-date order. The model yields 5 permanent moves from people coming free in the US, UAE, Malaysia and Norway; 1 share; 1 train-and-move; and 1 external hire. The share needs backfill from 1 June 2027 and is not a permanent hire avoided. Six permanent hires avoided × $40k = $240k; $80k remains for the immediate hire and share backfill. Project 5 to 2 days (−60%), 50 to 25 hours a month (−50%), 0 to 7 internal fills, both readiness gaps tracked, $320k to $80k hiring cost (−75%), and $24k add-on spend retired. Maker or last editor cannot approve; each decision is logged."
+  },
+  {
+    "id": "d074c8ba-e340-48c6-ad0e-1a0515e99b87",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "$1.0M of value in three years, for $280k invested.",
+    "description": "Division projection in US dollar thousands, computed totals and payback",
+    "speakerNotes": "All values are illustrative projections for this division in $ thousands for 2027/2028/2029. Hiring cost avoided: 6/6/7 permanent hires × $40k = 240/240/280. Assume annual role waves of 8/8/10, 25% growth by year 3; no redundancies. Temporary cover: separate $96k budget × 25%/50%/50% = 24/48/48, excluding hiring fees and share backfill. Manager capacity: (50−25) h/month × 12 × $80 = $24k, half in year 1: 12/24/24. Licences: 10 × $200 × 12 = $24k, half in year 1: 12/24/24. Rework: 2 gaps × 40 downstream administrative hours × $100 = $8k, half in year 1: 4/8/8; separate from routine comparison and cover. Totals computed from lines: 292/344/384, total 1,020. Investment 140/70/70, total 280. Year 1 platform/build/integration/training = 40/50/35/15; later each 40/10/15/5. These are budget assumptions, not vendor quotes. Net 152/274/314, total 740. Payback = ceil(140 ÷ (292 ÷ 12)) + 1 month to go live = 7 months. Display rounds total benefit to $1.0M. Customer proof: A B2B events company's AI grader scores 4,000+ applications a year and replaced a $200k-a-year agency. This is another company's result and is not included in the projection."
+  },
+  {
+    "id": "9e041ef0-068a-44fa-acb1-c32b94c11ee2",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Governed by IT, built by HR, live in weeks.",
+    "description": "Business-built talent app with IT governance and scoped access",
+    "speakerNotes": "Two talent partners build with Replit Agent, governed by IT. Require company SSO, role- and location-scoped data, private deployment after a security scan, audit logs and approved connectors. Four app roles are workforce manager, talent deployment partner, location operations manager and read-only people productivity manager. Makers cannot approve their own proposals. AI explains existing computed matches and does no arithmetic. Six-week rollout and 7 of 8 internal fills are projections in this model, not SLB results; 7 consists of 5 moves, 1 share and 1 train-and-move. Review Enterprise controls with IT before deployment."
+  },
+  {
+    "id": "e2a57557-ca54-434c-af09-774eef94fecb",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Live in 6 weeks, with move proposals in 2 days.",
+    "description": "Proposed six-week division rollout and approval decision",
+    "speakerNotes": "Proposed schedule starts Monday 4 January 2027. Week 1: two talent partners build with Replit Agent; working app Friday 8 January. Weeks 2–3: pilot Saudi Arabia's maintenance crew from the app. Weeks 2–4: SSO, roles, audit log, connectors and IT review, with sign-off by Friday 29 January. Weeks 4–5: roll out to all 8 roles; brief 4 app role owners in an assumed 30 minutes. Week 6: report six measures against the model baseline. Milestone: move proposals for all 8 roles by Friday 5 February 2027, the end of week 5. These are proposed delivery targets, subject to IT approval. Decision: Approve $140k for year 1 and start on 4 January 2027. Owner: Division People Productivity Manager."
+  }
+]

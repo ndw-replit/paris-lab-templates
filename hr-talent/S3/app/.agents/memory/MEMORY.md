@@ -1,0 +1,1 @@
+- [Headless UI verification](headless-ui-verification.md) — click-through checks via puppeteer-core in /tmp + system Chromium; switch role/lang through localStorage keys.

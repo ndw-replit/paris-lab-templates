@@ -49,7 +49,7 @@ English:
         {
           "value": "S4",
           "label": "Optimise workforce cost and pay",
-          "description": "Workforce Cost Planner: compensation cost by site and what each staffing option costs: hire, train or redeploy."
+          "description": "Workforce Cost Planner: the lowest-cost mix of hiring, training, redeploying and contractors for each staffing need, within senior-cover and in-country limits."
         },
         {
           "value": "H1",
@@ -95,7 +95,7 @@ French:
         {
           "value": "S4",
           "label": "Optimiser coûts et rémunérations",
-          "description": "Pilotage des coûts : coût des rémunérations par site et coût de chaque option : recruter, former ou redéployer."
+          "description": "Pilotage des coûts des effectifs : la combinaison la moins coûteuse entre recrutement, formation, redéploiement et prestataires pour chaque besoin, dans les limites d'encadrement senior et de présence locale."
         },
         {
           "value": "H1",

@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/"
+title = "Workforce Dashboard Business Case"
+description = "A 10-slide 16:9 executive presentation for the Kestrel Facilities leadership team making the business case for approving Workforce Dashboard, a workforce staffing solution built on Replit. Used as the starting template for live executive workshops."
+version = "1.0.0"
+id = "artifacts/workforce-dashboard-case"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25182
+
+[services.development]
+run = "pnpm --filter @workspace/workforce-dashboard-case run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/workforce-dashboard-case", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/workforce-dashboard-case/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25182"
+BASE_PATH = "/"

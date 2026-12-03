@@ -1,0 +1,1 @@
+- [Browser click-through testing](browser-e2e-testing.md) — Playwright + /repl/tools/bin/chromium from /tmp to verify clicks, roles and dialogs.

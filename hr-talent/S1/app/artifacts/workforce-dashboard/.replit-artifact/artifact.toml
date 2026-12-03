@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Workforce Dashboard"
+description = "Workforce Dashboard for Kestrel Facilities, a Lyon-based facilities and field-services company with four sites. Executives track planned vs actual headcount, hires and leavers by site, model workforce scenarios, and draft, submit and approve monthly leadership summaries with an AI drafting assistant, role-based permissions, an audit trail and simulated integrations."
+version = "1.0.0"
+id = "artifacts/workforce-dashboard"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23996
+
+[services.development]
+run = "pnpm --filter @workspace/workforce-dashboard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/workforce-dashboard", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/workforce-dashboard/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23996"
+BASE_PATH = "/"

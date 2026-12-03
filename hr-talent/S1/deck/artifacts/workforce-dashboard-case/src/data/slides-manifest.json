@@ -1,0 +1,58 @@
+[
+  {
+    "id": "344ecc95-f6af-46ae-a7d4-12958751f06e",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "SLB Workforce Forecast",
+    "description": "One division's proposal to approve Workforce Forecast on Replit",
+    "speakerNotes": "Open with the scope: in this model, one SLB division has 1,005 field people across 6 locations and 5 roles. Workforce Forecast translates a 2027 rig plan into headcount and Level 3+ capability by location, role and quarter. All division figures are illustrative projections, not SLB operating data. Current headcount is a 30 November 2026 snapshot. Ask the six division leaders to approve $140k for year 1; the decision is on slide 7. No public SLB figures are used."
+  },
+  {
+    "id": "af910f06-2e29-49cc-a893-9eacf0a101b7",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "Crew gaps hide behind a balanced division total.",
+    "description": "Local crew and senior capability gaps in the app's division model",
+    "speakerNotes": "In this model, Q4 2027 is short 319 field people, including 147 Level 3+. Saudi Arabia requires 338 against 162 current: 176 short. Norway offshore has 75 surplus and US Permian 15, totalling 90; surplus cannot erase a local gap. A +20% Saudi rig activity scenario raises overall shortfall to 386. Required people are rounded up from rigs × scenario multiplier × seats × rotation × 1.12 cover; senior need is rounded up from required × role senior share. Q4 required 1,234 versus 1,005 current gives net −229, distinct from 319 gross shortfall. Q1 balances at 1,005 overall yet hides 25 short and 25 surplus. The separate collect, reconcile, chart and review process and 15-working-day delay are illustrative division assumptions."
+  },
+  {
+    "id": "5e8e3c39-e310-4e75-a419-7e5e1465eba3",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "Six measures for this division, in this model.",
+    "description": "Six illustrative division baselines, including the app's Q4 gaps",
+    "speakerNotes": "All six measures are in this model. M1 assumes 15 working days from rig-plan change to review. M2 assumes 320 planner plus 80 manager hours monthly = 400 h, or 4,800 annually, across 8 planners. M3 and M4 use the app's Q4 gross shortfalls: 319 field people and 147 Level 3+, with no surplus netted off. M5 assumes 12,000 emergency premium cover hours × $100 = $1.2M annually, shown as four equal $0.3M quarters. M6 assumes 20 planning seats × $250 × 12 = $60k annually. Track all six monthly after launch; these are not measured SLB baselines."
+  },
+  {
+    "id": "9e780d61-f573-424f-a098-f09f88af3be5",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "Turn rig activity into crew and capability plans.",
+    "description": "The app's sources, scenario planning, approvals and projected outcomes",
+    "speakerNotes": "Workforce Forecast combines rig activity, HR headcount and competency records; Replit AI drafts from computed figures, never doing the arithmetic. Forecast and Locations show headcount and Level 3+ by role and quarter. Scenarios vary activity; Plans freezes figures at save time and routes Draft to Submitted to Approved or Rejected. The maker or last editor cannot approve. Audit trail and Admin support governance. All impacts are division projections: 15 to 2 days is 86.7%, rounded to 87%; 400 to 100 h is 75%, with 60 planner and 40 manager hours remaining. Proposed mitigation reduces field shortfall 319 to 239, 25.1% rounded to 25%, and senior shortfall 147 to 117, 20.4% rounded to 20%. These targets need hiring, moves and training; they are not automatic app outputs. Senior mitigation is a subset, not an extra benefit. Cover cost falls $1.2M to $0.9M, 25%, and $60k licences retire. New capability is a four-quarter view of local headcount and senior skills, separate from the fixed current snapshot."
+  },
+  {
+    "id": "72f4d6b8-ab92-491b-a4aa-da2c1086586e",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "$1.4M of value in three years, for $280k invested.",
+    "description": "Division projection in US dollar thousands with computed totals",
+    "speakerNotes": "All amounts are illustrative division projections in US dollar thousands for 2027, 2028 and 2029. Cover: $1.2M × 12.5% = 150 in year 1, × 25% = 300 thereafter. Hires: 1, 1, then 2 planner hires avoided × $80k = 80, 80, 160. Analyst capacity released is (320 − 60) × 12 = 3,120 h, supporting two future hires at 1,560 h each, no redundancies. Required crews grow (1,234 − 1,005) / 1,005 = 22.8%, rounded to 23%. Managers: (80 − 40) × 12 = 480 h × $100 = 48 annually, half in year 1 = 24. Licences: 20 × $250 × 6 months = 30, then 60 annually. Separate downstream operations rework: 300 h × $80 = 24, half in year 1 = 12; excluded from planning effort. Released time is capacity value, not a cash promise. No cover savings are counted again as headcount savings. Benefits compute to 296 / 512 / 592, total 1,400. Investment: year 1 platform 50 + build 40 + integration 35 + training 15 = 140; each later year 50 + 10 + 5 + 5 = 70, total 280. Net computes to 156 / 442 / 522, total 1,120. Payback = ceil(140 / (296 / 12)) + 1 month to go live = 7 months. Customer proof: A US franchise chain built staffing and store apps; pilot stores reported +30% revenue. This is another company's result and isn't included in the projection."
+  },
+  {
+    "id": "b1d716c7-ccdd-4930-adc9-48b1065862c6",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Governed by IT, built by HR, live in weeks.",
+    "description": "Business-led delivery inside IT's security and access controls",
+    "speakerNotes": "For this forecast, two workforce analysts build with Replit Agent. IT governs company SSO, roles and location scope, private deployment and a security scan before release. Require audit logging, connector controls and a maker-approver separation for workforce plans. Six locations and four forecast quarters are model scope, not group-wide deployment. The two analysts and six-week delivery are proposed staffing and timing, subject to IT gates. Enterprise controls shown here are requirements to confirm with IT, not claims that live SLB feeds are already connected."
+  },
+  {
+    "id": "6bf0e3d6-60f4-4465-acf5-6e7f8618342c",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Live in 6 weeks, with crew gaps visible by location.",
+    "description": "Proposed six-week division rollout and the approval decision",
+    "speakerNotes": "Proposed delivery begins Monday 4 January 2027. Week 1: two workforce analysts build with Replit Agent; working app Friday 8 January. Weeks 2 to 3: Saudi Arabia crew leaders review plans weekly. Weeks 2 to 4: SSO, roles, audit log, rig and HR feeds, and IT review, with sign-off targeted for Friday 29 January. Weeks 4 to 5: roll out to all 6 model locations; train 8 planners in 30 minutes. Week 6: report six measures against the model baseline. Week starts are 4, 11, 18, 25 January and 1, 8 February. Milestone: January crew plan ready for review, Tuesday 2 February 2027. The four-quarter planning horizon covers 2027; it is not a delivery duration. Q1's balanced 1,005 total still hides 25 short and 25 surplus. All resourcing and timing are proposed, not SLB facts. Decision: Approve $140k for year 1 and start on 4 January 2027. Owner: Division Workforce Manager."
+  }
+]

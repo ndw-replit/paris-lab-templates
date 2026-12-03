@@ -1,0 +1,58 @@
+[
+  {
+    "id": "344ecc95-f6af-46ae-a7d4-12958751f06e",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "SLB — Workforce Cost Planner",
+    "description": "Approval of a division staffing cost planner built on Replit",
+    "speakerNotes": "Ask six division leaders to approve Workforce Cost Planner for one division, not the group. In this model the scope is 40 field seats across three needs: 12 Saudi Arabia directional drillers for 18 months, 8 Brazil offshore MWD/LWD engineers for 12 months and 20 Argentina field specialists for 12 months. These are assignments, not total division headcount. Compare hiring, training, redeployment and contractors, respecting senior cover and in-country limits. All division figures throughout are illustrative model projections, not SLB operating data. No public SLB figures are used."
+  },
+  {
+    "id": "af910f06-2e29-49cc-a893-9eacf0a101b7",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "Staffing mixes take 10 days to compare, across 3 needs.",
+    "description": "Manual cost comparison and late staffing-limit checks in this model",
+    "speakerNotes": "In this model, collecting rates, reconciling pay, allowances and lead times, comparing four options and reviewing limits takes 10 working days. The projected analysis baseline is 80 analyst plus 40 manager hours monthly: 120 × 12 = 1,440 hours a year. Saudi Arabia's 12 seats need 50% senior cover, so local seats cannot exceed six. The feasible mix is three hires, three employees stepping up and six redeployments. App assignment costs: all contractors $6,242,400 + $3,168,000 + $3,240,000 = $12,650,400; recommended $5,249,700 + $2,767,000 + $2,701,500 = $10,718,200. Difference $1,932,200, or 15.3%, rounded. This is a modeled reference comparison, not an existing SLB procurement commitment. Contractor bridging covers lead time beyond the start date. Whole-seat mixes obey senior, local, contractor and training limits."
+  },
+  {
+    "id": "5e8e3c39-e310-4e75-a419-7e5e1465eba3",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "Six measures, with a baseline in this model.",
+    "description": "Illustrative division baselines and app assignment costs",
+    "speakerNotes": "These six measures are model baselines, not measured SLB performance. Decision lead time is 10 working days. Analysis effort is 120 hours monthly: 80 analyst and 40 manager hours. Assignment cost is $12.65M for the model's all-contractor reference, covering the full 12–18-month assignment terms. Corrections are one in five entries. Upfront limit-check coverage is assumed at 50% of a recurring needs flow, not a count of the three current needs. Licence spend is 12 seats × $250 monthly × 12 = $36k a year. Track each measure monthly after launch. Rounded assignment components are $6.24M Saudi Arabia, $3.17M Brazil and $3.24M Argentina."
+  },
+  {
+    "id": "9e780d61-f573-424f-a098-f09f88af3be5",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "One planner finds a feasible, lower-cost staffing mix.",
+    "description": "Planned connections, app modules and projected impact on six measures",
+    "speakerNotes": "Workforce Cost Planner brings payroll, mobility, workforce planning and contractor rates together; production connections require IT approval. The app has a cost planner, read-only pay and cost rates, staffing decisions, audit trail and administration. It compares four whole-seat options, accounts for contractor bridging and exposes conflicting limits. AI drafts only from computed figures and does no arithmetic. Saved decisions retain slider values. Makers and last editors cannot approve their own decisions; data is scoped by role. In this model the projected changes are 10 to 2 days (80% less), 120 to 40 hours monthly (67% less, rounded), $12.65M to $10.72M assignment cost (15.3% less), one in five to one in fifty corrections (90% less), 50% to 100% upfront checks (+50 points), and $36k to zero planning licences. Target analysis hours are 25 analyst plus 15 manager hours monthly. Vary duration, start date and local share to see a feasible mix or named conflicting limits."
+  },
+  {
+    "id": "72f4d6b8-ab92-491b-a4aa-da2c1086586e",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "$1.8M of value in three years, for $280k invested.",
+    "description": "Projected division benefits, investment, net benefit and payback in US dollars",
+    "speakerNotes": "All financials are illustrative projections for one division, in $ thousands for 2027, 2028 and 2029. Staffing costs avoided are 300 / 600 / 600: budget only $600k, about 31% of the model's $1,932,200 opportunity, on future comparable annual needs, half in year 1. Do not annualise the current assignments or repeat the full model saving yearly. Hires avoided are 0 / 60 / 60: one $60k analyst hire avoided from year 2 as recurring needs grow 25%, no redundancies. Four analyst-equivalent roles at 600 relevant hours would add 600 hours at 25% growth; 55 released analyst hours monthly × 12 = 660 hours absorbs that. Manager time is 12 / 24 / 24: 25 hours monthly × 12 × $80, half in year 1; capacity, not payroll removed. Licences are 18 / 36 / 36: 12 × $250 × 12, half in year 1. Rework is 6 / 12 / 12: about 833 recurring entries × (20% − 2%) = about 150 fewer corrections × one hour × $80, half in year 1. Those are separate finance-control hours, not analysis or manager time. Benefit totals compute to 336 / 732 / 732, or 1,800. Year-1 investment is platform 40 + build 50 + integration 35 + training 15 = 140; each later year is 40 + 10 + 15 + 5 = 70. Total investment 280. Net computes to 196 / 662 / 662, or 1,520 ($1.52M, rounded to $1.5M where displayed). Payback = ceil(140 / (336 / 12)) + one month to go live = six months. A US media company ($60M revenue) is on track to save $100k a month with its budget app. The customer proof is another company's result and isn't included in the projection."
+  },
+  {
+    "id": "b1d716c7-ccdd-4930-adc9-48b1065862c6",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Governed by IT, built by HR, live in weeks.",
+    "description": "Business-led delivery with IT governance and role-scoped staffing data",
+    "speakerNotes": "The delivery proposal is governed by IT and built by two workforce analysts with Replit Agent. Six weeks is a planning assumption, not a delivery guarantee. Use company SSO, scope pay and staffing data by role and deploy privately only after the security scan and IT approval. IT sets roles, audit logging, encryption, connector access and deployment policy. The four options are hire, train, redeploy and contractor. Three modeled staffing needs share one approval flow; saved slider assumptions and the audit trail support review. The AI recommendation uses computed costs and limits, never independent arithmetic. Validate enterprise controls and live connections with IT during weeks 2–4."
+  },
+  {
+    "id": "6bf0e3d6-60f4-4465-acf5-6e7f8618342c",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Live in 6 weeks, with costs checked before approval.",
+    "description": "Six-week delivery proposal and division approval decision",
+    "speakerNotes": "Start Monday 4 January 2027. Week 1: two workforce analysts build with Replit Agent; working app Friday 8 January. Weeks 2–3: pilot with the Saudi Arabia directional-drilling crew and review the mix weekly. Weeks 2–4: SSO, roles, audit log, rate connectors and IT review, with proposed sign-off Friday 29 January. Weeks 4–5: roll out across the three modeled needs and train six HR and operations users. Week 6: report all six measures against the model baseline. Milestone: first staffing review in two days, Friday 5 February 2027, in week 5. Delivery timings, user counts and targets are illustrative planning assumptions. Decision: Approve $140k for year 1 and start on 4 January 2027. Owner: Division Compensation Manager. The decision amount is drawn from the same year-1 investment used in the financial calculation."
+  }
+]

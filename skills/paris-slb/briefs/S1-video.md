@@ -1,4 +1,4 @@
-Make a 45-second animated executive video (motion graphics) for the leadership team of {{COMPANY}}: the business case for approving "Workforce Dashboard", a solution built on Replit. Length and style are decided, so don't ask: 45 seconds, no voiceover, no music, on-screen captions in {{LANG}}, colours {{PRIMARY}}, {{ACCENT}} and {{BACKGROUND}}, font {{FONT}} (if it isn't a Google Font, use the closest Google Font), big numbers and short lines, no stock photos.
+Make a 45-second animated executive video (motion graphics) for the leadership team of {{COMPANY}}: the business case for approving "Workforce Forecast", a solution built on Replit. Length and style are decided, so don't ask: 45 seconds, no voiceover, no music, on-screen captions in {{LANG}}, colours {{PRIMARY}}, {{ACCENT}} and {{BACKGROUND}}, font {{FONT}} (if it isn't a Google Font, use the closest Google Font), big numbers and short lines, no stock photos.
 {{WEBSITE_LINE}}{{CONTEXT_LINE}}
 Five scenes, built from the business case below, which follows the executive deck slide by slide:
 1 (0–8 s) The problem today, from slide 2.
@@ -8,52 +8,52 @@ Five scenes, built from the business case below, which follows the executive dec
 5 (37–45 s) Live in 6 weeks and the decision requested, from slide 7, ending on {{COMPANY}}'s name.
 
 Business case (use only these figures; replace "Kestrel Facilities" and "Kestrel" with {{COMPANY}}; if {{COMPANY}} is a large group, describe the scope as one {{COMPANY}} business unit wherever the figures are company-wide, such as headcount, revenue or cost base, never as the whole group's):
-"Workforce Dashboard" for Kestrel Facilities (6,000 staff, €900M cost base). Headcount against plan for every site, every day, with rising leaver trends flagged before gaps open.
+"Workforce Forecast" for one SLB division (in this model, 1,005 field people across 6 locations). Rig activity translated into headcount and senior capability by location, before crew gaps open.
 
-Slide 2, the problem: Headcount is reported 15 days late, from 4 regional files.
-- 6,600 h of workforce reporting a year. 10 HR analysts and regional managers.
-- 4 of 40 sites losing people faster than they hire. Seen only when the monthly pack arrives.
-- €2.0M a year replacing first-year leavers. Recruiting, agency cover and training again.
-- How it works today: collect (headcount files sent by 4 regions), then reconcile (starters and leavers matched by hand), then chart (slides built for the leadership pack), then review (trends seen 3 weeks after month end).
+Slide 2, the problem: Crew gaps hide behind a balanced division total.
+- In this model, 319 field people short in Q4 2027. 147 are Level 3+; Saudi Arabia is 176 short.
+- In this model, 90 surplus people elsewhere. Norway offshore and US Permian cannot erase local gaps.
+- In this model, 386 people short after a +20% Saudi ramp. Activity changes outpace separate crew files.
+- How it works today, in this model: collect (rig plans from 6 locations), then reconcile (crew and senior skills matched by hand), then chart (quarterly gaps put into slides), then review (decisions reach leaders 15 working days later).
 
-Slide 3, six measures and today's baseline:
-- Reporting lag: 15 days. Working days from month end to the leadership pack.
-- Reporting effort: 550 h a month. Time spent collecting, reconciling and charting headcount.
-- Sites at planned headcount: 70%. Sites within 2% of their planned headcount.
-- Figures corrected: 1 in 5. Site figures corrected after the pack is sent.
-- First-year leaver cost: €2.0M a year. Replacing people who leave in their first year.
-- Licence spend: €90k a year. Analytics add-on: 30 seats at €250 a month.
+Slide 3, six measures and today's baseline, in this model:
+- Planning lag: 15 days. Working days from rig-plan change to leadership review.
+- Planning effort: 400 h a month. Time spent joining activity, headcount and senior skills.
+- Field shortfall: 319 people. Q4 location-role gaps, without netting off surplus.
+- Senior shortfall: 147 people. Q4 Level 3+ gaps, without netting off surplus.
+- Emergency cover cost: $1.2M a year. Premium cover when local crew gaps are found late.
+- Licence spend: $60k a year. Planning add-on: 20 seats at $250 a month.
 
-Slide 4, the solution: One dashboard shows headcount against plan, every day.
-- Connects HR system, payroll, workforce plan and recruiting.
-- Actual against plan: headcount by site and role, updated daily.
-- Leaver trend alerts: rising leavers flagged by site.
-- AI-drafted summaries: monthly leadership summary drafted for HR to edit.
-- Approval and audit trail: forecasts labelled; every figure traceable.
-- Impact: reporting lag 15 days to 2 days (−87%); reporting effort a month 550 h to 160 h (−71%); sites at planned headcount 70% to 90% (+20 points); figures corrected 1 in 5 to 1 in 50 (−90%); first-year leaver cost €2.0M to €1.4M (−30%); licence spend a year €90k to €0 (Add-on retired).
-- New capability: a 3-month forward view of headcount by site, so retention and hiring start before gaps open. Neither is possible from monthly files today.
+Slide 4, the solution: Turn rig activity into crew and capability plans.
+- Connects rig activity plan, HR system, competency records and Replit AI.
+- Activity to crew forecast: headcount and Level 3+ by location, role and quarter.
+- Location scenarios: change rig activity and see local gaps immediately.
+- AI-drafted summaries: computed plan figures drafted for HR to edit.
+- Approval and audit trail: frozen plan figures; maker cannot approve own plan.
+- Projected impact, in this model: planning lag 15 days to 2 days (−87%); planning effort a month 400 h to 100 h (−75%); field shortfall 319 to 239 (−25%); senior shortfall 147 to 117 (−20%); emergency cover cost $1.2M to $0.9M (−25%); licence spend a year $60k to $0 (Add-on retired).
+- New capability: a 4-quarter view of headcount and senior skills by location, so hiring, moves and training start before gaps open. Separate crew files cannot show this today.
 
-Slide 5, financial impact over 3 years (projection, € thousands for years 1 / 2 / 3):
-- Leaver costs avoided: 300 / 600 / 600. Avoiding 15% of the €2.0M in year 1, 30% after.
-- Hires avoided as headcount grows: 65 / 65 / 130. 1, 1, then 2 HR analyst hires not needed, at €65k.
-- Manager time released: 52 / 86 / 86. 1,080 regional-manager hours a year at €80.
-- Licences retired: 45 / 90 / 90. 30 analytics add-on seats switched off mid-year 1.
-- Rework avoided: 15 / 25 / 25. 430 fewer corrected figures a year.
-- Total benefit: 477 / 866 / 931, €2.3M over 3 years.
-- Investment (platform, build, integration, training): 140 / 70 / 70, €280k in total.
-- Net benefit: €2.0M over 3 years. Payback within 5 months.
-- Highlights: 71% of reporting hours automated; 2 days reporting lag, down from 15; −90% corrected figures, 1 in 5 to 1 in 50; 2 hires avoided as headcount grows 24%, no redundancies; €90k a year of licences retired.
+Slide 5, financial impact over 3 years (division projection, $ thousands for years 1 / 2 / 3):
+- Cover costs avoided: 150 / 300 / 300. $1.2M × 12.5% in year 1; × 25% after.
+- Hires avoided as activity grows: 80 / 80 / 160. 1, 1, then 2 planner hires avoided × $80k.
+- Manager time released: 24 / 48 / 48. 480 h × $100; half realised in year 1.
+- Licences retired: 30 / 60 / 60. 20 seats × $250 × 6 months, then 12 months.
+- Rework avoided: 12 / 24 / 24. 300 h × $80; half realised in year 1.
+- Total benefit: 296 / 512 / 592, $1.4M over 3 years.
+- Investment (platform, build, integration, training): 140 / 70 / 70, $280k in total.
+- Net benefit: $1.12M over 3 years. Payback within 7 months.
+- Highlights: 75% of planning hours released; 2 days planning lag, down from 15; −25% field shortfall, 319 to 239; 2 hires avoided as required crews grow 23%, no redundancies; $60k a year of licences retired.
 - Customer proof (another company's result, not included in this projection): A US franchise chain built staffing and store apps; pilot stores reported +30% revenue.
 
-Slide 6, why Replit: Governed by IT, built by HR, live in weeks. For this dashboard: built by two HR analysts with Replit Agent, signed in through company SSO, with employee data scoped by role, and deployed privately after a security scan.
+Slide 6, why Replit: Governed by IT, built by HR, live in weeks. For this forecast: built by two workforce analysts with Replit Agent, signed in through company SSO, with workforce data scoped by role and location, and deployed privately after a security scan.
 
-Slide 7, timeline: Live in 6 weeks, with headcount against plan every day.
-- Week 1: build. Two HR analysts build it with Replit Agent.
-- Weeks 2 to 3: pilot. Grenoble's leadership team reviews it weekly.
-- Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review.
-- Weeks 4 to 5: roll out. All 4 regions; 10 analysts trained in 30 minutes.
-- Week 6: measure. Six measures reported against the baseline.
-- Working app, Fri 8 Jan. Milestone: January report ready 2 days after month end · Tue 2 Feb.
-- Decision: Approve €140k for year 1 and start on 4 January 2027. Owner: Lea Garnier, HR Director.
+Slide 7, timeline: Live in 6 weeks, with crew gaps visible by location.
+- Week 1: build. Two workforce analysts build it with Replit Agent.
+- Weeks 2 to 3: pilot. Saudi Arabia's crew leaders review plans weekly.
+- Weeks 2 to 4: secure and connect. SSO, roles, audit log, rig and HR feeds, IT review.
+- Weeks 4 to 5: roll out. All 6 locations; 8 planners trained in 30 minutes.
+- Week 6: measure. Six measures reported against the model baseline.
+- Working app, Fri 8 Jan. Milestone: January crew plan ready for review · Tue 2 Feb 2027.
+- Decision: Approve $140k for year 1 and start on 4 January 2027. Owner: Division Workforce Manager.
 
 Rules: never show the words demo, sample, synthetic, mock or fictional; don't publish; don't ask questions; keep going until the preview plays.

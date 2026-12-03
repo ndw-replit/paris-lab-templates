@@ -538,5 +538,77 @@
    "en": "A US franchise chain built staffing and store apps; pilot stores reported +30% revenue.",
    "fr": "Une chaîne de franchises américaine : +30 % de chiffre d'affaires dans ses magasins pilotes."
   }
+ },
+ "S1": {
+  "en": {
+   "label": "Forecast headcount from business activity",
+   "description": "Workforce Forecast: the headcount and skills each site needs from planned activity, compared with today's team.",
+   "pick": "Forecast headcount from business activity"
+  },
+  "fr": {
+   "label": "Prévoir les effectifs selon l'activité",
+   "description": "Prévision des effectifs : les effectifs et compétences nécessaires par site selon l'activité prévue, comparés à l'équipe actuelle.",
+   "pick": "Prévoir les effectifs selon l'activité"
+  },
+  "what": "headcount and senior capability needed by location and quarter, from the rig plan",
+  "short": "Workforce Forecast",
+  "proof": {
+   "en": "A US franchise chain built staffing and store apps; pilot stores reported +30% revenue.",
+   "fr": "Une chaîne de franchises américaine : +30 % de chiffre d'affaires dans ses magasins pilotes."
+  }
+ },
+ "S2": {
+  "en": {
+   "label": "Close skills gaps: training or experience",
+   "description": "Skills Gap Tracker: required versus current capability by role, and whether training or field experience closes each gap.",
+   "pick": "Close skills gaps: training or experience"
+  },
+  "fr": {
+   "label": "Combler les écarts de compétences",
+   "description": "Suivi des écarts de compétences : exigences et capacités actuelles par poste, et si la formation ou l'expérience terrain comble chaque écart.",
+   "pick": "Combler les écarts de compétences"
+  },
+  "what": "each new crew member's skills gaps, closed by courses or supervised field experience",
+  "short": "Skills Gap Tracker",
+  "proof": {
+   "en": "A UK fire and rescue service's learning platform was nominated for a national award.",
+   "fr": "La plateforme de formation d'un service d'incendie britannique a été nommée pour un prix national."
+  }
+ },
+ "S3": {
+  "en": {
+   "label": "Redeploy people before hiring",
+   "description": "Internal Talent Match: existing people scored against an open role, so a move or a shared assignment comes before a new hire.",
+   "pick": "Redeploy people before hiring"
+  },
+  "fr": {
+   "label": "Redéployer avant de recruter",
+   "description": "Mobilité interne : les collaborateurs existants évalués pour un poste ouvert, pour qu'une mobilité ou un partage passe avant un recrutement.",
+   "pick": "Redéployer avant de recruter"
+  },
+  "what": "open field roles filled by redeploying or sharing existing people before hiring",
+  "short": "Internal Talent Match",
+  "proof": {
+   "en": "A B2B events company's AI grader scores 4,000+ applications a year and replaced a $200k-a-year agency.",
+   "fr": "L'IA d'un organisateur d'événements B2B note plus de 4 000 candidatures par an et a remplacé une agence à 200 k$/an."
+  }
+ },
+ "S4": {
+  "en": {
+   "label": "Optimise workforce cost and pay",
+   "description": "Workforce Cost Planner: the lowest-cost mix of hiring, training, redeploying and contractors for each staffing need, within senior-cover and in-country limits.",
+   "pick": "Optimise workforce cost and pay"
+  },
+  "fr": {
+   "label": "Optimiser coûts et rémunérations",
+   "description": "Pilotage des coûts des effectifs : la combinaison la moins coûteuse entre recrutement, formation, redéploiement et prestataires pour chaque besoin, dans les limites d'encadrement senior et de présence locale.",
+   "pick": "Optimiser coûts et rémunérations"
+  },
+  "what": "the lowest-cost mix of hiring, training, redeploying and contractors for each staffing need",
+  "short": "Workforce Cost Planner",
+  "proof": {
+   "en": "A US media company ($60M revenue) is on track to save $100k a month with its budget app.",
+   "fr": "Un groupe média américain (60 M$ de CA) est en passe d'économiser 100 k$ par mois avec son app budgétaire."
+  }
  }
 }

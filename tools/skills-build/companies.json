@@ -57,32 +57,28 @@
   "profile": "About SLB (formerly Schlumberger): a global technology company for the energy industry, with field operations and people in many countries. The people building this run workforce planning, learning and competency, compensation and benefits, business performance and SLB's AI Lab.",
   "custom": {
    "S1": {
-    "base": "H5",
     "short": "Workforce Forecast",
     "en": {"pick": "Forecast headcount from business activity", "description": "Workforce Forecast: the headcount and skills each site needs from planned activity, compared with today's team."},
     "fr": {"pick": "Prévoir les effectifs selon l'activité", "description": "Prévision des effectifs : les effectifs et compétences nécessaires par site selon l'activité prévue, comparés à l'équipe actuelle."},
     "focus": "Their priority for this session: forecasting the headcount and capability each site needs from planned business activity, compared with today's team."
    },
    "S2": {
-    "base": "H4",
     "short": "Skills Gap Tracker",
     "en": {"pick": "Close skills gaps: training or experience", "description": "Skills Gap Tracker: required versus current capability by role, and whether training or field experience closes each gap."},
     "fr": {"pick": "Combler les écarts de compétences", "description": "Suivi des écarts de compétences : exigences et capacités actuelles par poste, et si la formation ou l'expérience terrain comble chaque écart."},
     "focus": "Their priority for this session: identifying the gap between what each role requires and current capability, and whether training or experience closes it."
    },
    "S3": {
-    "base": "H3",
     "short": "Internal Talent Match",
     "en": {"pick": "Redeploy people before hiring", "description": "Internal Talent Match: existing people scored against an open role, so a move or a shared assignment comes before a new hire."},
     "fr": {"pick": "Redéployer avant de recruter", "description": "Mobilité interne : les collaborateurs existants évalués pour un poste ouvert, pour qu'une mobilité ou un partage passe avant un recrutement."},
     "focus": "Their priority for this session: redeploying or sharing existing people rather than automatically hiring or training. Treat the candidates as existing employees from other teams and sites."
    },
    "S4": {
-    "base": "H5",
     "short": "Workforce Cost Planner",
-    "en": {"pick": "Optimise workforce cost and pay", "description": "Workforce Cost Planner: compensation cost by site and what each staffing option costs: hire, train or redeploy."},
-    "fr": {"pick": "Optimiser coûts et rémunérations", "description": "Pilotage des coûts : coût des rémunérations par site et coût de chaque option : recruter, former ou redéployer."},
-    "focus": "Their priority for this session: compensation and cost as an optimisation factor, comparing what each staffing option costs: hire, train or redeploy."
+    "en": {"pick": "Optimise workforce cost and pay", "description": "Workforce Cost Planner: the lowest-cost mix of hiring, training, redeploying and contractors for each staffing need, within senior-cover and in-country limits."},
+    "fr": {"pick": "Optimiser coûts et rémunérations", "description": "Pilotage des coûts des effectifs : la combinaison la moins coûteuse entre recrutement, formation, redéploiement et prestataires pour chaque besoin, dans les limites d'encadrement senior et de présence locale."},
+    "focus": "Their priority for this session: compensation and cost as an optimisation factor, comparing what each way of filling a staffing need costs (hiring, training, redeploying or contractors) within senior-cover and in-country limits."
    }
   }
  },

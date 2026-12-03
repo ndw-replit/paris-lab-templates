@@ -1,0 +1,154 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.2.0
+  description: Workforce Forecast API
+servers:
+  - url: /api
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/leadership-summary:
+    post:
+      operationId: draftLeadershipSummary
+      tags: [ai]
+      summary: Draft a quarterly workforce plan summary
+      description: Computes workforce figures from frozen plan inputs on the server, then drafts in the requested language.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadershipSummaryRequest"
+      responses:
+        "200":
+          description: Leadership summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadershipSummaryDraft"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    LocationId:
+      type: string
+      enum: [saudi, us, argentina, brazil, guyana, norway]
+    JobId:
+      type: string
+      enum: [dd, mwd, fluids, field, maintenance]
+    Quarter:
+      type: string
+      enum: [Q1, Q2, Q3, Q4]
+    Sliders:
+      type: object
+      required: [saudi, us, argentina, brazil, guyana, norway]
+      properties:
+        saudi: { type: number, minimum: -30, maximum: 30, multipleOf: 5 }
+        us: { type: number, minimum: -30, maximum: 30, multipleOf: 5 }
+        argentina: { type: number, minimum: -30, maximum: 30, multipleOf: 5 }
+        brazil: { type: number, minimum: -30, maximum: 30, multipleOf: 5 }
+        guyana: { type: number, minimum: -30, maximum: 30, multipleOf: 5 }
+        norway: { type: number, minimum: -30, maximum: 30, multipleOf: 5 }
+    LocationInput:
+      type: object
+      required: [id, name, type, rotation, rotationFactor, rigs]
+      properties:
+        id: { $ref: "#/components/schemas/LocationId" }
+        name: { type: string, maxLength: 100 }
+        type: { type: string, enum: [Land, Offshore] }
+        rotation: { type: string, maxLength: 20 }
+        rotationFactor: { type: number, minimum: 1, maximum: 4 }
+        rigs:
+          type: object
+          required: [Q1, Q2, Q3, Q4]
+          properties:
+            Q1: { type: integer, minimum: 0, maximum: 1000 }
+            Q2: { type: integer, minimum: 0, maximum: 1000 }
+            Q3: { type: integer, minimum: 0, maximum: 1000 }
+            Q4: { type: integer, minimum: 0, maximum: 1000 }
+    CrewRoleInput:
+      type: object
+      required: [id, name, shortLabel, landSeats, offshoreSeats, seniorShare]
+      properties:
+        id: { $ref: "#/components/schemas/JobId" }
+        name: { type: string, maxLength: 100 }
+        shortLabel: { type: string, maxLength: 50 }
+        landSeats: { type: number, minimum: 0, maximum: 20 }
+        offshoreSeats: { type: number, minimum: 0, maximum: 20 }
+        seniorShare: { type: number, minimum: 0, maximum: 1 }
+    HeadcountInput:
+      type: object
+      required: [location, role, headcount, senior]
+      properties:
+        location: { $ref: "#/components/schemas/LocationId" }
+        role: { $ref: "#/components/schemas/JobId" }
+        headcount: { type: integer, minimum: 0, maximum: 100000 }
+        senior: { type: integer, minimum: 0, maximum: 100000 }
+    WorkforceInputs:
+      type: object
+      required: [locations, roles, headcounts]
+      properties:
+        locations:
+          type: array
+          minItems: 6
+          maxItems: 6
+          items: { $ref: "#/components/schemas/LocationInput" }
+        roles:
+          type: array
+          minItems: 5
+          maxItems: 5
+          items: { $ref: "#/components/schemas/CrewRoleInput" }
+        headcounts:
+          type: array
+          minItems: 30
+          maxItems: 30
+          items: { $ref: "#/components/schemas/HeadcountInput" }
+    LeadershipSummaryRequest:
+      type: object
+      required: [language, scope, quarter, scenarioName, sliders, inputs]
+      properties:
+        language: { type: string, enum: [en, fr] }
+        scope: { type: string, enum: [all, saudi, us, argentina, brazil, guyana, norway] }
+        quarter: { $ref: "#/components/schemas/Quarter" }
+        scenarioName: { type: string, minLength: 1, maxLength: 120 }
+        sliders: { $ref: "#/components/schemas/Sliders" }
+        inputs: { $ref: "#/components/schemas/WorkforceInputs" }
+    LeadershipSummaryDraft:
+      type: object
+      required: [text, model, generatedAt]
+      properties:
+        text: { type: string }
+        model: { type: string }
+        generatedAt: { type: string, format: date-time }

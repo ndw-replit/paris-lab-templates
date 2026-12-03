@@ -1,0 +1,158 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.2.0
+  description: Crew readiness note API
+servers:
+  - url: /api
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/renewal-brief:
+    post:
+      operationId: draftRenewalBrief
+      tags: [ai]
+      summary: Draft a readiness note from server-computed values
+      description: The server computes gap paths, courses, costs, supervised jobs and ready dates from raw cohort and requirement data before calling the model. No arithmetic is delegated to the model.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenewalBriefInput"
+      responses:
+        "200":
+          description: Readiness note
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RenewalBrief"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI service failure
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    CrewRole:
+      type: string
+      enum: [DD, MWD, FS]
+    CohortMember:
+      type: object
+      required: [id, name, role, joiningFrom, current]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          $ref: "#/components/schemas/CrewRole"
+        joiningFrom:
+          type: string
+          enum: [uae, argentina, graduate, experienced, malaysia, brazil, us_permian]
+        current:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+    CompetencyRequirement:
+      type: object
+      required: [role, code, competency, type, required, courseDays, courseCost, courseClosesLevels, supervisedJobsPerLevel]
+      properties:
+        role:
+          $ref: "#/components/schemas/CrewRole"
+        code:
+          type: string
+        competency:
+          type: string
+        type:
+          type: string
+          enum: [certification, skill, experience]
+        required:
+          type: integer
+          minimum: 1
+        courseDays:
+          type: integer
+          minimum: 0
+        courseCost:
+          type: number
+          minimum: 0
+        courseClosesLevels:
+          type: integer
+          minimum: 0
+        supervisedJobsPerLevel:
+          type: integer
+          minimum: 0
+    RenewalBriefInput:
+      type: object
+      required: [language, people, requirements, jobRates]
+      properties:
+        language:
+          type: string
+          enum: [en, fr]
+        people:
+          type: array
+          minItems: 1
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/CohortMember"
+        requirements:
+          type: array
+          minItems: 1
+          maxItems: 18
+          items:
+            $ref: "#/components/schemas/CompetencyRequirement"
+        jobRates:
+          type: object
+          required: [DD, MWD, FS]
+          properties:
+            DD:
+              type: number
+              minimum: 0.01
+            MWD:
+              type: number
+              minimum: 0.01
+            FS:
+              type: number
+              minimum: 0.01
+        notes:
+          type: string
+          maxLength: 4000
+    RenewalBrief:
+      type: object
+      required: [brief, model, generatedAt]
+      properties:
+        brief:
+          type: string
+        model:
+          type: string
+        generatedAt:
+          type: string

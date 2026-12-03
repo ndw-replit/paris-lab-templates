@@ -1,0 +1,58 @@
+[
+  {
+    "id": "a936bff5-41ed-4183-a497-51122da3ae24",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "SLB — Skills Gap Tracker",
+    "description": "One division's readiness model and the app approval request",
+    "speakerNotes": "Open with one division, not the group: in this model it has about 1,000 field people, rounded from the same Workforce Forecast model's 1,005, and about 10 crew mobilizations a year. The 12-person Saudi Arabia land drilling crew is one worked example, with 45 gaps and $48,600 course spend. Ask six division leaders to approve Skills Gap Tracker, built on Replit. Each person's courses and supervised jobs sit in one readiness plan with dates checked against mobilization. Every quantity is from an app model or an illustrative division projection, never reported SLB performance. No public SLB figure is used. The decision is $140k for year 1, starting 4 January 2027."
+  },
+  {
+    "id": "24802a2e-d494-4f46-ad01-8812c4a9fa82",
+    "position": 2,
+    "filepath": "src/pages/slides/Problem.tsx",
+    "title": "In this model, 2 of 12 people miss mobilization.",
+    "description": "Manual readiness planning hides supervised-job constraints",
+    "speakerNotes": "In this model the division has about 1,000 field people and about 10 crew mobilizations a year. Readiness planning exports records, matches gaps, chases supervised jobs and approves readiness and spend by role group. The Saudi Arabia worked example has four DD, four MWD and four FS people: twelve in total. The plan starts 4 Jan 2027; mobilization is 1 Apr and the horizon ends 30 Jun. Ten are ready on time. Noura is ready 8 Apr, seven days late; Faisal, a graduate DD, is ready 3 Aug, beyond June. The 45 gaps split into 28 courses alone, 11 supervised jobs alone and 6 courses then jobs; 11 + 6 = 17 need supervised jobs. Course costs sum to $48,600. Both late dates are driven by supervised jobs, so more courses alone cannot improve them. Earlier rig time is the lever. For the division projection, 10 mobilizations × about 2 late people = about 20 people needing cover a year. An assumed 30 days each gives 600 cover days at $2,000, or $1.2M. None of these figures is public SLB performance."
+  },
+  {
+    "id": "54bdc743-1a95-469c-a0b2-9bf2a22a3f40",
+    "position": 3,
+    "filepath": "src/pages/slides/Metrics.tsx",
+    "title": "Six measures in this model show where we start.",
+    "description": "App-model baselines and explicit division planning assumptions",
+    "speakerNotes": "The six measures are 10 of 12 ready, 120 admin hours/month, 28 of 45 gaps with a closing plan, 2 of 3 plans awaiting approval, $1.2M annual specialist cover and $36k annual add-on licences. Readiness and approvals come from the crew example in the app model: FS approved, DD submitted, MWD draft. Closing-plan coverage of 28 is a conservative projected starting point where only course-only gaps have a plan; the visual shows gap types, not changed requirements. Admin is projected at 100 coordinator + 20 manager hours/month. Division cover projects about 2 late people per 12-person crew across 10 mobilizations = about 20 people, at an assumed average 30 cover days each = 600 days/year × $2,000 = $1.2M. This does not claim that the example crew's two exact delays average 30 days. The four quarterly bars each allocate 150 days, or $300k. Licences are projected at 20 seats × $150 × 12 = $36k. These are planning assumptions, not measured division data. Report all six monthly after go-live."
+  },
+  {
+    "id": "ef6093de-a5bd-4cf1-afd6-a07c4209ab01",
+    "position": 4,
+    "filepath": "src/pages/slides/Solution.tsx",
+    "title": "One tracker separates courses from supervised jobs.",
+    "description": "Gap register, computed readiness, AI notes, approvals and impact",
+    "speakerNotes": "Connect HR, learning and competency records with role requirements. The register assigns a closing action to every gap. Certifications close through courses. A skill course closes one level; remaining levels need supervised jobs. Experience gaps equal required minus current jobs. Monthly job rates are DD 4, MWD 5 and FS 8. Training weeks = ceiling(course days / 5). Supervised lines run in parallel after training; use the largest jobs/rate line. Ready date = 4 Jan 2027 + training weeks × 7 + ceiling(experience months × 30.4) days, rounding to six decimals before the final ceiling. AI only explains computed values; it does no arithmetic. Plans are scoped by role, with no maker or last-editor self-approval. Projected impact: 10 to 11 ready in the worked example, conditional on earlier supervised jobs for the MWD person; the graduate DD constraint is not assumed solved. Admin 120 to 40 h/month is 80/120 = 66.7%, shown as 67%; coordinator hours fall 100 to 40 and manager hours 20 to 0. Released annual capacity is 720 coordinator and 240 manager hours. Closing plans rise 28 to 45 by planning 17 supervised-job gaps, not by changing their type. Awaiting approval falls 2 to 0 only after independent sign-off. Division cover falls $1.2M to $600k as annual cover days fall 600 to 300, a 50% reduction. Licences fall $36k to $0. All improvements are division projections, not app promises. The new capability is knowing which supervised job sets a ready date before committing a crew."
+  },
+  {
+    "id": "46e7fd4e-59bd-4a59-aa85-98a7cba1ccbe",
+    "position": 5,
+    "filepath": "src/pages/slides/FinancialImpact.tsx",
+    "title": "$1.7M of value in three years, for $280k invested.",
+    "description": "Five projected benefits in US dollar thousands, computed totals and payback",
+    "speakerNotes": "All figures are illustrative projections for one division, in US dollar thousands for years 1 / 2 / 3. Scope in this model: about 1,000 field people, rounded from the Workforce Forecast model's 1,005, and about 10 crew mobilizations a year. The Saudi Arabia crew remains the worked example: 10 of 12 ready, 45 gaps and $48,600 course spend. Cover baseline: 10 mobilizations × about 2 late people × an assumed average 30 cover days = 600 days/year × $2,000 = $1.2M. Halving cover to 300 days saves $600k annually. Half is realized in year 1: 150 / 300 / 300 avoided days × $2,000 = 300 / 600 / 600. This does not assume the example's two exact delays average 30 days; no extra revenue is counted. Hiring capacity: 0 / 0.4 / 0.4 coordinator equivalents × $60k = 0 / 24 / 24 as crew-planning work grows; no redundancies. The 0.4 equivalent is 660 h at 1,650 h/year, below the 720 released coordinator hours; no separate coordinator-time benefit is counted. Managers: 120 / 240 / 240 released hours × $100 = 12 / 24 / 24, half realized in year 1; this is capacity value, not payroll removed. Licences: 20 seats × $150 × 6 / 12 / 12 months = 18 / 36 / 36. Rework: 100 / 200 / 200 operations scheduling hours × $60 = 6 / 12 / 12, outside coordinator and manager admin and excluding cover costs. Total benefit is computed as 336 / 696 / 696, or $1,728k, rounded to $1.7M in the title. Investment is platform $70k/year plus year-1 build $35k, integration $25k and training $10k: 140 / 70 / 70, or $280k. Computed net is 196 / 626 / 626, or $1,448k. Required payback convention: ceiling(140 / (336 / 12)) + 1 month to go live = 6 months, not a discounted cash-flow estimate. Highlights: 67% less admin, 11 of 12 ready, $600k annual cover avoided, 45 of 45 gaps with a closing plan up from 28 of 45, $36k licences retired. Customer proof, word for word: A UK fire and rescue service's learning platform was nominated for a national award. This is another company's result and isn't included in the projection."
+  },
+  {
+    "id": "61dd8081-edf1-4f87-af1d-daa5e7a03824",
+    "position": 6,
+    "filepath": "src/pages/slides/WhyReplit.tsx",
+    "title": "Governed by IT, built by HR, live in weeks.",
+    "description": "Business-built readiness planning under IT governance",
+    "speakerNotes": "For this tracker, two training coordinators build with Replit Agent under IT guardrails. This is proposed staffing, not a reported SLB practice. Company SSO, role-scoped employee data and private deployment after a security scan are go-live requirements. IT owns connector approval, role configuration and security review. Three role-group plans are in the app model: DD, MWD and FS; makers submit and independent approvers decide. Six weeks is the proposed delivery commitment. The existing enterprise controls panel describes Replit governance capabilities, not public SLB figures or an assertion that this deployment is already configured. There is no customer financial result added here."
+  },
+  {
+    "id": "b63506a3-6a99-436c-a443-df12c7f3215f",
+    "position": 7,
+    "filepath": "src/pages/slides/Timeline.tsx",
+    "title": "Live in 6 weeks, planning courses and supervised jobs.",
+    "description": "Six-week division delivery plan, milestone and approval decision",
+    "speakerNotes": "This is a proposed six-week delivery plan for one division, starting Monday 4 January 2027. In this model the division has about 1,000 field people and about 10 crew mobilizations a year; the 12-person Saudi Arabia crew is one worked example. Week 1: two training coordinators build with Replit Agent. Working app, Fri 8 Jan 2027. Weeks 2–3: pilot the Saudi Arabia land drilling crew's 12 people, 45 gaps and $48,600 course spend. Weeks 2–4: SSO, roles, audit log, live connectors and IT review; IT sign-off by Friday 29 Jan. Weeks 4–5: division readiness plans and a proposed 30-minute coordinator orientation. Milestone: April crew plans approved, Friday 5 Feb 2027. Week 6: report the six measures against the baseline. Week starts are 4 / 11 / 18 / 25 Jan and 1 / 8 Feb. The six-week delivery bar is proportionate to roughly thirteen calendar weeks from 4 Jan to 1 Apr, not a claim about an alternative build route. Mobilization remains 1 Apr 2027 in the app model. Projected division cover halves from $1.2M to $600k a year; projected total three-year benefit is $1,728k for $280k invested, with 6-month payback under the required convention. Decision: Approve $140k for year 1 and start on 4 January 2027. Owner: Division Learning Manager, a role title. The ask is derived from the year-1 investment and cannot drift from it."
+  }
+]

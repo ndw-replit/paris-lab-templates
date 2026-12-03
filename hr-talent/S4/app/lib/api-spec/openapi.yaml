@@ -1,0 +1,120 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.3.0
+  description: Staffing cost recommendation API
+servers:
+  - url: /api
+tags:
+  - name: health
+  - name: ai
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /ai/leadership-summary:
+    post:
+      operationId: draftLeadershipSummary
+      tags: [ai]
+      summary: Draft a staffing cost recommendation of at most 120 words
+      description: Enumerates whole-seat mixes and computes costs server-side from the supplied need, rates and saved assignment inputs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadershipSummaryRequest"
+      responses:
+        "200":
+          description: Recommendation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadershipSummaryDraft"
+        "400":
+          description: Invalid request or infeasible limits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: AI provider or output error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status: { type: string }
+      required: [status]
+    ErrorResponse:
+      type: object
+      properties:
+        error: { type: string }
+      required: [error]
+    NeedInput:
+      type: object
+      properties:
+        id: { type: string, enum: [saudi, brazil, argentina] }
+        need: { type: string, maxLength: 150 }
+        location: { type: string, maxLength: 100 }
+        role: { type: string, maxLength: 100 }
+        seats: { type: integer, minimum: 1, maximum: 100 }
+        durationMonths: { type: number, minimum: 6, maximum: 24 }
+        startsInMonths: { type: number, minimum: 0, maximum: 6 }
+        level3Share: { type: number, minimum: 0, maximum: 1 }
+        inCountryMin: { type: number, minimum: 0, maximum: 0.8 }
+        contractorCap: { type: number, minimum: 0, maximum: 1 }
+        trainingCap: { type: number, minimum: 0, maximum: 1 }
+      required: [id, need, location, role, seats, durationMonths, startsInMonths, level3Share, inCountryMin, contractorCap, trainingCap]
+    RateInput:
+      type: object
+      properties:
+        needId: { type: string, enum: [saudi, brazil, argentina] }
+        option: { type: string, enum: [hire, train, redeploy, contractor] }
+        monthlyPay: { type: number, minimum: 0, maximum: 1000000 }
+        monthlyAllowances: { type: number, minimum: 0, maximum: 1000000 }
+        oneOff: { type: number, minimum: 0, maximum: 10000000 }
+        leadTimeMonths: { type: number, minimum: 0, maximum: 6 }
+      required: [needId, option, monthlyPay, monthlyAllowances, oneOff, leadTimeMonths]
+    AssignmentInputs:
+      type: object
+      properties:
+        durationMonths: { type: number, minimum: 6, maximum: 24 }
+        startsInMonths: { type: number, minimum: 0, maximum: 6 }
+        inCountryMin: { type: number, minimum: 0, maximum: 0.8 }
+      required: [durationMonths, startsInMonths, inCountryMin]
+    LeadershipSummaryRequest:
+      type: object
+      properties:
+        language: { type: string, enum: [en, fr] }
+        companyName: { type: string, minLength: 1, maxLength: 100 }
+        need:
+          $ref: "#/components/schemas/NeedInput"
+        rates:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items:
+            $ref: "#/components/schemas/RateInput"
+        inputs:
+          $ref: "#/components/schemas/AssignmentInputs"
+      required: [language, companyName, need, rates, inputs]
+    LeadershipSummaryDraft:
+      type: object
+      properties:
+        text: { type: string }
+        model: { type: string }
+        generatedAt: { type: string, format: date-time }
+      required: [text, model, generatedAt]

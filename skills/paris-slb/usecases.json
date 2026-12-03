@@ -1,6 +1,6 @@
 {
  "S1": {
-  "app_name": "Workforce Dashboard",
+  "app_name": "Workforce Forecast",
   "card": {
    "en": {
     "label": "Forecast headcount from business activity",
@@ -17,13 +17,13 @@
    "video": "Workforce Forecast video · {{COMPANY}}"
   },
   "templates": {
-   "app": "hr-talent/H5/app",
-   "deck": "hr-talent/H5/deck"
+   "app": "hr-talent/S1/app",
+   "deck": "hr-talent/S1/deck"
   },
   "focus": "Their priority for this session: forecasting the headcount and capability each site needs from planned business activity, compared with today's team."
  },
  "S2": {
-  "app_name": "Training & Certification Tracker",
+  "app_name": "Skills Gap Tracker",
   "card": {
    "en": {
     "label": "Close skills gaps: training or experience",
@@ -40,13 +40,13 @@
    "video": "Skills Gap Tracker video · {{COMPANY}}"
   },
   "templates": {
-   "app": "hr-talent/H4/app",
-   "deck": "hr-talent/H4/deck"
+   "app": "hr-talent/S2/app",
+   "deck": "hr-talent/S2/deck"
   },
   "focus": "Their priority for this session: identifying the gap between what each role requires and current capability, and whether training or experience closes it."
  },
  "S3": {
-  "app_name": "Candidate Shortlister",
+  "app_name": "Internal Talent Match",
   "card": {
    "en": {
     "label": "Redeploy people before hiring",
@@ -63,21 +63,21 @@
    "video": "Internal Talent Match video · {{COMPANY}}"
   },
   "templates": {
-   "app": "hr-talent/H3/app",
-   "deck": "hr-talent/H3/deck"
+   "app": "hr-talent/S3/app",
+   "deck": "hr-talent/S3/deck"
   },
   "focus": "Their priority for this session: redeploying or sharing existing people rather than automatically hiring or training. Treat the candidates as existing employees from other teams and sites."
  },
  "S4": {
-  "app_name": "Workforce Dashboard",
+  "app_name": "Workforce Cost Planner",
   "card": {
    "en": {
     "label": "Optimise workforce cost and pay",
-    "description": "Workforce Cost Planner: compensation cost by site and what each staffing option costs: hire, train or redeploy."
+    "description": "Workforce Cost Planner: the lowest-cost mix of hiring, training, redeploying and contractors for each staffing need, within senior-cover and in-country limits."
    },
    "fr": {
     "label": "Optimiser coûts et rémunérations",
-    "description": "Pilotage des coûts : coût des rémunérations par site et coût de chaque option : recruter, former ou redéployer."
+    "description": "Pilotage des coûts des effectifs : la combinaison la moins coûteuse entre recrutement, formation, redéploiement et prestataires pour chaque besoin, dans les limites d'encadrement senior et de présence locale."
    }
   },
   "titles": {
@@ -86,10 +86,10 @@
    "video": "Workforce Cost Planner video · {{COMPANY}}"
   },
   "templates": {
-   "app": "hr-talent/H5/app",
-   "deck": "hr-talent/H5/deck"
+   "app": "hr-talent/S4/app",
+   "deck": "hr-talent/S4/deck"
   },
-  "focus": "Their priority for this session: compensation and cost as an optimisation factor, comparing what each staffing option costs: hire, train or redeploy."
+  "focus": "Their priority for this session: compensation and cost as an optimisation factor, comparing what each way of filling a staffing need costs (hiring, training, redeploying or contractors) within senior-cover and in-country limits."
  },
  "H1": {
   "app_name": "Onboarding Hub",

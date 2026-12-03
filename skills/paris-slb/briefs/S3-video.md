@@ -1,4 +1,4 @@
-Make a 45-second animated executive video (motion graphics) for the leadership team of {{COMPANY}}: the business case for approving "Candidate Shortlister", a solution built on Replit. Length and style are decided, so don't ask: 45 seconds, no voiceover, no music, on-screen captions in {{LANG}}, colours {{PRIMARY}}, {{ACCENT}} and {{BACKGROUND}}, font {{FONT}} (if it isn't a Google Font, use the closest Google Font), big numbers and short lines, no stock photos.
+Make a 45-second animated executive video (motion graphics) for the leadership team of {{COMPANY}}: the business case for approving "Internal Talent Match", a solution built on Replit. Length and style are decided, so don't ask: 45 seconds, no voiceover, no music, on-screen captions in {{LANG}}, colours {{PRIMARY}}, {{ACCENT}} and {{BACKGROUND}}, font {{FONT}} (if it isn't a Google Font, use the closest Google Font), big numbers and short lines, no stock photos.
 {{WEBSITE_LINE}}{{CONTEXT_LINE}}
 Five scenes, built from the business case below, which follows the executive deck slide by slide:
 1 (0–8 s) The problem today, from slide 2.
@@ -8,52 +8,52 @@ Five scenes, built from the business case below, which follows the executive dec
 5 (37–45 s) Live in 6 weeks and the decision requested, from slide 7, ending on {{COMPANY}}'s name.
 
 Business case (use only these figures; replace "Kestrel Facilities" and "Kestrel" with {{COMPANY}}; if {{COMPANY}} is a large group, describe the scope as one {{COMPANY}} business unit wherever the figures are company-wide, such as headcount, revenue or cost base, never as the whole group's):
-"Candidate Shortlister" for Kestrel Facilities (6,000 staff, €900M cost base). Every application checked against published criteria, with a shortlist in 2 days and a person deciding on every candidate.
+"Internal Talent Match" for one SLB division (in this model, 16 field people and 8 roles across 3 receiving locations). Every role checked for a move, share or training path, with a proposal in 2 days and managers deciding on every move.
 
-Slide 2, the problem: 36,000 applications a year are screened by hand.
-- 10,800 h of screening a year. 14 recruiters and hiring managers, 1,200 hires.
-- 5 days to send a shortlist. Strong technicians accept other offers first.
-- €2.0M a year on agency cover for open roles. Agency technicians and overtime while roles stay open.
-- How it works today: collect (CVs downloaded from 3 job boards), then screen (each CV read against the must-haves), then check (licences and clearances confirmed by phone), then shortlist (sent to the hiring manager on day 5).
+Slide 2, the problem: In this model, 8 roles default to external hiring.
+- 16 field people available in this model. 6 roles in Saudi Arabia, 1 in Argentina, 1 in Brazil.
+- 5 days to propose a move in this model. Availability and rotation checked across separate records.
+- $320k of hiring cost in this model. 8 external hires at an assumed $40k each before internal matching.
+- How it works today in this model: collect (open roles and people lists exported), then compare (availability and rotation checked by hand), then check (certifications and mobility confirmed), then propose (sent to managers on day 5).
 
-Slide 3, six measures and today's baseline:
-- Time to shortlist: 5 days. Working days from the closing date to a shortlist.
-- Screening effort: 900 h a month. Time spent reading, checking and reviewing applications.
-- Shortlists accepted: 60%. Shortlists the hiring manager accepts without changes.
-- Interviews without a must-have: 1 in 6. Candidates interviewed who lack a licence or clearance.
-- Agency cover for open roles: €2.0M a year. Agency technicians and overtime while roles stay open.
-- Licence spend: €75k a year. Screening add-on: 25 seats at €250 a month.
+Slide 3, six measures and today's baseline in this model:
+- Time to proposal: 5 days. Working days from role request to a move proposal.
+- Coordination effort: 50 h a month. Time spent comparing people, dates and role requirements.
+- Roles filled internally: 0 of 8. External hiring assumed before a cross-border search.
+- Unresolved readiness gaps: 2 of 8. A share backfill and a level sign-off not yet tracked.
+- External hiring cost: $320k per wave. 8 external hires at an assumed $40k each.
+- Licence spend: $24k a year. Planning add-on: 10 seats at $200 a month.
 
-Slide 4, the solution: One shortlister sends a checked shortlist in 2 days.
-- Connects job boards, careers site, HR system and role criteria.
-- Published criteria: must-haves agreed per role before screening.
-- Evidence checks: licences and clearances matched to each CV.
-- AI-drafted assessments: each score explained for the recruiter.
-- Approval and audit trail: a person decides on every candidate; all logged.
-- Impact: time to shortlist 5 days to 2 days (−60%); screening effort a month 900 h to 300 h (−67%); shortlists accepted 60% to 90% (+30 points); interviews without a must-have 1 in 6 to 1 in 30 (−80%); agency cover for open roles €2.0M to €1.4M (−30%); licence spend a year €75k to €0 (Add-on retired).
-- New capability: an explained record of why each candidate was shortlisted, ready for any fairness review. Neither is possible from inbox screening today.
+Slide 4, the solution: In this model, 7 of 8 roles filled internally.
+- Connects HR system, competency records, resourcing plan and Replit AI.
+- Rules-led matching: move, share, train and move; hire only if needed.
+- Readiness checks: dates, certifications, rotation and mobility checked.
+- AI-drafted proposals: explains computed fit and any gap to close.
+- Approval and audit trail: maker cannot approve; each decision logged.
+- Impact in this model: time to proposal 5 days to 2 days (−60%); coordination effort a month 50 h to 25 h (−50%); roles filled internally 0 of 8 to 7 of 8 (+7 roles); unresolved readiness gaps 2 of 8 to 0 of 8 (Both tracked); external hiring cost per wave $320k to $80k (−75%); licence spend a year $24k to $0 (Add-on retired).
+- New capability: an explained move proposal with a share backfill date or a training condition, ready for manager approval. Separate people lists cannot do this today.
 
-Slide 5, financial impact over 3 years (projection, € thousands for years 1 / 2 / 3):
-- Agency cover avoided: 300 / 600 / 600. Avoiding 15% of the €2.0M in year 1, 30% after.
-- Hires avoided as hiring grows: 60 / 120 / 180. 1, 2, then 3 recruiter hires not needed, at €60k.
-- Manager time released: 58 / 96 / 96. 1,200 hiring-manager hours a year at €80.
-- Licences retired: 38 / 75 / 75. 25 screening add-on seats switched off mid-year 1.
-- Rework avoided: 45 / 74 / 74. 640 fewer wasted interviews a year.
-- Total benefit: 501 / 965 / 1025, €2.5M over 3 years.
-- Investment (platform, build, integration, training): 140 / 70 / 70, €280k in total.
-- Net benefit: €2.2M over 3 years. Payback within 5 months.
-- Highlights: 67% of screening hours automated; 2 days to a shortlist, down from 5; −80% wasted interviews, 1 in 6 to 1 in 30; 3 hires avoided as hiring grows 24%, no redundancies; €75k a year of licences retired.
+Slide 5, financial impact over 3 years (projection, $ thousands for years 1 / 2 / 3):
+- Hiring cost avoided as work grows: 240 / 240 / 280. 6, 6, then 7 hires avoided × $40k; no redundancies.
+- Temporary cover avoided: 24 / 48 / 48. $96k cover × 25% in year 1, then 50%.
+- Manager time released: 12 / 24 / 24. 300 hours × $80, with 50% realised in year 1.
+- Licences retired: 12 / 24 / 24. 10 seats × $200 × 12 months; half in year 1.
+- Rework avoided: 4 / 8 / 8. 2 readiness gaps × 40 hours × $100; half in year 1.
+- Total benefit: 292 / 344 / 384, $1.020M over 3 years.
+- Investment (platform, build, integration, training): 140 / 70 / 70, $280k in total.
+- Net benefit: $740k over 3 years. Payback within 7 months.
+- Highlights: 50% less coordination effort; 2 days to a proposal, down from 5; 7 of 8 roles filled internally; 6 hires avoided in year 1, no redundancies; $24k a year of licences retired.
 - Customer proof (another company's result, not included in this projection): A B2B events company's AI grader scores 4,000+ applications a year and replaced a $200k-a-year agency.
 
-Slide 6, why Replit: Governed by IT, built by HR, live in weeks. For this shortlister: built by two recruiters with Replit Agent, signed in through company SSO, scoring only against published job criteria, and deployed privately after a security scan.
+Slide 6, why Replit: Governed by IT, built by HR, live in weeks. For this talent app: built by two talent partners with Replit Agent, signed in through company SSO, data scoped by role and location, and deployed privately after a security scan.
 
-Slide 7, timeline: Live in 6 weeks, with checked shortlists in 2 days.
-- Week 1: build. Two recruiters build it with Replit Agent.
-- Weeks 2 to 3: pilot. Technician roles in Lyon are screened in it.
+Slide 7, timeline: Live in 6 weeks, with move proposals in 2 days.
+- Week 1: build. Two talent partners build it with Replit Agent.
+- Weeks 2 to 3: pilot. Saudi Arabia's maintenance crew uses the plan.
 - Weeks 2 to 4: secure and connect. SSO, roles, audit log, live connectors, IT review.
-- Weeks 4 to 5: roll out. All roles; 14 recruiters trained in 30 minutes.
-- Week 6: measure. Six measures reported against the baseline.
-- Working app, Fri 8 Jan. Milestone: Every open role shortlisted within 2 days · Fri 5 Feb.
-- Decision: Approve €140k for year 1 and start on 4 January 2027. Owner: Lea Garnier, HR Director.
+- Weeks 4 to 5: roll out. All 8 roles; 4 role owners trained in 30 minutes.
+- Week 6: measure. Six measures reported against the model baseline.
+- Working app, Fri 8 Jan. Milestone: Proposals for 8 roles · Fri 5 Feb 2027.
+- Decision: Approve $140k for year 1 and start on 4 January 2027. Owner: Division People Productivity Manager.
 
 Rules: never show the words demo, sample, synthetic, mock or fictional; don't publish; don't ask questions; keep going until the preview plays.

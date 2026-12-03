@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { baseSliders, inputs } from "../artifacts/workforce-dashboard/src/data/seed.ts";
+import { computeCells, quarters, selectCells, totals } from "../lib/api-zod/src/workforce-rules.ts";
+const cells = computeCells(inputs, baseSliders);
+function show(label: string, actual: unknown, expected: unknown) {
+  assert.deepEqual(actual, expected, label);
+  console.log(`${label}: ${Array.isArray(actual) ? actual.join(" / ") : typeof actual === "object" ? JSON.stringify(actual) : actual}`);
+}
+show("Q4 headcount [required,current,shortfall,surplus,net]", Object.values(totals(selectCells(cells, "Q4"))), [1234, 1005, -319, 90, -229]);
+show("Total required by quarter", quarters.map(q => totals(selectCells(cells, q)).required), [1005, 1101, 1156, 1234]);
+show("Q1 [required,current,shortfall,surplus,net]", Object.values(totals(selectCells(cells, "Q1"))), [1005, 1005, -25, 25, 0]);
+show("Q4 Level 3+ [required,current,shortfall,surplus,net]", Object.values(totals(selectCells(cells, "Q4"), "senior")), [474, 354, -147, 27, -120]);
+const saudi = selectCells(cells, "Q4", "saudi");
+show("Saudi Q4 [required,current,net]", [totals(saudi).required, totals(saudi).current, totals(saudi).gap], [338, 162, -176]);
+show("Saudi Q4 role gaps [DD,MWD/LWD,Fluids,Field Specialist,Maintenance]", saudi.map(c => c.gap), [-47, -47, -23, -47, -12]);
+show("Saudi DD required by quarter", quarters.map(q => selectCells(cells, q, "saudi").find(c => c.role === "dd")!.required), [45, 59, 77, 90]);
+const dd = saudi.find(c => c.role === "dd")!;
+show("Saudi Q4 Level 3+ DD [required,current,net]", [dd.seniorRequired, dd.seniorCurrent, dd.seniorGap], [45, 16, -29]);
+const norway = selectCells(cells, "Q4", "norway");
+show("Norway Q4 surplus", totals(norway).surplus, 75);
+show("Norway Q4 role gaps [DD,MWD/LWD,Fluids,Field Specialist,Maintenance]", norway.map(c => c.gap), [15, 15, 15, 23, 7]);
+show("US Permian Q4 surplus", totals(selectCells(cells, "Q4", "us")).surplus, 15);
+const high = computeCells(inputs, { ...baseSliders, saudi: 20 });
+const highDd = selectCells(high, "Q4", "saudi").find(c => c.role === "dd")!;
+show("Saudi +20% Q4 DD [required,gap]", [highDd.required, highDd.gap], [108, -65]);
+const highTotals = totals(selectCells(high, "Q4"));
+show("Saudi +20% all Q4 [required,shortfall,net]", [highTotals.required, highTotals.shortfall, highTotals.gap], [1301, -386, -296]);
+const highSenior = totals(selectCells(high, "Q4"), "senior");
+show("Saudi +20% all Q4 Level 3+ [required,net]", [highSenior.required, highSenior.gap], [501, -147]);
+console.log("All PRD figure checks passed.");
